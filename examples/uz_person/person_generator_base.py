@@ -17,11 +17,6 @@ class CountryPersonGenerator(PGMGenerator):
     def __init__(self, data_path=None, data=None):
         super().__init__(data_path=None if data is not None else (data_path or self.DEFAULT_DATA_PATH), data=data)
 
-    def get_variables(self, data):
-        variables = super().get_variables(data)
-        variables["country"] = [self.COUNTRY]
-        return variables
-
     def convert_names_to_titlecase(self, samples):
         # names are stored in proper case; str.title() would capitalise "oʻgʻli" / "qizi"
         return samples
@@ -35,8 +30,3 @@ class CountryPersonGenerator(PGMGenerator):
         female = samples["sex"] == "Female"
         samples.loc[female, "last_name"] = samples.loc[female, "last_name"].map(feminine_surname)
         return samples
-
-    def get_postprocessing_steps(self):
-        steps = super().get_postprocessing_steps()
-        steps[-1] = [f for f in steps[-1] if f.__name__ not in US_ONLY_STEPS] + [self.feminize_surnames]
-        return steps

@@ -535,6 +535,7 @@ class UZPersonGenerator(CountryPersonGenerator):
                 self.postprocess_occupation,
                 self.add_birth_date,
                 self.add_uuid,
+                self.feminize_surnames,
             ],
         ]
         
