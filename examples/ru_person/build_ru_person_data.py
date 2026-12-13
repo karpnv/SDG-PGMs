@@ -17,7 +17,6 @@ Russian meaning of the US-named fields and where each comes from:
     bachelors_field  -> UNESCO UIS tertiary graduates by field (2019)
     race_group       -> nationality by region, Tom 5 table 1 (top 25 + Other; people who stated one)
     names            -> datacoon/russiannames (BSD-3) counts; ethnic tags pick Turkic/Arabic/Armenian/... pools
-    street / unit    -> SYNTHETIC: common Russian street names, invented weights
 """
 import re
 import sys
@@ -25,8 +24,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from person_tables import (DEGREE_LEVELS, SEXES, address_tables, cat, check_schema, field_shares, ilo_index,
-                           labour_pool, read_tar, translit, write_tar, zipf)
+from person_tables import (DEGREE_LEVELS, SEXES, cat, check_schema, field_shares, ilo_index,
+                           labour_pool, read_tar, translit, write_tar)
 
 GROUPS = [f"{lo}_{lo + 4}" for lo in range(0, 85, 5)] + ["85_plus"]  # Tom 2 table 2 age groups
 MIN_AGE = 18
@@ -61,15 +60,6 @@ FIRST_NAME_FIXES = {"Aleksanr": "Aleksandr", "Aleksand": "Aleksandr"}
 FIRST_NAME_GENDER_FIXES = {"Anush": "f", "Ninel": "f"}
 MIDDLE_NAME_FIXES = {"Vladimrovna": "Vladimirovna", "Nikitovich": "Nikitich", "Nikitovna": "Nikitichna"}
 EXCLUDED_MIDDLE_NAMES = {"Anushovna"}
-
-# SYNTHETIC addresses: most common Russian street names, Zipf weights; flats mostly in urban units
-STREETS = ["ulitsa Lenina", "Tsentralnaya ulitsa", "Molodezhnaya ulitsa", "Shkolnaya ulitsa", "Lesnaya ulitsa",
-           "Sadovaya ulitsa", "Sovetskaya ulitsa", "Novaya ulitsa", "Naberezhnaya ulitsa", "Zarechnaya ulitsa",
-           "ulitsa Mira", "Polevaya ulitsa", "Lugovaya ulitsa", "Oktyabrskaya ulitsa", "Komsomolskaya ulitsa",
-           "ulitsa Gagarina", "Pervomayskaya ulitsa", "ulitsa Pobedy", "Pochtovaya ulitsa", "Rabochaya ulitsa"]
-FLATS = [f"kv. {n}" for n in range(1, 151)]
-ADDRESSES = {"urban": (zipf(STREETS), {"": 0.2} | {f: 0.8 / len(FLATS) for f in FLATS}),
-             "rural": (zipf(STREETS), {"": 0.8} | {f: 0.2 / len(FLATS) for f in FLATS})}
 
 UNIT = re.compile(r"городской округ|муниципальный район|муниципальный округ", re.I)
 WITHOUT_AO = re.compile(r"^(.*?)\s*без автономн", re.I)
@@ -471,7 +461,6 @@ def build(data):
     adult_groups = set(age_dist.age_group)
     occ = occ[occ.age_group_occupation.isin(adult_groups)].copy()
     last, first, middle = name_tables(data, backgrounds)
-    streets, units = address_tables(ADDRESSES)
     agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in adult_groups],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
     return {
@@ -490,7 +479,6 @@ def build(data):
         "ethnicity_total_dist": cat(eth_total, ["zip_prefix4", "ethnicity"]),
         "race_ethnicity_dist": cat(race_eth, ["zip_prefix4", "ethnicity", "race_broad"]),
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
-        "street_name_dist": streets, "unit_dist": units,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
     }
 

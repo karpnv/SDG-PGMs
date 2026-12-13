@@ -57,8 +57,6 @@ PERSON_DATA_TARFILE_PATHS = {
     "last_name_dist": "last_name_by_ethnic_background.parquet",
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
-    "street_name_dist": "street_name_by_zipcode_category.parquet",
-    "unit_dist": "unit_by_zipcode_category.parquet",
     "age_group_map": "age_group_map.parquet",
 }
 
@@ -79,9 +77,6 @@ class RUPersonGenerator(CountryPersonGenerator):
     def get_variables(self, data: RUPersonData) -> dict[str, list[str]]:
         return {
             "zipcode": list(data.total_dist["zipcode"].cat.categories),
-            "zipcode_category": list(
-                data.total_dist["zipcode_category"].cat.categories
-            ),
             "zip_prefix4": list(data.total_dist["zip_prefix4"].cat.categories),
             "sex": list(data.age_sex_dist["sex"].cat.categories),
             "age": list(data.age_dist["age"].cat.categories),
@@ -120,8 +115,6 @@ class RUPersonGenerator(CountryPersonGenerator):
             "last_name": list(data.last_name_dist.index.categories),
             "first_name": list(data.first_name_dist.index.categories),
             "middle_name": list(data.middle_name_dist.index.categories),
-            "street_name": list(data.street_name_dist["street_name"].cat.categories),
-            "unit": list(data.unit_dist["unit"].cat.categories),
             "city": list(data.city_state_dist["city"].cat.categories),
             "state": list(data.city_state_dist["state"].cat.categories),
             # Not a PGM node; declared so that `country` can be passed via
@@ -135,7 +128,6 @@ class RUPersonGenerator(CountryPersonGenerator):
         # These will be treated like any other variable,
         # except that they are removed from the final samples
         return [
-            "zipcode_category",
             "zip_prefix4",
             "age_group",
             "age_group_education",
@@ -173,8 +165,6 @@ class RUPersonGenerator(CountryPersonGenerator):
                 Edge(start="sex", end="age"),
             ],
             [
-                Edge(start="zipcode_category", end="street_name"),
-                Edge(start="zipcode_category", end="unit"),
                 Edge(start="zipcode", end="marital_status"),
                 Edge(start="sex", end="marital_status"),
                 Edge(start="age_group_marital", end="marital_status"),
@@ -213,7 +203,6 @@ class RUPersonGenerator(CountryPersonGenerator):
             .reset_index()
         )
         return {
-            "zipcode_category": data.total_dist[["zipcode", "zipcode_category"]],
             "city_state_zip": data.city_state_dist[["zipcode", "city", "state"]],
             "county_zip": county_dist,
             "age_group": data.age_group_map,
@@ -235,17 +224,6 @@ class RUPersonGenerator(CountryPersonGenerator):
                 config.get_device(),
             ),
             state_names={"zipcode": list(self.variables["zipcode"])},
-        )
-
-        # Calculate address probabilities. pseudocount=0 is intentional: the
-        # observed support for (zipcode_category, street_name) and
-        # (zipcode_category, unit) is structurally complete in this example's
-        # input, so smoothing would introduce spurious mass.
-        street_name_cpd = self.fill_na_and_gen_cpd(
-            data.street_name_dist, "street_name", ["zipcode_category"], pseudocount=0
-        )
-        unit_cpd = self.fill_na_and_gen_cpd(
-            data.unit_dist, "unit", ["zipcode_category"], pseudocount=0
         )
 
         # Calculate sex probabilities
@@ -402,8 +380,6 @@ class RUPersonGenerator(CountryPersonGenerator):
                 "age": age_cpd,
             },
             {
-                "street_name": street_name_cpd,
-                "unit": unit_cpd,
                 "marital_status": marital_cpd,
                 "education_level": education_cpd,
                 "bachelors_field": bachelors_cpd,
@@ -425,17 +401,9 @@ class RUPersonGenerator(CountryPersonGenerator):
 
     def generate_zipcode_groups(self, samples: pd.DataFrame) -> pd.DataFrame:
         """
-        Postprocess zipcodes to generate 4-digit prefixes and categories.
+        Generate 4-digit region prefixes.
         """
         samples["zip_prefix4"] = samples["zipcode"].str[:4]
-        samples = pd.merge(
-            samples,
-            self.mappings["zipcode_category"],
-            how="left",
-            left_on="zipcode",
-            right_on="zipcode",
-            validate="m:1",
-        )
         return samples
 
     def generate_education_bachelors_field(self, samples: pd.DataFrame) -> pd.DataFrame:

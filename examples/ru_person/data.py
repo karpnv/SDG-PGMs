@@ -8,7 +8,7 @@ from pgms.data_ingest.data_banks import TarFileMixin
 
 
 class RUPersonData(BaseModel, TarFileMixin):
-    """Container for US person count distributions."""
+    """Container for Russia person count distributions."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
@@ -30,5 +30,3 @@ class RUPersonData(BaseModel, TarFileMixin):
     last_name_dist: pd.DataFrame
     first_name_dist: pd.DataFrame
     middle_name_dist: pd.DataFrame
-    street_name_dist: pd.DataFrame
-    unit_dist: pd.DataFrame
