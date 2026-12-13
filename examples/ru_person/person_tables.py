@@ -5,6 +5,11 @@ import tarfile
 import numpy as np
 import pandas as pd
 
+if __package__:
+    from . import constraints
+else:
+    import constraints
+
 SEXES = ["Female", "Male"]
 DEGREE_LEVELS = ["bachelors", "graduate"]  # hard-coded in USPersonGenerator
 MEMBERS = {
@@ -20,6 +25,8 @@ MEMBERS = {
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
     "age_group_map": "age_group_map.parquet",
+    constraints.AGE_EDUCATION_KEY: "age_education_constraints.parquet",
+    constraints.OCCUPATION_EDUCATION_KEY: "occupation_education_constraints.parquet",
 }
 CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
                ["a", "b", "v", "g", "d", "e", "yo", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
@@ -108,8 +115,17 @@ def write_tar(tables, out):
 
 def read_tar(path):
     with tarfile.open(path) as tar:
-        tables = {k: pd.read_parquet(io.BytesIO(tar.extractfile(m).read())) for k, m in MEMBERS.items()}
+        names = set(tar.getnames())
+        optional = {constraints.AGE_EDUCATION_KEY, constraints.OCCUPATION_EDUCATION_KEY}
+        tables = {
+            k: pd.read_parquet(io.BytesIO(tar.extractfile(m).read()))
+            for k, m in MEMBERS.items() if k not in optional or m in names
+        }
     tables["race_dist"] = tables["race_dist"].drop(columns=["race_broad"], errors="ignore")
+    missing = optional - tables.keys()
+    if missing:
+        derived = constraints.constraint_tables(tables)
+        tables.update({key: derived[key] for key in missing})
     return tables
 
 
@@ -138,6 +154,8 @@ def check_schema(t):
     for k, v in t.items():
         if "count" in v:
             assert v["count"].notna().all() and (v["count"] >= 0).all(), f"{k}: bad counts"
+    for key, expected in constraints.constraint_tables(t).items():
+        pd.testing.assert_frame_equal(t[key].reset_index(drop=True), expected, check_dtype=False)
     return len(z)
 
 

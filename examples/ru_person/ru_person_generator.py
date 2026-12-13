@@ -20,6 +20,7 @@ from pgmpy.factors.discrete import TabularCPD
 from pgms.generators.base.pgm_generator import Edge, PGMGenerator
 from pgms.generators.base.utils import tensor_normalize
 
+from . import constraints
 from .data import RUPersonData
 from us_person import age_utils
 
@@ -186,11 +187,29 @@ class RUPersonGenerator(CountryPersonGenerator):
             .apply(list)
             .reset_index()
         )
+        masks = constraints.constraint_tables({
+            key: getattr(data, key) for key in (
+                "age_dist", "education_dist", "detailed_occupation_dist", "bachelors_dist",
+            )
+        })
         return {
+            **masks,
             "city_state_zip": data.city_state_dist[["zipcode", "city", "state"]],
             "county_zip": county_dist,
             "age_group": data.age_group_map,
         }
+
+    def validate_samples(self, samples: pd.DataFrame) -> None:
+        """Check hard masks without modifying samples or occupation marginals.
+
+        Masks are exposed separately while calibrated occupation distributions
+        are being prepared. Sampling is not silently filtered or reweighted.
+        """
+        constraints.validate_samples(
+            samples,
+            self.mappings[constraints.AGE_EDUCATION_KEY],
+            self.mappings[constraints.OCCUPATION_EDUCATION_KEY],
+        )
 
     def get_cpds(self, data: RUPersonData) -> list[dict[str, TabularCPD]]:
         """Create CPDs based on count tables or defaults."""

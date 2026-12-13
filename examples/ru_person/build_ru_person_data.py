@@ -24,11 +24,16 @@ from pathlib import Path
 
 import pandas as pd
 
+if __package__:
+    from . import constraints
+else:
+    import constraints
+
 from person_tables import (DEGREE_LEVELS, SEXES, cat, check_schema, field_shares, ilo_index,
                            labour_pool, read_tar, translit, write_tar)
 
 GROUPS = [f"{lo}_{lo + 4}" for lo in range(0, 85, 5)] + ["85_plus"]  # Tom 2 table 2 age groups
-MIN_AGE = 18
+MIN_AGE = constraints.MIN_AGE
 OLD = ["65_69", "70_74", "75_79", "80_84", "85_plus"]
 TEN = {"15_19": "15_24", "20_24": "15_24", "25_29": "25_34", "30_34": "25_34", "35_39": "35_44", "40_44": "35_44",
        "45_49": "45_54", "50_54": "45_54", "55_59": "55_64", "60_64": "55_64"}
@@ -458,7 +463,7 @@ def build(data):
     last, first, middle = name_tables(data, backgrounds)
     agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in adult_groups],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
-    return {
+    tables = {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
         "age_dist": cat(age_dist, ["age_group", "sex"]),
         "age_sex_dist": cat(age_sex, ["zipcode", "age_group", "sex"]),
@@ -473,6 +478,8 @@ def build(data):
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
     }
+    tables.update(constraints.constraint_tables(tables))
+    return tables
 
 
 def check(out):
