@@ -1,4 +1,4 @@
-"""Build Russia count tables in the us_person (SDG-PGMs) schema.
+"""Build Russia count tables for people aged 18+ in the us_person (SDG-PGMs) schema.
 
 Usage (from the project folder, after scraper/open_sources.py, scraper/ilostat_scraper.py and with the
 Rosstat VPN-2020 xlsx files in data/raw/ru/rosstat/):
@@ -9,7 +9,8 @@ Russian meaning of the US-named fields and where each comes from:
                         districts/okrugs) with population by sex, VPN-2020 Tom 1 table 5; regions whose units do not
                         add up stay one unit. zip_prefix4 -> "RU" + OKATO region (85 census regions)
     age x sex        -> Tom 2 table 2: 5-year groups x sex by region, urban and rural, mixed by each unit's urban
-                        share; single years from Tom 2 table 1 (national)
+                        share; single years from Tom 2 table 1 (national); retain only 18+, scaling the
+                        15_19 group by the national share of 18-19-year-olds for each sex
     education        -> Tom 3 table 1: level x age x sex by region (people who stated a level)
     marital          -> Tom 5 table 9: status x age x sex per region (largest nationalities, used as shares)
     employment, occupation -> ILOSTAT LFS 2025: ISCO major group by education, ISCO 2-digit by sex
@@ -28,6 +29,7 @@ from person_tables import (DEGREE_LEVELS, SEXES, address_tables, cat, check_sche
                            labour_pool, read_tar, translit, write_tar, zipf)
 
 GROUPS = [f"{lo}_{lo + 4}" for lo in range(0, 85, 5)] + ["85_plus"]  # Tom 2 table 2 age groups
+MIN_AGE = 18
 OLD = ["65_69", "70_74", "75_79", "80_84", "85_plus"]
 TEN = {"15_19": "15_24", "20_24": "15_24", "25_29": "25_34", "30_34": "25_34", "35_39": "35_44", "40_44": "35_44",
        "45_49": "45_54", "50_54": "45_54", "55_59": "55_64", "60_64": "55_64"}
@@ -271,14 +273,23 @@ def geography(data, src):
 def age_tables(data, u, regions):
     rs = data / "raw/ru/rosstat"
     probs = age_probs(rs, regions)
+    ages = single_ages(rs)
+    adult_ages = ages[ages.age >= MIN_AGE].copy()
+    keys = ["age_group", "sex"]
+    # Use the same national within-band age distribution as the generator.
+    # Do not renormalize: the municipal population must shrink to its 18+ share.
+    adult_share = (adult_ages.groupby(keys)["count"].sum()
+                   / ages.groupby(keys)["count"].sum()).fillna(0)
     rows = []
     for v in u.itertuples():
         for s, total, urban in [("Male", v.male, v.urban_m), ("Female", v.female, v.urban_f)]:
             first = lambda *bs: next(probs[(v.region, b, s)] for b in bs if probs[(v.region, b, s)] is not None)  # noqa: E731
             pu, pr = first("urban", "total", "rural"), first("rural", "total", "urban")  # federal cities: urban only
             counts = pu * urban + pr * (total - urban)
-            rows += [{"zipcode": v.zipcode, "age_group": g, "sex": s, "count": int(round(c))} for g, c in counts.items()]
-    return pd.DataFrame(rows), single_ages(rs)
+            rows += [{"zipcode": v.zipcode, "age_group": g, "sex": s,
+                      "count": int(round(c * adult_share[(g, s)]))}
+                     for g, c in counts.items() if adult_share[(g, s)] > 0]
+    return pd.DataFrame(rows), adult_ages
 
 
 def by_key(age_sex, col):
@@ -429,13 +440,17 @@ def build(data):
     u, regions = geography(data, src)
     age_sex, age_dist = age_tables(data, u, regions)
     total = age_sex.groupby("zipcode")["count"].sum().reset_index()
+    u = u.copy()
+    u["total"] = u.zipcode.map(total.set_index("zipcode")["count"])
     total["zipcode_category"] = total.zipcode.map(u.set_index("zipcode").category)
     total["zip_prefix4"] = total.zipcode.str[:4]
     race, eth_total, race_eth, eth_origin, backgrounds = ethnicity_tables(src, u)
     occ, det = occupation_tables(src)
+    adult_groups = set(age_dist.age_group)
+    occ = occ[occ.age_group_occupation.isin(adult_groups)].copy()
     last, first, middle = name_tables(data, backgrounds)
     streets, units = address_tables(ADDRESSES)
-    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items()],
+    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in adult_groups],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
     return {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
@@ -463,16 +478,16 @@ def check(out):
     n = check_schema(t)
     pop = t["age_sex_dist"]["count"].sum()
     e = t["education_dist"]
-    adult = e[~e.age_group_education.isin(["0_4", "5_9", "10_14"])]
-    hi = adult[adult.education_level.isin(DEGREE_LEVELS)]["count"].sum() / adult["count"].sum()
+    hi = e[e.education_level.isin(DEGREE_LEVELS)]["count"].sum() / e["count"].sum()
     m = t["marital_dist"]
-    m15 = m[m.age_group_marital != "under_15"]
-    married = m15[m15.marital_status == "married"]["count"].sum() / m15["count"].sum()
+    married = m[m.marital_status == "married"]["count"].sum() / m["count"].sum()
     r = t["race_dist"]
     rus = r[r.race_group == "Russians"]["count"].sum() / r["count"].sum()
-    assert 146e6 < pop < 148e6 and 0.2 < hi < 0.4 and 0.45 < married < 0.7 and 0.78 < rus < 0.85, (pop, hi, married, rus)
+    assert (t["age_dist"].age >= MIN_AGE).all(), "underage people in age_dist"
+    assert pop == t["total_dist"]["count"].sum(), "population totals differ"
+    assert 100e6 < pop < 130e6 and 0.2 < hi < 0.4 and 0.45 < married < 0.7 and 0.78 < rus < 0.85, (pop, hi, married, rus)
     print(f"check ok: {len(t)} tables, {n} municipal units, {t['race_dist'].zip_prefix4.nunique()} regions, pop {pop:,}, "
-          f"higher-ed (15+) {hi:.1%}, married (15+) {married:.1%}, Russians {rus:.1%}, "
+          f"higher-ed (18+) {hi:.1%}, married (18+) {married:.1%}, Russians {rus:.1%}, "
           f"{t['occupation_dist'].occupation.nunique() - 1} ISCO groups, {t['detailed_occupation_dist'].detailed_occupation.nunique() - 1} sub-groups, "
           f"names: {len(t['first_name_dist'])} first, {len(t['last_name_dist'])} last, {len(t['middle_name_dist'])} patronymic")
 
