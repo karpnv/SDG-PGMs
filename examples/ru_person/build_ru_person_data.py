@@ -55,6 +55,13 @@ NAME_TAGS = {**{g: {"tur"} for g in TURKIC}, **{g: {"arab"} for g in MUSLIM_CAUC
              "Armenians": {"arm"}, "Georgians": {"geor"}, "Germans": {"germ"}, "Jews": {"jew"}}
 TAGGED_WEIGHT = 0.7  # synthetic assumption: share of names from the group's own tradition
 
+# Editorial corrections from report.md, keyed by the transliterated spelling.
+# Genadiy / Genadevich / Genadevna are deliberately retained as source variants.
+FIRST_NAME_FIXES = {"Aleksanr": "Aleksandr", "Aleksand": "Aleksandr"}
+FIRST_NAME_GENDER_FIXES = {"Anush": "f", "Ninel": "f"}
+MIDDLE_NAME_FIXES = {"Vladimrovna": "Vladimirovna", "Nikitovich": "Nikitich", "Nikitovna": "Nikitichna"}
+EXCLUDED_MIDDLE_NAMES = {"Anushovna"}
+
 # SYNTHETIC addresses: most common Russian street names, Zipf weights; flats mostly in urban units
 STREETS = ["ulitsa Lenina", "Tsentralnaya ulitsa", "Molodezhnaya ulitsa", "Shkolnaya ulitsa", "Lesnaya ulitsa",
            "Sadovaya ulitsa", "Sovetskaya ulitsa", "Novaya ulitsa", "Naberezhnaya ulitsa", "Zarechnaya ulitsa",
@@ -397,18 +404,33 @@ def ethnicity_tables(src, u):
 
 def name_tables(data, backgrounds):
     rn = data / "raw/ru/russiannames"
-    first, mid, sur = (pd.read_parquet(rn / f"{f}.parquet") for f in ["names", "midnames", "surnames"])
+    first, mid, sur = (pd.read_parquet(rn / f"{f}.parquet").copy() for f in ["names", "midnames", "surnames"])
+    # Correct source records before selecting the largest pools or matching ethnic
+    # name tags. Normalize linked first names too, so surnames/patronymics keep
+    # their association with a corrected first name.
+    for table in (first, mid, sur):
+        table["text"] = table.text.map(translit)
+    first["text"] = first.text.replace(FIRST_NAME_FIXES)
+    for name, gender in FIRST_NAME_GENDER_FIXES.items():
+        first.loc[first.text == name, "gender"] = gender
+    for table in (mid, sur):
+        table["fname"] = table.fname.map(lambda v: translit(v) if isinstance(v, str) else v).replace(FIRST_NAME_FIXES)
+    mid["text"] = mid.text.replace(MIDDLE_NAME_FIXES)
+    mid = mid[~mid.text.isin(EXCLUDED_MIDDLE_NAMES)].copy()
     tags = lambda col: col.map(lambda v: set(v) if v is not None else set())  # noqa: E731
     first["tags"], sur["tags"] = tags(first.ethnic), tags(sur.ethnic)
 
     def series(df, n):
-        d = df.nlargest(n, "count")
-        s = pd.Series(d["count"].values, index=[translit(t) for t in d.text]).groupby(level=0).sum()
+        # Merge corrected spellings before the cutoff to preserve their combined
+        # weight and let the next valid name fill a vacated place in the pool.
+        s = df.groupby("text")["count"].sum().nlargest(n)
+        s.index.name = None
         return s / s.sum()
 
     def pools(tagset):
         out = {}
         own_names = set(first[first.tags.map(lambda t: bool(t & tagset))].text) if tagset else set()
+        # Store only masculine surnames; RUPersonGenerator inflects female samples.
         sr = sur[sur.gender == "m"]
         own_sur = sr[sr.fname.isin(own_names) | sr.tags.map(lambda t: bool(t & tagset))] if tagset else sr.iloc[:0]
         for sex, gd in [("Female", "f"), ("Male", "m")]:
