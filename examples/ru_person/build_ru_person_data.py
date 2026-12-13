@@ -381,15 +381,10 @@ def ethnicity_tables(src, u):
     n = n.assign(group=n.nationality.where(n.nationality.isin(top), "Other"))
     key = u.drop_duplicates("region").set_index("region").regkey
     race = (n.assign(zip_prefix4=n.region.map(key)).groupby(["zip_prefix4", "group"]).total.sum().reset_index()
-            .rename(columns={"group": "race_group", "total": "count"}).assign(race_broad="all"))
+            .rename(columns={"group": "race_group", "total": "count"}))
     assert race.zip_prefix4.notna().all() and race.zip_prefix4.nunique() == len(key), "nationality regions not matched"
-    race = race[["zip_prefix4", "race_broad", "race_group", "count"]]
-    reg = u.groupby("regkey").total.sum()
-    shares = race.groupby("race_group")["count"].sum()
-    eth_total = pd.DataFrame({"zip_prefix4": reg.index, "ethnicity": "n/a", "count": reg.values.round().astype(int)})
-    race_eth = eth_total.assign(race_broad="all")[["zip_prefix4", "ethnicity", "race_broad", "count"]]
-    eth_origin = eth_total.assign(origin="not_applicable")[["zip_prefix4", "ethnicity", "origin", "count"]]
-    return race, eth_total, race_eth, eth_origin, sorted(shares.index)
+    race = race[["zip_prefix4", "race_group", "count"]]
+    return race, sorted(race.race_group.unique())
 
 
 def name_tables(data, backgrounds):
@@ -456,7 +451,7 @@ def build(data):
     u["total"] = u.zipcode.map(total.set_index("zipcode")["count"])
     total["zipcode_category"] = total.zipcode.map(u.set_index("zipcode").category)
     total["zip_prefix4"] = total.zipcode.str[:4]
-    race, eth_total, race_eth, eth_origin, backgrounds = ethnicity_tables(src, u)
+    race, backgrounds = ethnicity_tables(src, u)
     occ, det = occupation_tables(src)
     adult_groups = set(age_dist.age_group)
     occ = occ[occ.age_group_occupation.isin(adult_groups)].copy()
@@ -474,10 +469,7 @@ def build(data):
         "bachelors_dist": cat(bachelors_table(src, age_sex), ["zipcode", "sex", "age_group_bachelors", "bachelors_field"]),
         "occupation_dist": cat(occ, ["education_level_bachelors", "age_group_occupation", "occupation"]),
         "detailed_occupation_dist": cat(det, ["occupation", "sex", "detailed_occupation"]),
-        "race_dist": cat(race, ["zip_prefix4", "race_broad", "race_group"]),
-        "ethnicity_dist": cat(eth_origin, ["zip_prefix4", "ethnicity", "origin"]),
-        "ethnicity_total_dist": cat(eth_total, ["zip_prefix4", "ethnicity"]),
-        "race_ethnicity_dist": cat(race_eth, ["zip_prefix4", "ethnicity", "race_broad"]),
+        "race_dist": cat(race, ["zip_prefix4", "race_group"]),
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
     }

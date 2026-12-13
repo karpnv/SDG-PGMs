@@ -24,9 +24,6 @@ class RUPersonData(BaseModel, TarFileMixin):
     detailed_occupation_dist: pd.DataFrame
     occupation_dist: pd.DataFrame
     race_dist: pd.DataFrame
-    ethnicity_dist: pd.DataFrame
-    ethnicity_total_dist: pd.DataFrame
-    race_ethnicity_dist: pd.DataFrame
     last_name_dist: pd.DataFrame
     first_name_dist: pd.DataFrame
     middle_name_dist: pd.DataFrame

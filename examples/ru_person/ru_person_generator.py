@@ -13,9 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import IO
 
-import numpy as np
 import pandas as pd
-import torch
 from pgmpy import config
 from pgmpy.factors.discrete import TabularCPD
 
@@ -51,9 +49,6 @@ PERSON_DATA_TARFILE_PATHS = {
     "occupation_dist": "occupation_by_education_age.parquet",
     "detailed_occupation_dist": "detailed_occupation_by_occupation_sex.parquet",
     "race_dist": "race_group_by_zip_prefix_race_broad.parquet",
-    "ethnicity_dist": "ethnicity_origin_by_zip_prefix_ethnicity.parquet",
-    "ethnicity_total_dist": "ethnicity_by_zip_prefix.parquet",
-    "race_ethnicity_dist": "race_broad_by_zip_prefix_ethnicity.parquet",
     "last_name_dist": "last_name_by_ethnic_background.parquet",
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
@@ -107,11 +102,7 @@ class RUPersonGenerator(CountryPersonGenerator):
             "detailed_occupation": list(
                 data.detailed_occupation_dist["detailed_occupation"].cat.categories
             ),
-            "race_broad": list(data.race_dist["race_broad"].cat.categories),
             "race_group": list(data.race_dist["race_group"].cat.categories),
-            "ethnicity": list(data.ethnicity_dist["ethnicity"].cat.categories),
-            "ethnicity_origin": list(data.ethnicity_dist["origin"].cat.categories),
-            "ethnic_background": list(data.last_name_dist.columns.categories),
             "last_name": list(data.last_name_dist.index.categories),
             "first_name": list(data.first_name_dist.index.categories),
             "middle_name": list(data.middle_name_dist.index.categories),
@@ -135,9 +126,6 @@ class RUPersonGenerator(CountryPersonGenerator):
             "age_group_marital",
             "age_group_occupation",
             "education_level_bachelors",
-            "ethnicity",
-            "ethnicity_origin",
-            "race_broad",
             "race_group",
         ]
 
@@ -149,6 +137,8 @@ class RUPersonGenerator(CountryPersonGenerator):
         """Load count tables from a tarfile containing parquet pandas dataframes."""
         if data is None:
             data = RUPersonData.from_tarfile(data_path, PERSON_DATA_TARFILE_PATHS)
+        # Existing archives contain a constant US-schema column, not source data.
+        data.race_dist = data.race_dist.drop(columns=["race_broad"], errors="ignore")
         # Parquet can't handle columns as categoricals; needs to be done on load.
         data.last_name_dist.columns = data.last_name_dist.columns.astype("category")
         # Similarly for ints
@@ -174,23 +164,17 @@ class RUPersonGenerator(CountryPersonGenerator):
                 Edge(start="zipcode", end="bachelors_field"),
                 Edge(start="sex", end="bachelors_field"),
                 Edge(start="age_group_bachelors", end="bachelors_field"),
-                Edge(start="zip_prefix4", end="ethnicity"),
-                Edge(start="zip_prefix4", end="race_broad"),
-                Edge(start="ethnicity", end="race_broad"),
                 Edge(start="zip_prefix4", end="race_group"),
-                Edge(start="race_broad", end="race_group"),
-                Edge(start="zip_prefix4", end="ethnicity_origin"),
-                Edge(start="ethnicity", end="ethnicity_origin"),
             ],
             [
                 Edge(start="age_group_occupation", end="occupation"),
                 Edge(start="education_level_bachelors", end="occupation"),
                 Edge(start="occupation", end="detailed_occupation"),
                 Edge(start="sex", end="detailed_occupation"),
-                Edge(start="ethnic_background", end="last_name"),
-                Edge(start="ethnic_background", end="first_name"),
+                Edge(start="race_group", end="last_name"),
+                Edge(start="race_group", end="first_name"),
                 Edge(start="sex", end="first_name"),
-                Edge(start="ethnic_background", end="middle_name"),
+                Edge(start="race_group", end="middle_name"),
                 Edge(start="sex", end="middle_name"),
             ],
         ]
@@ -287,40 +271,9 @@ class RUPersonGenerator(CountryPersonGenerator):
             pseudocount=0,
         )
 
-        # Calculate ethnicity probabilities
-        ethnicity_cpd = self.fill_na_and_gen_cpd(
-            data.ethnicity_total_dist, "ethnicity", ["zip_prefix4"]
-        )
-
-        # Calculate broad race probabilities
-        race_broad_cpd = self.fill_na_and_gen_cpd(
-            data.race_ethnicity_dist, "race_broad", ["zip_prefix4", "ethnicity"]
-        )
-
-        # Calculate race probabilities
+        # Nationality by region, directly from the Rosstat count table.
         race_group_cpd = self.fill_na_and_gen_cpd(
-            data.race_dist, "race_group", ["zip_prefix4", "race_broad"]
-        )
-
-        ethnicity_origin_probs = data.ethnicity_dist[
-            ["zip_prefix4", "ethnicity", "origin", "count"]
-        ]
-        ethnicity_origin_probs = ethnicity_origin_probs.rename(
-            columns={"origin": "ethnicity_origin"}
-        )
-        ethnicity_origin_cpd = self.fill_na_and_gen_cpd(
-            ethnicity_origin_probs, "ethnicity_origin", ["zip_prefix4", "ethnicity"]
-        )
-
-        # Treated as uniform since it will be generated from race_group and ethnicity_origin
-        vals = torch.tensor([[1.0] * len(self.variables["ethnic_background"])]).T
-        ethnic_background_cpd = TabularCPD(
-            variable="ethnic_background",
-            variable_card=len(self.variables["ethnic_background"]),
-            values=tensor_normalize(vals, config.get_dtype(), config.get_device()),
-            state_names={
-                "ethnic_background": list(self.variables["ethnic_background"])
-            },
+            data.race_dist, "race_group", ["zip_prefix4"]
         )
 
         last_name_cpd = TabularCPD(
@@ -329,10 +282,10 @@ class RUPersonGenerator(CountryPersonGenerator):
             values=tensor_normalize(
                 data.last_name_dist.values, config.get_dtype(), config.get_device()
             ),
-            evidence=["ethnic_background"],
-            evidence_card=[len(self.variables[k]) for k in ["ethnic_background"]],
+            evidence=["race_group"],
+            evidence_card=[len(self.variables[k]) for k in ["race_group"]],
             state_names={
-                k: list(self.variables[k]) for k in ["ethnic_background", "last_name"]
+                k: list(self.variables[k]) for k in ["race_group", "last_name"]
             },
         )
 
@@ -344,13 +297,13 @@ class RUPersonGenerator(CountryPersonGenerator):
                 config.get_dtype(),
                 config.get_device(),
             ),
-            evidence=["ethnic_background", "sex"],
+            evidence=["race_group", "sex"],
             evidence_card=[
-                len(self.variables[k]) for k in ["ethnic_background", "sex"]
+                len(self.variables[k]) for k in ["race_group", "sex"]
             ],
             state_names={
                 k: list(self.variables[k])
-                for k in ["ethnic_background", "sex", "first_name"]
+                for k in ["race_group", "sex", "first_name"]
             },
         )
 
@@ -362,13 +315,13 @@ class RUPersonGenerator(CountryPersonGenerator):
                 config.get_dtype(),
                 config.get_device(),
             ),
-            evidence=["ethnic_background", "sex"],
+            evidence=["race_group", "sex"],
             evidence_card=[
-                len(self.variables[k]) for k in ["ethnic_background", "sex"]
+                len(self.variables[k]) for k in ["race_group", "sex"]
             ],
             state_names={
                 k: list(self.variables[k])
-                for k in ["ethnic_background", "sex", "middle_name"]
+                for k in ["race_group", "sex", "middle_name"]
             },
         )
 
@@ -383,15 +336,11 @@ class RUPersonGenerator(CountryPersonGenerator):
                 "marital_status": marital_cpd,
                 "education_level": education_cpd,
                 "bachelors_field": bachelors_cpd,
-                "ethnicity": ethnicity_cpd,
-                "race_broad": race_broad_cpd,
                 "race_group": race_group_cpd,
-                "ethnicity_origin": ethnicity_origin_cpd,
             },
             {
                 "occupation": occupation_cpd,
                 "detailed_occupation": detailed_occupation_cpd,
-                "ethnic_background": ethnic_background_cpd,
                 "last_name": last_name_cpd,
                 "first_name": first_name_cpd,
                 "middle_name": middle_name_cpd,
@@ -446,32 +395,6 @@ class RUPersonGenerator(CountryPersonGenerator):
         samples.loc[samples["age_group"] == "85_plus", "occupation"] = (
             "not_in_workforce"
         )
-
-        return samples
-
-    def generate_ethnic_background(self, samples: pd.DataFrame) -> pd.DataFrame:
-        """
-        Generate ethnic_background column based on ethnicity and race information.
-        If ethnicity is "hispanic or latino", use ethnicity_origin.
-        Otherwise, combine race_group and race_subgroup.
-
-        Args:
-            samples: DataFrame containing ethnicity, ethnicity_origin, race_group, and race_subgroup columns
-
-        Returns:
-            DataFrame with additional ethnic_background column
-        """
-
-        # For hispanic/latino individuals, use ethnicity_origin
-        hispanic_mask = samples["ethnicity"] == "hispanic or latino"
-
-        # Initialize ethnic_background with the race combination
-        samples["ethnic_background"] = samples["race_group"]
-
-        # Override with ethnicity_origin for hispanic/latino individuals
-        samples.loc[hispanic_mask, "ethnic_background"] = samples.loc[
-            hispanic_mask, "ethnicity_origin"
-        ]
 
         return samples
 
@@ -574,7 +497,6 @@ class RUPersonGenerator(CountryPersonGenerator):
                 self.append_age_groups,
             ],
             [
-                self.generate_ethnic_background,
                 self.set_pre_college_bachelors_to_na,
                 self.generate_education_bachelors_field,
             ],

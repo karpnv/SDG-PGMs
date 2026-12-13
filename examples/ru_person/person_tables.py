@@ -16,9 +16,6 @@ MEMBERS = {
     "occupation_dist": "occupation_by_education_age.parquet",
     "detailed_occupation_dist": "detailed_occupation_by_occupation_sex.parquet",
     "race_dist": "race_group_by_zip_prefix_race_broad.parquet",
-    "ethnicity_dist": "ethnicity_origin_by_zip_prefix_ethnicity.parquet",
-    "ethnicity_total_dist": "ethnicity_by_zip_prefix.parquet",
-    "race_ethnicity_dist": "race_broad_by_zip_prefix_ethnicity.parquet",
     "last_name_dist": "last_name_by_ethnic_background.parquet",
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
@@ -111,7 +108,9 @@ def write_tar(tables, out):
 
 def read_tar(path):
     with tarfile.open(path) as tar:
-        return {k: pd.read_parquet(io.BytesIO(tar.extractfile(m).read())) for k, m in MEMBERS.items()}
+        tables = {k: pd.read_parquet(io.BytesIO(tar.extractfile(m).read())) for k, m in MEMBERS.items()}
+    tables["race_dist"] = tables["race_dist"].drop(columns=["race_broad"], errors="ignore")
+    return tables
 
 
 def check_schema(t):
