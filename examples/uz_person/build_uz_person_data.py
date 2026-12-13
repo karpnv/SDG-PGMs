@@ -3,12 +3,12 @@
 Usage (from the project folder, after running the scrapers):
     python -m uz_person.build_uz_person_data data uz_person/data/person_data.tar
 
-Same 20 parquet members, column names and dtypes as us_person/data/person_data.tar, so the
-USPersonGenerator graph runs unchanged. Uzbek meaning of the US-named fields:
+Count tables use the us_person schema without synthetic streets or apartment numbers.
+Uzbek meaning of the US-named fields:
     zipcode          -> 7-digit SOATO district code (206 districts/cities)
     zip_prefix4      -> 4-digit SOATO region code (14 regions)
     zipcode_category -> "city" or "district"
-    city / county    -> district name; state -> region name
+    administrative_area -> district/city name; state -> region name
     race_group       -> nationality (census 2026, 8 groups); ethnicity/race_broad/origin are single placeholders
     education_level  -> census levels; "bachelors" = higher, "graduate" = postgraduate (names kept: the
                         generator hard-codes them)
@@ -16,7 +16,6 @@ USPersonGenerator graph runs unchanged. Uzbek meaning of the US-named fields:
     occupation       -> "labour_pool" / "not_in_workforce"; detailed_occupation -> industry sector (no
                         Uzbek occupation counts exist; siat has employment by sector and sex)
     names            -> interim: Wikidata (Uzbek citizens) + datacoon/russiannames for Russians
-    street / unit    -> SYNTHETIC: common street names, invented weights
 """
 import sys
 from pathlib import Path
@@ -24,8 +23,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from person_tables import (DEGREE_LEVELS, SEXES, address_tables, cat, check_schema, field_shares, labour_pool,
-                           read_tar, spread_ages, translit, write_tar, zipf)
+from person_tables import (DEGREE_LEVELS, SEXES, cat, check_schema, field_shares, labour_pool,
+                           read_tar, spread_ages, translit, write_tar)
 
 # siat age-group indicators: women 3132-3145, men 3146-3159, in this order
 GROUPS = ["0_2", "3_5", "6_7", "8_15", "16_17", "18_19", "20_24", "25_29", "30_34", "35_39",
@@ -78,15 +77,6 @@ GROUP_BANDS = {g: [] for g in ["0_2", "3_5", "6_7", "8_15"]} | {
     "60_64": ["5YRBANDS_Y60-64"], "65_plus": ["5YRBANDS_YGE65"]}
 GROUP_AGG_BAND = {g: "Y15-24" for g in ["16_17", "18_19", "20_24"]} | {
     g: "Y25-54" for g in ["25_29", "30_34", "35_39", "40_49", "50_59"]} | {"60_64": "Y55-64", "65_plus": "YGE65"}
-
-# SYNTHETIC addresses: well-known Uzbek street names, Zipf weights; apartments mostly in cities
-STREETS = [f"{n} koʻchasi" for n in ["Amir Temur", "Alisher Navoiy", "Mustaqillik", "Bobur", "Mirzo Ulugʻbek",
-                                     "Ibn Sino", "Navroʻz", "Bunyodkor", "Yangi hayot", "Tinchlik", "Doʻstlik",
-                                     "Bogʻishamol", "Paxtakor", "Guliston", "Istiqlol", "Mehnat", "Yoshlik",
-                                     "Bahor", "Gulzor", "Oʻzbekiston"]]
-FLATS = [f"xonadon {n}" for n in range(1, 81)]
-ADDRESSES = {"city": (zipf(STREETS), {"": 0.35} | {f: 0.65 / len(FLATS) for f in FLATS}),
-             "district": (zipf(STREETS), {"": 0.9} | {f: 0.1 / len(FLATS) for f in FLATS})}
 
 
 def load(data):
@@ -378,15 +368,13 @@ def build(data):
     occ, det = occupation_tables(src)
     occ = occ[occ.age_group_occupation.isin(ADULT_GROUPS)].copy()
     last, first, middle = name_tables(data, backgrounds)
-    streets, units = address_tables(ADDRESSES)
     agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in ADULT_GROUPS],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
     return {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
         "age_dist": cat(age_dist, ["age_group", "sex"]),
         "age_sex_dist": cat(age_sex, ["zipcode", "age_group", "sex"]),
-        "city_state_dist": cat(geo.rename(columns={"code": "zipcode", "name": "city", "region": "state"})[["zipcode", "city", "state"]].reset_index(drop=True), ["zipcode", "city", "state"]),
-        "county_dist": cat(geo.rename(columns={"code": "zipcode", "name": "county"})[["zipcode", "county"]].reset_index(drop=True), ["county"]),
+        "geography_dist": cat(geo.rename(columns={"code": "zipcode", "name": "administrative_area", "region": "state"})[["zipcode", "administrative_area", "state"]].reset_index(drop=True), ["zipcode", "administrative_area", "state"]),
         "marital_dist": cat(marital_table(src, age_sex), ["zipcode", "sex", "age_group_marital", "marital_status"]),
         "education_dist": cat(education_table(src, age_sex, geo), ["zipcode", "sex", "age_group_education", "education_level"]),
         "bachelors_dist": cat(bachelors_table(src, age_sex), ["zipcode", "sex", "age_group_bachelors", "bachelors_field"]),
@@ -397,7 +385,6 @@ def build(data):
         "ethnicity_total_dist": cat(eth_total, ["zip_prefix4", "ethnicity"]),
         "race_ethnicity_dist": cat(race_eth, ["zip_prefix4", "ethnicity", "race_broad"]),
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
-        "street_name_dist": streets, "unit_dist": units,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
     }
 

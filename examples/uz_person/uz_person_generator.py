@@ -5,7 +5,6 @@ Then: from uz_person.uz_person_generator import UZPersonGenerator
 """
 
 import logging
-import random
 import uuid
 from collections.abc import Callable
 from pathlib import Path
@@ -40,8 +39,7 @@ PERSON_DATA_TARFILE_PATHS = {
     "total_dist": "population_by_zipcode.parquet",
     "age_dist": "age_by_age_group_sex.parquet",
     "age_sex_dist": "age_group_sex_by_zipcode.parquet",
-    "city_state_dist": "city_state_by_zipcode.parquet",
-    "county_dist": "county_by_zipcode.parquet",
+    "geography_dist": "geography_by_zipcode.parquet",
     "marital_dist": "marital_status_by_age_sex_zipcode.parquet",
     "education_dist": "education_by_age_sex_zipcode.parquet",
     "bachelors_dist": "bachelors_field_by_age_sex_zipcode.parquet",
@@ -51,8 +49,6 @@ PERSON_DATA_TARFILE_PATHS = {
     "last_name_dist": "last_name_by_ethnic_background.parquet",
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
-    "street_name_dist": "street_name_by_zipcode_category.parquet",
-    "unit_dist": "unit_by_zipcode_category.parquet",
     "age_group_map": "age_group_map.parquet",
 }
 
@@ -72,9 +68,6 @@ class UZPersonGenerator(CountryPersonGenerator):
     def get_variables(self, data: UZPersonData) -> dict[str, list[str]]:
         return {
             "zipcode": list(data.total_dist["zipcode"].cat.categories),
-            "zipcode_category": list(
-                data.total_dist["zipcode_category"].cat.categories
-            ),
             "zip_prefix4": list(data.total_dist["zip_prefix4"].cat.categories),
             "sex": list(data.age_sex_dist["sex"].cat.categories),
             "age": list(data.age_dist["age"].cat.categories),
@@ -109,12 +102,10 @@ class UZPersonGenerator(CountryPersonGenerator):
             "last_name": list(data.last_name_dist.index.categories),
             "first_name": list(data.first_name_dist.index.categories),
             "middle_name": list(data.middle_name_dist.index.categories),
-            "street_name": list(data.street_name_dist["street_name"].cat.categories),
-            "unit": list(data.unit_dist["unit"].cat.categories),
-            "city": list(data.city_state_dist["city"].cat.categories),
-            "state": list(data.city_state_dist["state"].cat.categories),
+            "administrative_area": list(data.geography_dist["administrative_area"].cat.categories),
+            "state": list(data.geography_dist["state"].cat.categories),
             # Not a PGM node; declared so that `country` can be passed via
-            # `generate_samples(evidence=...)` for symmetry with city/state
+            # `generate_samples(evidence=...)` for symmetry with administrative_area/state
             # (both are also derived in post-processing).
             "country": [self.COUNTRY],
         }
@@ -124,7 +115,6 @@ class UZPersonGenerator(CountryPersonGenerator):
         # These will be treated like any other variable,
         # except that they are removed from the final samples
         return [
-            "zipcode_category",
             "zip_prefix4",
             "age_group",
             "age_group_education",
@@ -159,8 +149,6 @@ class UZPersonGenerator(CountryPersonGenerator):
                 Edge(start="sex", end="age"),
             ],
             [
-                Edge(start="zipcode_category", end="street_name"),
-                Edge(start="zipcode_category", end="unit"),
                 Edge(start="zipcode", end="marital_status"),
                 Edge(start="sex", end="marital_status"),
                 Edge(start="age_group_marital", end="marital_status"),
@@ -187,15 +175,8 @@ class UZPersonGenerator(CountryPersonGenerator):
 
     def get_mappings(self, data: UZPersonData) -> dict[str, pd.DataFrame]:
         """Load deterministic mappings for use in postprocessing."""
-        county_dist = (
-            data.county_dist.groupby("zipcode", observed=True)["county"]
-            .apply(list)
-            .reset_index()
-        )
         return {
-            "zipcode_category": data.total_dist[["zipcode", "zipcode_category"]],
-            "city_state_zip": data.city_state_dist[["zipcode", "city", "state"]],
-            "county_zip": county_dist,
+            "geography_zip": data.geography_dist[["zipcode", "administrative_area", "state"]],
             "age_group": data.age_group_map,
         }
 
@@ -215,17 +196,6 @@ class UZPersonGenerator(CountryPersonGenerator):
                 config.get_device(),
             ),
             state_names={"zipcode": list(self.variables["zipcode"])},
-        )
-
-        # Calculate address probabilities. pseudocount=0 is intentional: the
-        # observed support for (zipcode_category, street_name) and
-        # (zipcode_category, unit) is structurally complete in this example's
-        # input, so smoothing would introduce spurious mass.
-        street_name_cpd = self.fill_na_and_gen_cpd(
-            data.street_name_dist, "street_name", ["zipcode_category"], pseudocount=0
-        )
-        unit_cpd = self.fill_na_and_gen_cpd(
-            data.unit_dist, "unit", ["zipcode_category"], pseudocount=0
         )
 
         # Calculate sex probabilities
@@ -351,8 +321,6 @@ class UZPersonGenerator(CountryPersonGenerator):
                 "age": age_cpd,
             },
             {
-                "street_name": street_name_cpd,
-                "unit": unit_cpd,
                 "marital_status": marital_cpd,
                 "education_level": education_cpd,
                 "bachelors_field": bachelors_cpd,
@@ -370,17 +338,9 @@ class UZPersonGenerator(CountryPersonGenerator):
 
     def generate_zipcode_groups(self, samples: pd.DataFrame) -> pd.DataFrame:
         """
-        Postprocess zipcodes to generate 4-digit prefixes and categories.
+        Generate 4-digit SOATO region prefixes.
         """
         samples["zip_prefix4"] = samples["zipcode"].str[:4]
-        samples = pd.merge(
-            samples,
-            self.mappings["zipcode_category"],
-            how="left",
-            left_on="zipcode",
-            right_on="zipcode",
-            validate="m:1",
-        )
         return samples
 
     def generate_education_bachelors_field(self, samples: pd.DataFrame) -> pd.DataFrame:
@@ -426,50 +386,18 @@ class UZPersonGenerator(CountryPersonGenerator):
 
         return samples
 
-    def append_city_state_country(self, samples: pd.DataFrame) -> pd.DataFrame:
-        """
-        Append the city and state based on zipcode.
-        Country is set to "Uzbekistan".
-
-        Args:
-            samples: DataFrame containing generated records
-
-        Returns:
-            DataFrame with additional city and state columns
-        """
+    def append_geography(self, samples: pd.DataFrame) -> pd.DataFrame:
+        """Append administrative area, region and country by SOATO code."""
         samples = pd.merge(
             samples,
-            self.mappings["city_state_zip"],
+            self.mappings["geography_zip"],
             how="left",
-            left_on="zipcode",
-            right_on="zipcode",
+            on="zipcode",
             validate="m:1",
         )
-        samples["city"] = samples["city"].astype(str)
+        samples["administrative_area"] = samples["administrative_area"].astype(str)
         samples["state"] = samples["state"].astype(str)
         samples["country"] = self.COUNTRY
-        return samples
-
-    def append_county(self, samples: pd.DataFrame) -> pd.DataFrame:
-        """
-        Append the county based on zipcode.
-        Requires sampling one of the counties mapped to the zipcode.
-
-        Args:
-            samples: DataFrame containing generated records
-
-        Returns:
-            DataFrame with additional county column
-        """
-        samples = pd.merge(
-            samples,
-            self.mappings["county_zip"],
-            how="left",
-            left_on="zipcode",
-            right_on="zipcode",
-        )
-        samples["county"] = samples["county"].apply(lambda x: random.choice(x))
-        samples["county"] = samples["county"].astype(str)
         return samples
 
     def append_age_groups(self, samples: pd.DataFrame) -> pd.DataFrame:
@@ -530,8 +458,7 @@ class UZPersonGenerator(CountryPersonGenerator):
             ],
             [
                 self.convert_names_to_titlecase,
-                self.append_city_state_country,
-                self.append_county,
+                self.append_geography,
                 self.postprocess_occupation,
                 self.add_birth_date,
                 self.add_uuid,

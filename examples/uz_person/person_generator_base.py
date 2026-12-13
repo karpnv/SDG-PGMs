@@ -21,11 +21,6 @@ class CountryPersonGenerator(PGMGenerator):
         # names are stored in proper case; str.title() would capitalise "oʻgʻli" / "qizi"
         return samples
 
-    def append_city_state_country(self, samples):
-        samples = super().append_city_state_country(samples)
-        samples["country"] = self.COUNTRY
-        return samples
-
     def feminize_surnames(self, samples):
         female = samples["sex"] == "Female"
         samples.loc[female, "last_name"] = samples.loc[female, "last_name"].map(feminine_surname)

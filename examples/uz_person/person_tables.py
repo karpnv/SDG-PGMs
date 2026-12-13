@@ -1,16 +1,20 @@
 """Shared helpers for building us_person-format count tables (Uzbekistan, Russia)."""
 import io
 import tarfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import smart_open
 
 SEXES = ["Female", "Male"]
 DEGREE_LEVELS = ["bachelors", "graduate"]  # hard-coded in USPersonGenerator
 MEMBERS = {
-    "total_dist": "population_by_zipcode.parquet", "age_dist": "age_by_age_group_sex.parquet",
-    "age_sex_dist": "age_group_sex_by_zipcode.parquet", "city_state_dist": "city_state_by_zipcode.parquet",
-    "county_dist": "county_by_zipcode.parquet", "marital_dist": "marital_status_by_age_sex_zipcode.parquet",
+    "total_dist": "population_by_zipcode.parquet",
+    "age_dist": "age_by_age_group_sex.parquet",
+    "age_sex_dist": "age_group_sex_by_zipcode.parquet",
+    "geography_dist": "geography_by_zipcode.parquet",
+    "marital_dist": "marital_status_by_age_sex_zipcode.parquet",
     "education_dist": "education_by_age_sex_zipcode.parquet",
     "bachelors_dist": "bachelors_field_by_age_sex_zipcode.parquet",
     "occupation_dist": "occupation_by_education_age.parquet",
@@ -22,8 +26,7 @@ MEMBERS = {
     "last_name_dist": "last_name_by_ethnic_background.parquet",
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
-    "street_name_dist": "street_name_by_zipcode_category.parquet",
-    "unit_dist": "unit_by_zipcode_category.parquet", "age_group_map": "age_group_map.parquet",
+    "age_group_map": "age_group_map.parquet",
 }
 CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
                ["a", "b", "v", "g", "d", "e", "yo", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
@@ -97,22 +100,6 @@ def field_shares(uis_csv):
         out[sex] = s.set_index("field").value / s.value.sum()
     return out
 
-
-def address_tables(categories):
-    """categories: {zipcode_category: (streets {name: weight}, units {unit: weight})} -> two count tables."""
-    st = [{"zipcode_category": c, "street_name": n, "count": int(round(w * 1e4))}
-          for c, (streets, _) in categories.items() for n, w in streets.items()]
-    un = [{"zipcode_category": c, "unit": n, "count": int(round(w * 1e4))}
-          for c, (_, units) in categories.items() for n, w in units.items()]
-    return (cat(pd.DataFrame(st), ["zipcode_category", "street_name"]),
-            cat(pd.DataFrame(un), ["zipcode_category", "unit"]))
-
-
-def zipf(names, s=1.0):
-    w = 1 / np.arange(1, len(names) + 1) ** s
-    return dict(zip(names, w / w.sum()))
-
-
 def write_tar(tables, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(out, "w") as tar:
@@ -125,18 +112,35 @@ def write_tar(tables, out):
             tar.addfile(info, buf)
 
 
-def read_tar(path):
-    with tarfile.open(path) as tar:
-        return {k: pd.read_parquet(io.BytesIO(tar.extractfile(m).read())) for k, m in MEMBERS.items()}
+def read_tar(path, members=None):
+    """Read current tables, adapting the geography of existing archives."""
+    members = MEMBERS if members is None else members
+    stream = smart_open.open(str(path), "rb") if isinstance(path, (str, Path)) else path
+    with stream, tarfile.open(fileobj=stream) as tar:
+        def table(member):
+            return pd.read_parquet(io.BytesIO(tar.extractfile(member).read()))
+
+        tables = {}
+        for key, member in members.items():
+            if key == "geography_dist" and member not in tar.getnames():
+                # Legacy city duplicated county. Keep county's value and the
+                # region, without inventing a city or changing territory names.
+                area = table("county_by_zipcode.parquet")[["zipcode", "county"]]
+                region = table("city_state_by_zipcode.parquet")[["zipcode", "state"]]
+                tables[key] = area.merge(region, on="zipcode", validate="1:1").rename(
+                    columns={"county": "administrative_area"}
+                )
+            else:
+                tables[key] = table(member)
+        return tables
 
 
 def check_schema(t):
     """What USPersonGenerator relies on: shared categories line up across tables, counts are valid."""
     z = set(t["total_dist"].zipcode)
-    for k in ["age_sex_dist", "marital_dist", "education_dist", "bachelors_dist", "city_state_dist", "county_dist"]:
+    for k in ["age_sex_dist", "marital_dist", "education_dist", "bachelors_dist", "geography_dist"]:
         assert set(t[k].zipcode) == z, f"{k}: zipcodes differ"
     assert set(t["total_dist"].zipcode.str[:4]) == set(t["total_dist"].zip_prefix4) == set(t["race_dist"].zip_prefix4)
-    assert set(t["street_name_dist"].zipcode_category) == set(t["unit_dist"].zipcode_category) == set(t["total_dist"].zipcode_category)
     agm = t["age_group_map"]
     assert set(agm.age_group) == set(t["age_sex_dist"].age_group) == set(t["age_dist"].age_group)
     for col, k in [("age_group_marital", "marital_dist"), ("age_group_education", "education_dist"),

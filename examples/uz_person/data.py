@@ -6,9 +6,11 @@ from pydantic import BaseModel, ConfigDict
 
 from pgms.data_ingest.data_banks import TarFileMixin
 
+from .person_tables import read_tar
+
 
 class UZPersonData(BaseModel, TarFileMixin):
-    """Container for US person count distributions."""
+    """Container for Uzbekistan person count distributions."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
@@ -16,8 +18,7 @@ class UZPersonData(BaseModel, TarFileMixin):
     age_dist: pd.DataFrame
     age_group_map: pd.DataFrame
     age_sex_dist: pd.DataFrame
-    city_state_dist: pd.DataFrame
-    county_dist: pd.DataFrame
+    geography_dist: pd.DataFrame
     marital_dist: pd.DataFrame
     education_dist: pd.DataFrame
     bachelors_dist: pd.DataFrame
@@ -27,5 +28,7 @@ class UZPersonData(BaseModel, TarFileMixin):
     last_name_dist: pd.DataFrame
     first_name_dist: pd.DataFrame
     middle_name_dist: pd.DataFrame
-    street_name_dist: pd.DataFrame
-    unit_dist: pd.DataFrame
+
+    @classmethod
+    def from_tarfile(cls, data_file, tarfile_subpaths):
+        return cls(**read_tar(data_file, tarfile_subpaths))
