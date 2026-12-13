@@ -1,4 +1,4 @@
-"""Build Uzbekistan count tables in the us_person (SDG-PGMs) schema.
+"""Build Uzbekistan count tables for people aged 18+ in the us_person (SDG-PGMs) schema.
 
 Usage (from the project folder, after running the scrapers):
     python -m uz_person.build_uz_person_data data uz_person/data/person_data.tar
@@ -33,6 +33,9 @@ GROUPS = ["0_2", "3_5", "6_7", "8_15", "16_17", "18_19", "20_24", "25_29", "30_3
 GROUP_SPAN = {"0_2": (0, 2), "3_5": (3, 5), "6_7": (6, 7), "8_15": (8, 15), "16_17": (16, 17),
               "18_19": (18, 19), "20_24": (20, 24), "25_29": (25, 29), "30_34": (30, 34),
               "35_39": (35, 39), "40_49": (40, 49), "50_59": (50, 59), "60_64": (60, 64), "65_plus": (65, 100)}
+
+MIN_AGE = 18
+ADULT_GROUPS = [g for g in GROUPS if GROUP_SPAN[g][0] >= MIN_AGE]
 
 # --- Census 2026 press release (stat.uz, 13 Nov 2026), national figures, thousands or % ----------
 # p.4 marital status of population 15+ by sex (thousand); married = registered + unregistered union,
@@ -121,7 +124,9 @@ def age_tables(src, geo):
     bands = [(int(r.age_group.split("-")[0].split()[0]), int(r.age_group.split("-")[1]) if "-" in r.age_group else None,
               r.females, r.males) for _, r in c.iterrows()]
     group_of = lambda age: next(k for k, (s, e) in GROUP_SPAN.items() if s <= age <= e)  # noqa: E731
-    return age_sex, spread_ages(bands, group_of)
+    age_dist = spread_ages(bands, group_of)
+    return (age_sex[age_sex.age_group.isin(ADULT_GROUPS)].copy(),
+            age_dist[age_dist.age >= MIN_AGE].copy())
 
 
 def by_group(age_sex, key_of_group):
@@ -329,9 +334,10 @@ def build(data):
     total["zip_prefix4"] = total.zipcode.str[:4]
     race, eth_total, race_eth, eth_origin, backgrounds = ethnicity_tables(src, regions)
     occ, det = occupation_tables(src)
+    occ = occ[occ.age_group_occupation.isin(ADULT_GROUPS)].copy()
     last, first, middle = name_tables(data, backgrounds)
     streets, units = address_tables(ADDRESSES)
-    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items()],
+    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in ADULT_GROUPS],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
     return {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
@@ -360,15 +366,15 @@ def check(out):
     n = check_schema(t)
     pop = t["age_sex_dist"]["count"].sum()
     e = t["education_dist"]
-    adult = e[~e.age_group_education.isin(["under_8", "8_15"])]
-    hi = adult[adult.education_level.isin(DEGREE_LEVELS)]["count"].sum() / adult["count"].sum()
+    hi = e[e.education_level.isin(DEGREE_LEVELS)]["count"].sum() / e["count"].sum()
     m = t["marital_dist"]
-    m15 = m[m.age_group_marital != "under_16"]
-    married = m15[m15.marital_status == "married"]["count"].sum() / m15["count"].sum()
+    married = m[m.marital_status == "married"]["count"].sum() / m["count"].sum()
     r = t["race_dist"]
     uzb = r[r.race_group == "Uzbeks"]["count"].sum() / r["count"].sum()
-    assert 38e6 < pop < 40e6 and 0.10 < hi < 0.14 and 0.62 < married < 0.78 and 0.88 < uzb < 0.91, (pop, hi, married, uzb)
-    print(f"check ok: {len(t)} tables, {n} districts, pop {pop:,}, higher-ed (16+) {hi:.1%}, married (16+) {married:.1%}, "
+    assert (t["age_dist"].age >= MIN_AGE).all(), "underage people in age_dist"
+    assert pop == t["total_dist"]["count"].sum(), "population totals differ"
+    assert 24e6 < pop < 27e6 and 0.10 < hi < 0.14 and 0.62 < married < 0.78 and 0.88 < uzb < 0.91, (pop, hi, married, uzb)
+    print(f"check ok: {len(t)} tables, {n} districts, pop {pop:,}, higher-ed (18+) {hi:.1%}, married (18+) {married:.1%}, "
           f"Uzbeks {uzb:.1%}, {t['bachelors_dist'].bachelors_field.nunique()} fields, names: {len(t['first_name_dist'])} first, "
           f"{len(t['last_name_dist'])} last, {len(t['middle_name_dist'])} patronymic")
 

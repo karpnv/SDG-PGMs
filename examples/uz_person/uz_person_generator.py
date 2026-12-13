@@ -409,7 +409,7 @@ class UZPersonGenerator(CountryPersonGenerator):
     def postprocess_occupation(self, samples: pd.DataFrame) -> pd.DataFrame:
         """
         Change occupation to detailed occupation and set to
-        'not_in_workforce' for individuals over 85.
+        'not_in_workforce' for individuals aged 65 or older.
 
         Args:
             samples: DataFrame containing occupation column
@@ -420,7 +420,7 @@ class UZPersonGenerator(CountryPersonGenerator):
 
         samples["occupation"] = samples["detailed_occupation"]
         samples = samples.drop(columns=["detailed_occupation"])
-        samples.loc[samples["age_group"] == "85_plus", "occupation"] = (
+        samples.loc[samples["age"] >= 65, "occupation"] = (
             "not_in_workforce"
         )
 
