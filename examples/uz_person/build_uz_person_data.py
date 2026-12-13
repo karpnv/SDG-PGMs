@@ -274,39 +274,81 @@ def ethnicity_tables(src, regions):
     return race, eth_total, race_eth, eth_origin, sorted(c.ethnicity.unique())
 
 
+# Editorial corrections from report.md; keys use the transliterated spelling.
+# Genadiy / Genadevich / Genadevna remain valid source variants.
+FIRST_NAME_FIXES = {"Aleksanr": "Aleksandr", "Aleksand": "Aleksandr"}
+FIRST_NAME_SEX_FIXES = {"Alisher": "male", "Shukurjon": "male", "Anush": "female", "Ninel": "female"}
+EXCLUDED_FIRST_NAMES = {"Hope", "Arutyunyan"}
+MIDDLE_NAME_FIXES = {"Vladimrovna": "Vladimirovna", "Nikitovich": "Nikitich", "Nikitovna": "Nikitichna"}
+EXCLUDED_MIDDLE_NAMES = {"Anushovna"}
+SURNAME_FIXES = {"Abdurakhmanova": "Abdurakhmanov"}
+
+
 def name_tables(data, backgrounds):
     """Interim names: Uzbek-citizen names on Wikidata (CC0) minus Slavic ones; Russians from
     datacoon/russiannames (BSD-3), transliterated. 'Other' mixes both half and half."""
     rn = data / "raw/ru/russiannames"
-    first_ru, mid_ru, sur_ru = (pd.read_parquet(rn / f"{f}.parquet") for f in ["names", "midnames", "surnames"])
+    first_ru, mid_ru, sur_ru = (pd.read_parquet(rn / f"{f}.parquet").copy() for f in ["names", "midnames", "surnames"])
+
+    def spelling(values, fixes):
+        return values.map(lambda v: translit(v.strip()) if isinstance(v, str) else v).replace(fixes)
+
+    # Apply corrections before pooling and before constructing patronymics, so
+    # invalid first names cannot also become fathers' names.
+    first_ru["text"] = spelling(first_ru.text, FIRST_NAME_FIXES)
+    for name, sex in FIRST_NAME_SEX_FIXES.items():
+        first_ru.loc[first_ru.text == name, "gender"] = {"male": "m", "female": "f"}[sex]
+    first_ru = first_ru[~first_ru.text.isin(EXCLUDED_FIRST_NAMES)].copy()
+    mid_ru["text"] = spelling(mid_ru.text, MIDDLE_NAME_FIXES)
+    mid_ru["fname"] = spelling(mid_ru.fname, FIRST_NAME_FIXES)
+    mid_ru = mid_ru[~mid_ru.text.isin(EXCLUDED_MIDDLE_NAMES | EXCLUDED_FIRST_NAMES)
+                    & ~mid_ru.fname.isin(EXCLUDED_FIRST_NAMES)].copy()
+    sur_ru["text"] = spelling(sur_ru.text, SURNAME_FIXES)
 
     # spelling variants: Sergej/Sergey, Yelena/Elena, Yevgeny/Evgeniy, Artyom/Artem, Alexander/Aleksandr
     def norm(s):
+        if not isinstance(s, str):
+            return ""
         s = s.lower().replace("x", "ks").replace("yo", "e").replace("ye", "e").replace("j", "y")
         return s.replace("iy", "y").replace("ander", "andr")
 
     slav = {norm(translit(t)) for t, e in zip(first_ru.text, first_ru.ethnic) if e is not None and "slav" in list(e)}
     wd = data / "raw/uz/wikidata"
-    given = pd.read_csv(wd / "given_names_uz_citizens.csv")
-    given = given[given.name.str.fullmatch(r"[A-Za-z'‘’ -]+") & ~given.name.map(norm).isin(slav)]
-    fam = pd.read_csv(wd / "family_names_uz_citizens.csv")
+    given = pd.read_csv(wd / "given_names_uz_citizens.csv").copy()
+    given["name"] = spelling(given.name, FIRST_NAME_FIXES)
+    for name, sex in FIRST_NAME_SEX_FIXES.items():
+        given.loc[given.name == name, "sex"] = sex
+    given = given[given.name.str.fullmatch(r"[A-Za-z'‘’ -]+", na=False)
+                  & ~given.name.isin(EXCLUDED_FIRST_NAMES) & ~given.name.map(norm).isin(slav)]
+    fam = pd.read_csv(wd / "family_names_uz_citizens.csv").copy()
+    fam["name"] = spelling(fam.name, SURNAME_FIXES)
     ru_common = {norm(translit(t)) for t in sur_ru[sur_ru.gender == "m"].nlargest(500, "count").text}
-    fam = fam[(fam.sex == "male") & fam.name.str.fullmatch(r"[A-Za-z'‘’ -]+") & ~fam.name.map(norm).isin(ru_common)]
+    # Keep explicitly corrected Uzbek surnames even if their male form is also
+    # found in the Russian pool; otherwise the correction could delete them.
+    ru_common.difference_update(norm(name) for name in SURNAME_FIXES.values())
+    fam = fam[(fam.sex == "male") & fam.name.str.fullmatch(r"[A-Za-z'‘’ -]+", na=False) & ~fam.name.map(norm).isin(ru_common)]
 
     def top(df, gender, n):
-        d = df[df.gender == gender].nlargest(n, "count")
-        return pd.Series(d["count"].values, index=[translit(t) for t in d.text]).groupby(level=0).sum()
+        # Merge spelling variants before the cutoff, preserving combined counts.
+        s = df[df.gender == gender].groupby("text")["count"].sum().nlargest(n)
+        s.index.name = None
+        return s
 
     uz_first = {"Male": given[given.sex == "male"].groupby("name")["n"].sum(),
                 "Female": given[given.sex == "female"].groupby("name")["n"].sum()}
     ru_first = {"Male": top(first_ru, "m", 300), "Female": top(first_ru, "f", 300)}
     uz_mid = {"Male": uz_first["Male"].rename(lambda s: f"{s} oʻgʻli"), "Female": uz_first["Male"].rename(lambda s: f"{s} qizi")}
     ru_mid = {"Male": top(mid_ru, "m", 300), "Female": top(mid_ru, "f", 300)}
+    # Store only masculine surnames; the existing sample step feminizes them.
     uz_last = fam.groupby("name")["n"].sum()
     ru_last = top(sur_ru, "m", 2000)
 
     def pick(bg, uz, ru):
-        norm_w = lambda s: s / s.sum()  # noqa: E731
+        def norm_w(s):
+            total = s.sum()
+            if s.empty or not np.isfinite(total) or total <= 0:
+                raise ValueError(f"Empty or invalid name pool for {bg} after corrections.")
+            return s / total
         if bg == "Russians":
             return norm_w(ru)
         if bg == "Other":

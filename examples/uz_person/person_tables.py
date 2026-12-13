@@ -160,16 +160,30 @@ def check_schema(t):
 
 
 def feminine_surname(name: str) -> str:
-    """Karimov -> Karimova, Aliyev -> Aliyeva, Pushkin -> Pushkina, Ostrovskiy -> Ostrovskaya."""
+    """Feminize masculine surnames, including hard and soft adjective endings."""
     import re
+    if "-" in name:
+        return "-".join(feminine_surname(part) for part in name.split("-"))
+    # These are not adjectives, despite the similar ending.
+    if name.lower() in {"tsoy", "tsoi", "sysoy", "sysoi", "koy", "choy", "khoy", "roy"}:
+        return name
     if re.search(r"(ov|ev|in|yn)$", name):
         return name + "a"
+    # Belyy -> Belaya, Mozgovoy -> Mozgovaya, Gladkiy -> Gladkaya.
+    if re.search(r"(yy|oy|kiy|giy|khiy|zhiy|chiy|shiy)$", name):
+        return name[:-2] + "aya"
+    # Siniy -> Sinyaya, Zimniy -> Zimnyaya.
+    if name.endswith("niy"):
+        return name[:-2] + "yaya"
     return re.sub(r"(skiy|skii|sky)$", "skaya", name)
 
 
 if __name__ == "__main__":
     cases = {"Karimov": "Karimova", "Abdullayev": "Abdullayeva", "Pushkin": "Pushkina",
-             "Ostrovskiy": "Ostrovskaya", "Ibraguimov": "Ibraguimova", "Tursunzoda": "Tursunzoda"}
+             "Ostrovskiy": "Ostrovskaya", "Ibraguimov": "Ibraguimova", "Tursunzoda": "Tursunzoda",
+             "Belyy": "Belaya", "Mozgovoy": "Mozgovaya", "Gladkiy": "Gladkaya",
+             "Siniy": "Sinyaya", "Zimniy": "Zimnyaya",
+             }
     for male, female in cases.items():
         assert feminine_surname(male) == female, (male, feminine_surname(male))
     print("feminine_surname ok")
