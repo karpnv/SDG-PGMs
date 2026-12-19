@@ -41,18 +41,9 @@ ADULT_GROUPS = [g for g in GROUPS if GROUP_SPAN[g][0] >= MIN_AGE]
 # divorced = legally divorced + separated
 MARITAL_BY_SEX = {"Male": {"never_married": 3263.5, "married": 9781.6 + 152.0, "widowed": 208.5, "divorced": 120.3 + 90.4},
                   "Female": {"never_married": 2187.5, "married": 9685.7 + 195.2, "widowed": 981.5, "divorced": 381.5 + 126.4}}
-# p.6 educational attainment, % of each group; level order: higher+postgrad, specialised, general, basic, primary
-EDU_LEVELS5 = ["higher", "specialised_secondary_vocational", "general_secondary", "basic_secondary", "primary"]
-EDU_BY_AGE = {"15_24": [6.5, 18.1, 40.7, 23.6, 11.0], "25_49": [14.0, 45.7, 38.2, 2.1, 0.0],
-              "50_54": [9.6, 40.6, 46.9, 2.8, 0.0], "55_59": [12.5, 35.8, 48.8, 2.9, 0.0],
-              "60_64": [13.4, 28.0, 55.6, 3.0, 0.0], "65_69": [13.8, 25.2, 57.8, 3.1, 0.0],
-              "70_plus": [15.5, 22.3, 58.4, 2.7, 1.1]}
-HIGHER_BY_SEX_AGE = {"Male": dict(zip(EDU_BY_AGE, [6.7, 16.4, 10.0, 11.2, 17.0, 18.6, 22.7])),
-                     "Female": dict(zip(EDU_BY_AGE, [6.3, 11.6, 9.2, 13.7, 10.1, 9.6, 9.1]))}
-EDU_TOTAL = np.array([12.0, 35.8, 42.8, 6.9, 2.4])
-EDU_BY_SEX = {"Male": np.array([13.9, 36.3, 40.4, 6.9, 2.5]), "Female": np.array([10.2, 35.4, 45.2, 6.9, 2.4])}
-EDU_URBAN, EDU_RURAL = np.array([14.2, 39.7, 37.4, 6.4, 2.3]), np.array([9.3, 31.0, 49.6, 7.5, 2.6])
-POSTGRAD_SHARE_OF_HIGHER = 41.8 / 3271.1  # p.5
+# census table 3.8 age bands -> education age groups of this builder
+EDU_BAND = {"15_24": "15_24", "25_49": "25_49", "50_54": "50_59", "55_59": "50_59", "60_64": "60_64",
+            "65_69": "65_plus", "70_plus": "65_plus"}
 EDU_LEVELS = ["no_education", "primary", "basic_secondary", "general_secondary",
               "specialised_secondary_vocational", "bachelors", "graduate"]
 EDU_AGG = {"no_education": "X", "primary": "BAS", "basic_secondary": "BAS", "general_secondary": "INT",
@@ -85,6 +76,7 @@ def load(data):
             "emp": rd("employment.csv"),
             "census_age": pd.read_csv(data / "uz/census2026_age_sex_by_region.csv"),
             "census_eth": pd.read_csv(data / "uz/census2026_ethnicity_sex_by_region.csv"),
+            "census_edu": pd.read_csv(Path(__file__).parent / "source_data/census2026_education_by_region_age_sex.csv"),
             "ilo_rate": pd.read_csv(data / "uz/ilo_EMP_DWAP_SEX_AGE_RT_A.csv"),
             "ilo_age_edu": pd.read_csv(data / "uz/ilo_EMP_DWAP_SEX_AGE_EDU_RT_A.csv"),
             "fields": field_shares(data / "uz/uis_fields.csv")}
@@ -167,30 +159,15 @@ def marital_table(src, age_sex):
     return pd.DataFrame(rows)
 
 
-def education_probs(src):
-    pops = census_pop(src, ["50_54", "55_59", "65_69", "70_plus"])
-    tot = lambda b: pops[b]["Male"] + pops[b]["Female"]  # noqa: E731
-    bands = dict(EDU_BY_AGE)
-    bands["50_59"] = (np.array(EDU_BY_AGE["50_54"]) * tot("50_54") + np.array(EDU_BY_AGE["55_59"]) * tot("55_59")) / (tot("50_54") + tot("55_59"))
-    bands["65_plus"] = (np.array(EDU_BY_AGE["65_69"]) * tot("65_69") + np.array(EDU_BY_AGE["70_plus"]) * tot("70_plus")) / (tot("65_69") + tot("70_plus"))
-    higher = {s: {**HIGHER_BY_SEX_AGE[s],
-                  "50_59": (HIGHER_BY_SEX_AGE[s]["50_54"] * pops["50_54"][s] + HIGHER_BY_SEX_AGE[s]["55_59"] * pops["55_59"][s]) / (pops["50_54"][s] + pops["55_59"][s]),
-                  "65_plus": (HIGHER_BY_SEX_AGE[s]["65_69"] * pops["65_69"][s] + HIGHER_BY_SEX_AGE[s]["70_plus"] * pops["70_plus"][s]) / (pops["65_69"][s] + pops["70_plus"][s])}
-              for s in SEXES}
-    out = {}
-    for band in ["15_24", "25_49", "50_59", "60_64", "65_plus"]:
-        for s in SEXES:
-            p = np.array(bands[band], float) / 100
-            p[1:] *= EDU_BY_SEX[s][1:] / EDU_TOTAL[1:]  # sex tilt on the non-higher levels
-            p[0] = higher[s][band] / 100  # higher-ed share by sex x age is published exactly
-            p[1:] *= (1 - p[0]) / p[1:].sum()
-            out[(s, band)] = p
-    return out
-
-
 def education_table(src, age_sex, geo):
-    base = education_probs(src)
-    u = geo.set_index("code").urban_share
+    """Census 2026 final table 3.8: level mix by sex and age band in each district's region.
+    shortcut: every district takes its region's mix; table 1.6's urban share could refine it per district."""
+    key = lambda s: s.lower().replace(" region", "").strip()  # noqa: E731
+    c = src["census_edu"].assign(band=lambda d: d.age_group.map(EDU_BAND), reg=lambda d: d.region.map(key))
+    n = c.dropna(subset=["band"]).groupby(["reg", "sex", "band", "education_level"])["count"].sum()
+    share = (n / n.groupby(level=[0, 1, 2]).transform("sum")).to_dict()
+    reg = geo.set_index("code").region.map(key)
+    assert reg.isin(c.reg).all(), "a district's region is missing from census table 3.8"
     pop = by_group(age_sex, {g: v[1] for g, v in AGE_GROUP_MAP.items()})
     rows = []
     for _, r in pop.iterrows():
@@ -199,15 +176,7 @@ def education_table(src, age_sex, geo):
         elif r.key == "8_15":
             p7 = dict.fromkeys(EDU_LEVELS, 0.0) | {"primary": 1.0}
         else:
-            ud = u[r.zipcode]
-            p = base[(r.sex, r.key)] * (ud * EDU_URBAN + (1 - ud) * EDU_RURAL) / EDU_TOTAL  # district urban mix
-            p /= p.sum()
-            p5 = dict(zip(EDU_LEVELS5, p))
-            p7 = {"no_education": 0.0, "primary": p5["primary"], "basic_secondary": p5["basic_secondary"],
-                  "general_secondary": p5["general_secondary"],
-                  "specialised_secondary_vocational": p5["specialised_secondary_vocational"],
-                  "bachelors": p5["higher"] * (1 - POSTGRAD_SHARE_OF_HIGHER),
-                  "graduate": p5["higher"] * POSTGRAD_SHARE_OF_HIGHER}
+            p7 = {lv: share.get((reg[r.zipcode], r.sex, r.key, lv), 0.0) for lv in EDU_LEVELS}
         rows += [{"zipcode": r.zipcode, "sex": r.sex, "age_group_education": r.key, "education_level": lv,
                   "count": int(round(r["count"] * p7[lv]))} for lv in EDU_LEVELS]
     return pd.DataFrame(rows)

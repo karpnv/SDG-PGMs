@@ -1,0 +1,1681 @@
+region,age_group,sex,education_level,count,year
+Republic of Uzbekistan,10_14,Male,graduate,0,2026
+Republic of Uzbekistan,15_24,Male,graduate,102,2026
+Republic of Uzbekistan,25_49,Male,graduate,13326,2026
+Republic of Uzbekistan,50_54,Male,graduate,2425,2026
+Republic of Uzbekistan,55_59,Male,graduate,1810,2026
+Republic of Uzbekistan,60_64,Male,graduate,1942,2026
+Republic of Uzbekistan,65_69,Male,graduate,1837,2026
+Republic of Uzbekistan,70_plus,Male,graduate,2801,2026
+Republic of Uzbekistan,10_14,Female,graduate,0,2026
+Republic of Uzbekistan,15_24,Female,graduate,129,2026
+Republic of Uzbekistan,25_49,Female,graduate,10723,2026
+Republic of Uzbekistan,50_54,Female,graduate,2033,2026
+Republic of Uzbekistan,55_59,Female,graduate,1479,2026
+Republic of Uzbekistan,60_64,Female,graduate,1072,2026
+Republic of Uzbekistan,65_69,Female,graduate,863,2026
+Republic of Uzbekistan,70_plus,Female,graduate,1222,2026
+Republic of Uzbekistan,10_14,Male,bachelors,0,2026
+Republic of Uzbekistan,15_24,Male,bachelors,201982,2026
+Republic of Uzbekistan,25_49,Male,bachelors,1131097,2026
+Republic of Uzbekistan,50_54,Male,bachelors,92516,2026
+Republic of Uzbekistan,55_59,Male,bachelors,89501,2026
+Republic of Uzbekistan,60_64,Male,bachelors,117713,2026
+Republic of Uzbekistan,65_69,Male,bachelors,100694,2026
+Republic of Uzbekistan,70_plus,Male,bachelors,136921,2026
+Republic of Uzbekistan,10_14,Female,bachelors,0,2026
+Republic of Uzbekistan,15_24,Female,bachelors,177558,2026
+Republic of Uzbekistan,25_49,Female,bachelors,783245,2026
+Republic of Uzbekistan,50_54,Female,bachelors,87264,2026
+Republic of Uzbekistan,55_59,Female,bachelors,113065,2026
+Republic of Uzbekistan,60_64,Female,bachelors,76459,2026
+Republic of Uzbekistan,65_69,Female,bachelors,59065,2026
+Republic of Uzbekistan,70_plus,Female,bachelors,62256,2026
+Republic of Uzbekistan,10_14,Male,specialised_secondary_vocational,0,2026
+Republic of Uzbekistan,15_24,Male,specialised_secondary_vocational,551415,2026
+Republic of Uzbekistan,25_49,Male,specialised_secondary_vocational,3117819,2026
+Republic of Uzbekistan,50_54,Male,specialised_secondary_vocational,393205,2026
+Republic of Uzbekistan,55_59,Male,specialised_secondary_vocational,333668,2026
+Republic of Uzbekistan,60_64,Male,specialised_secondary_vocational,218786,2026
+Republic of Uzbekistan,65_69,Male,specialised_secondary_vocational,160791,2026
+Republic of Uzbekistan,70_plus,Male,specialised_secondary_vocational,168068,2026
+Republic of Uzbekistan,10_14,Female,specialised_secondary_vocational,0,2026
+Republic of Uzbekistan,15_24,Female,specialised_secondary_vocational,499612,2026
+Republic of Uzbekistan,25_49,Female,specialised_secondary_vocational,3202753,2026
+Republic of Uzbekistan,50_54,Female,specialised_secondary_vocational,383323,2026
+Republic of Uzbekistan,55_59,Female,specialised_secondary_vocational,256193,2026
+Republic of Uzbekistan,60_64,Female,specialised_secondary_vocational,192621,2026
+Republic of Uzbekistan,65_69,Female,specialised_secondary_vocational,135235,2026
+Republic of Uzbekistan,70_plus,Female,specialised_secondary_vocational,123675,2026
+Republic of Uzbekistan,10_14,Male,general_secondary,0,2026
+Republic of Uzbekistan,15_24,Male,general_secondary,1202976,2026
+Republic of Uzbekistan,25_49,Male,general_secondary,2588501,2026
+Republic of Uzbekistan,50_54,Male,general_secondary,433691,2026
+Republic of Uzbekistan,55_59,Male,general_secondary,364827,2026
+Republic of Uzbekistan,60_64,Male,general_secondary,348171,2026
+Republic of Uzbekistan,65_69,Male,general_secondary,273204,2026
+Republic of Uzbekistan,70_plus,Male,general_secondary,289039,2026
+Republic of Uzbekistan,10_14,Female,general_secondary,0,2026
+Republic of Uzbekistan,15_24,Female,general_secondary,1167844,2026
+Republic of Uzbekistan,25_49,Female,general_secondary,2701839,2026
+Republic of Uzbekistan,50_54,Female,general_secondary,464775,2026
+Republic of Uzbekistan,55_59,Female,general_secondary,439366,2026
+Republic of Uzbekistan,60_64,Female,general_secondary,470082,2026
+Republic of Uzbekistan,65_69,Female,general_secondary,405773,2026
+Republic of Uzbekistan,70_plus,Female,general_secondary,476408,2026
+Republic of Uzbekistan,10_14,Male,basic_secondary,0,2026
+Republic of Uzbekistan,15_24,Male,basic_secondary,705223,2026
+Republic of Uzbekistan,25_49,Male,basic_secondary,136132,2026
+Republic of Uzbekistan,50_54,Male,basic_secondary,25906,2026
+Republic of Uzbekistan,55_59,Male,basic_secondary,21838,2026
+Republic of Uzbekistan,60_64,Male,basic_secondary,19066,2026
+Republic of Uzbekistan,65_69,Male,basic_secondary,15221,2026
+Republic of Uzbekistan,70_plus,Male,basic_secondary,11829,2026
+Republic of Uzbekistan,10_14,Female,basic_secondary,0,2026
+Republic of Uzbekistan,15_24,Female,basic_secondary,668017,2026
+Republic of Uzbekistan,25_49,Female,basic_secondary,147926,2026
+Republic of Uzbekistan,50_54,Female,basic_secondary,27761,2026
+Republic of Uzbekistan,55_59,Female,basic_secondary,25307,2026
+Republic of Uzbekistan,60_64,Female,basic_secondary,24619,2026
+Republic of Uzbekistan,65_69,Female,basic_secondary,21703,2026
+Republic of Uzbekistan,70_plus,Female,basic_secondary,23526,2026
+Republic of Uzbekistan,10_14,Male,primary,1764633,2026
+Republic of Uzbekistan,15_24,Male,primary,331653,2026
+Republic of Uzbekistan,25_49,Male,primary,566,2026
+Republic of Uzbekistan,50_54,Male,primary,176,2026
+Republic of Uzbekistan,55_59,Male,primary,49,2026
+Republic of Uzbekistan,60_64,Male,primary,16,2026
+Republic of Uzbekistan,65_69,Male,primary,0,2026
+Republic of Uzbekistan,70_plus,Male,primary,5583,2026
+Republic of Uzbekistan,10_14,Female,primary,1641070,2026
+Republic of Uzbekistan,15_24,Female,primary,309752,2026
+Republic of Uzbekistan,25_49,Female,primary,70,2026
+Republic of Uzbekistan,50_54,Female,primary,224,2026
+Republic of Uzbekistan,55_59,Female,primary,274,2026
+Republic of Uzbekistan,60_64,Female,primary,170,2026
+Republic of Uzbekistan,65_69,Female,primary,164,2026
+Republic of Uzbekistan,70_plus,Female,primary,9355,2026
+Republic of Uzbekistan,10_14,Male,no_education,467,2026
+Republic of Uzbekistan,15_24,Male,no_education,1106,2026
+Republic of Uzbekistan,25_49,Male,no_education,1941,2026
+Republic of Uzbekistan,50_54,Male,no_education,311,2026
+Republic of Uzbekistan,55_59,Male,no_education,296,2026
+Republic of Uzbekistan,60_64,Male,no_education,213,2026
+Republic of Uzbekistan,65_69,Male,no_education,167,2026
+Republic of Uzbekistan,70_plus,Male,no_education,153,2026
+Republic of Uzbekistan,10_14,Female,no_education,345,2026
+Republic of Uzbekistan,15_24,Female,no_education,683,2026
+Republic of Uzbekistan,25_49,Female,no_education,1462,2026
+Republic of Uzbekistan,50_54,Female,no_education,228,2026
+Republic of Uzbekistan,55_59,Female,no_education,191,2026
+Republic of Uzbekistan,60_64,Female,no_education,180,2026
+Republic of Uzbekistan,65_69,Female,no_education,122,2026
+Republic of Uzbekistan,70_plus,Female,no_education,112,2026
+Republic of Karakalpakstan,10_14,Male,graduate,0,2026
+Republic of Karakalpakstan,15_24,Male,graduate,4,2026
+Republic of Karakalpakstan,25_49,Male,graduate,560,2026
+Republic of Karakalpakstan,50_54,Male,graduate,119,2026
+Republic of Karakalpakstan,55_59,Male,graduate,83,2026
+Republic of Karakalpakstan,60_64,Male,graduate,59,2026
+Republic of Karakalpakstan,65_69,Male,graduate,57,2026
+Republic of Karakalpakstan,70_plus,Male,graduate,78,2026
+Republic of Karakalpakstan,10_14,Female,graduate,0,2026
+Republic of Karakalpakstan,15_24,Female,graduate,9,2026
+Republic of Karakalpakstan,25_49,Female,graduate,504,2026
+Republic of Karakalpakstan,50_54,Female,graduate,88,2026
+Republic of Karakalpakstan,55_59,Female,graduate,73,2026
+Republic of Karakalpakstan,60_64,Female,graduate,45,2026
+Republic of Karakalpakstan,65_69,Female,graduate,30,2026
+Republic of Karakalpakstan,70_plus,Female,graduate,21,2026
+Republic of Karakalpakstan,10_14,Male,bachelors,0,2026
+Republic of Karakalpakstan,15_24,Male,bachelors,12896,2026
+Republic of Karakalpakstan,25_49,Male,bachelors,61521,2026
+Republic of Karakalpakstan,50_54,Male,bachelors,5029,2026
+Republic of Karakalpakstan,55_59,Male,bachelors,4772,2026
+Republic of Karakalpakstan,60_64,Male,bachelors,6454,2026
+Republic of Karakalpakstan,65_69,Male,bachelors,5189,2026
+Republic of Karakalpakstan,70_plus,Male,bachelors,10760,2026
+Republic of Karakalpakstan,10_14,Female,bachelors,0,2026
+Republic of Karakalpakstan,15_24,Female,bachelors,12583,2026
+Republic of Karakalpakstan,25_49,Female,bachelors,56778,2026
+Republic of Karakalpakstan,50_54,Female,bachelors,6452,2026
+Republic of Karakalpakstan,55_59,Female,bachelors,7756,2026
+Republic of Karakalpakstan,60_64,Female,bachelors,4847,2026
+Republic of Karakalpakstan,65_69,Female,bachelors,3430,2026
+Republic of Karakalpakstan,70_plus,Female,bachelors,3107,2026
+Republic of Karakalpakstan,10_14,Male,specialised_secondary_vocational,0,2026
+Republic of Karakalpakstan,15_24,Male,specialised_secondary_vocational,37350,2026
+Republic of Karakalpakstan,25_49,Male,specialised_secondary_vocational,190215,2026
+Republic of Karakalpakstan,50_54,Male,specialised_secondary_vocational,28464,2026
+Republic of Karakalpakstan,55_59,Male,specialised_secondary_vocational,23392,2026
+Republic of Karakalpakstan,60_64,Male,specialised_secondary_vocational,15648,2026
+Republic of Karakalpakstan,65_69,Male,specialised_secondary_vocational,10740,2026
+Republic of Karakalpakstan,70_plus,Male,specialised_secondary_vocational,14133,2026
+Republic of Karakalpakstan,10_14,Female,specialised_secondary_vocational,0,2026
+Republic of Karakalpakstan,15_24,Female,specialised_secondary_vocational,32523,2026
+Republic of Karakalpakstan,25_49,Female,specialised_secondary_vocational,192995,2026
+Republic of Karakalpakstan,50_54,Female,specialised_secondary_vocational,27492,2026
+Republic of Karakalpakstan,55_59,Female,specialised_secondary_vocational,19614,2026
+Republic of Karakalpakstan,60_64,Female,specialised_secondary_vocational,15239,2026
+Republic of Karakalpakstan,65_69,Female,specialised_secondary_vocational,10216,2026
+Republic of Karakalpakstan,70_plus,Female,specialised_secondary_vocational,8418,2026
+Republic of Karakalpakstan,10_14,Male,general_secondary,0,2026
+Republic of Karakalpakstan,15_24,Male,general_secondary,66513,2026
+Republic of Karakalpakstan,25_49,Male,general_secondary,129811,2026
+Republic of Karakalpakstan,50_54,Male,general_secondary,22077,2026
+Republic of Karakalpakstan,55_59,Male,general_secondary,17648,2026
+Republic of Karakalpakstan,60_64,Male,general_secondary,16837,2026
+Republic of Karakalpakstan,65_69,Male,general_secondary,12764,2026
+Republic of Karakalpakstan,70_plus,Male,general_secondary,17493,2026
+Republic of Karakalpakstan,10_14,Female,general_secondary,0,2026
+Republic of Karakalpakstan,15_24,Female,general_secondary,62969,2026
+Republic of Karakalpakstan,25_49,Female,general_secondary,126351,2026
+Republic of Karakalpakstan,50_54,Female,general_secondary,21721,2026
+Republic of Karakalpakstan,55_59,Female,general_secondary,20338,2026
+Republic of Karakalpakstan,60_64,Female,general_secondary,21947,2026
+Republic of Karakalpakstan,65_69,Female,general_secondary,19049,2026
+Republic of Karakalpakstan,70_plus,Female,general_secondary,29857,2026
+Republic of Karakalpakstan,10_14,Male,basic_secondary,0,2026
+Republic of Karakalpakstan,15_24,Male,basic_secondary,42051,2026
+Republic of Karakalpakstan,25_49,Male,basic_secondary,5769,2026
+Republic of Karakalpakstan,50_54,Male,basic_secondary,1129,2026
+Republic of Karakalpakstan,55_59,Male,basic_secondary,924,2026
+Republic of Karakalpakstan,60_64,Male,basic_secondary,772,2026
+Republic of Karakalpakstan,65_69,Male,basic_secondary,566,2026
+Republic of Karakalpakstan,70_plus,Male,basic_secondary,580,2026
+Republic of Karakalpakstan,10_14,Female,basic_secondary,0,2026
+Republic of Karakalpakstan,15_24,Female,basic_secondary,39969,2026
+Republic of Karakalpakstan,25_49,Female,basic_secondary,5456,2026
+Republic of Karakalpakstan,50_54,Female,basic_secondary,1045,2026
+Republic of Karakalpakstan,55_59,Female,basic_secondary,897,2026
+Republic of Karakalpakstan,60_64,Female,basic_secondary,843,2026
+Republic of Karakalpakstan,65_69,Female,basic_secondary,840,2026
+Republic of Karakalpakstan,70_plus,Female,basic_secondary,1042,2026
+Republic of Karakalpakstan,10_14,Male,primary,100001,2026
+Republic of Karakalpakstan,15_24,Male,primary,19099,2026
+Republic of Karakalpakstan,25_49,Male,primary,36,2026
+Republic of Karakalpakstan,50_54,Male,primary,51,2026
+Republic of Karakalpakstan,55_59,Male,primary,0,2026
+Republic of Karakalpakstan,60_64,Male,primary,1,2026
+Republic of Karakalpakstan,65_69,Male,primary,0,2026
+Republic of Karakalpakstan,70_plus,Male,primary,177,2026
+Republic of Karakalpakstan,10_14,Female,primary,94126,2026
+Republic of Karakalpakstan,15_24,Female,primary,18074,2026
+Republic of Karakalpakstan,25_49,Female,primary,10,2026
+Republic of Karakalpakstan,50_54,Female,primary,17,2026
+Republic of Karakalpakstan,55_59,Female,primary,26,2026
+Republic of Karakalpakstan,60_64,Female,primary,30,2026
+Republic of Karakalpakstan,65_69,Female,primary,13,2026
+Republic of Karakalpakstan,70_plus,Female,primary,354,2026
+Republic of Karakalpakstan,10_14,Male,no_education,0,2026
+Republic of Karakalpakstan,15_24,Male,no_education,16,2026
+Republic of Karakalpakstan,25_49,Male,no_education,74,2026
+Republic of Karakalpakstan,50_54,Male,no_education,2,2026
+Republic of Karakalpakstan,55_59,Male,no_education,2,2026
+Republic of Karakalpakstan,60_64,Male,no_education,1,2026
+Republic of Karakalpakstan,65_69,Male,no_education,4,2026
+Republic of Karakalpakstan,70_plus,Male,no_education,0,2026
+Republic of Karakalpakstan,10_14,Female,no_education,0,2026
+Republic of Karakalpakstan,15_24,Female,no_education,4,2026
+Republic of Karakalpakstan,25_49,Female,no_education,91,2026
+Republic of Karakalpakstan,50_54,Female,no_education,17,2026
+Republic of Karakalpakstan,55_59,Female,no_education,8,2026
+Republic of Karakalpakstan,60_64,Female,no_education,17,2026
+Republic of Karakalpakstan,65_69,Female,no_education,10,2026
+Republic of Karakalpakstan,70_plus,Female,no_education,6,2026
+Andijan region,10_14,Male,graduate,0,2026
+Andijan region,15_24,Male,graduate,10,2026
+Andijan region,25_49,Male,graduate,692,2026
+Andijan region,50_54,Male,graduate,119,2026
+Andijan region,55_59,Male,graduate,92,2026
+Andijan region,60_64,Male,graduate,93,2026
+Andijan region,65_69,Male,graduate,80,2026
+Andijan region,70_plus,Male,graduate,144,2026
+Andijan region,10_14,Female,graduate,0,2026
+Andijan region,15_24,Female,graduate,7,2026
+Andijan region,25_49,Female,graduate,619,2026
+Andijan region,50_54,Female,graduate,113,2026
+Andijan region,55_59,Female,graduate,81,2026
+Andijan region,60_64,Female,graduate,46,2026
+Andijan region,65_69,Female,graduate,27,2026
+Andijan region,70_plus,Female,graduate,42,2026
+Andijan region,10_14,Male,bachelors,0,2026
+Andijan region,15_24,Male,bachelors,16204,2026
+Andijan region,25_49,Male,bachelors,78026,2026
+Andijan region,50_54,Male,bachelors,6163,2026
+Andijan region,55_59,Male,bachelors,6057,2026
+Andijan region,60_64,Male,bachelors,7547,2026
+Andijan region,65_69,Male,bachelors,6664,2026
+Andijan region,70_plus,Male,bachelors,8201,2026
+Andijan region,10_14,Female,bachelors,0,2026
+Andijan region,15_24,Female,bachelors,12811,2026
+Andijan region,25_49,Female,bachelors,54403,2026
+Andijan region,50_54,Female,bachelors,7219,2026
+Andijan region,55_59,Female,bachelors,8450,2026
+Andijan region,60_64,Female,bachelors,5529,2026
+Andijan region,65_69,Female,bachelors,3947,2026
+Andijan region,70_plus,Female,bachelors,3506,2026
+Andijan region,10_14,Male,specialised_secondary_vocational,0,2026
+Andijan region,15_24,Male,specialised_secondary_vocational,50787,2026
+Andijan region,25_49,Male,specialised_secondary_vocational,260258,2026
+Andijan region,50_54,Male,specialised_secondary_vocational,32621,2026
+Andijan region,55_59,Male,specialised_secondary_vocational,29179,2026
+Andijan region,60_64,Male,specialised_secondary_vocational,20014,2026
+Andijan region,65_69,Male,specialised_secondary_vocational,14336,2026
+Andijan region,70_plus,Male,specialised_secondary_vocational,12949,2026
+Andijan region,10_14,Female,specialised_secondary_vocational,0,2026
+Andijan region,15_24,Female,specialised_secondary_vocational,47530,2026
+Andijan region,25_49,Female,specialised_secondary_vocational,270294,2026
+Andijan region,50_54,Female,specialised_secondary_vocational,33279,2026
+Andijan region,55_59,Female,specialised_secondary_vocational,24413,2026
+Andijan region,60_64,Female,specialised_secondary_vocational,18291,2026
+Andijan region,65_69,Female,specialised_secondary_vocational,12240,2026
+Andijan region,70_plus,Female,specialised_secondary_vocational,9688,2026
+Andijan region,10_14,Male,general_secondary,0,2026
+Andijan region,15_24,Male,general_secondary,98665,2026
+Andijan region,25_49,Male,general_secondary,257027,2026
+Andijan region,50_54,Male,general_secondary,45474,2026
+Andijan region,55_59,Male,general_secondary,38964,2026
+Andijan region,60_64,Male,general_secondary,35352,2026
+Andijan region,65_69,Male,general_secondary,27021,2026
+Andijan region,70_plus,Male,general_secondary,26684,2026
+Andijan region,10_14,Female,general_secondary,0,2026
+Andijan region,15_24,Female,general_secondary,95492,2026
+Andijan region,25_49,Female,general_secondary,264160,2026
+Andijan region,50_54,Female,general_secondary,47173,2026
+Andijan region,55_59,Female,general_secondary,45148,2026
+Andijan region,60_64,Female,general_secondary,45526,2026
+Andijan region,65_69,Female,general_secondary,38741,2026
+Andijan region,70_plus,Female,general_secondary,40512,2026
+Andijan region,10_14,Male,basic_secondary,0,2026
+Andijan region,15_24,Male,basic_secondary,66751,2026
+Andijan region,25_49,Male,basic_secondary,15747,2026
+Andijan region,50_54,Male,basic_secondary,3087,2026
+Andijan region,55_59,Male,basic_secondary,2644,2026
+Andijan region,60_64,Male,basic_secondary,2501,2026
+Andijan region,65_69,Male,basic_secondary,1904,2026
+Andijan region,70_plus,Male,basic_secondary,1405,2026
+Andijan region,10_14,Female,basic_secondary,0,2026
+Andijan region,15_24,Female,basic_secondary,63895,2026
+Andijan region,25_49,Female,basic_secondary,17045,2026
+Andijan region,50_54,Female,basic_secondary,3276,2026
+Andijan region,55_59,Female,basic_secondary,3231,2026
+Andijan region,60_64,Female,basic_secondary,3175,2026
+Andijan region,65_69,Female,basic_secondary,2855,2026
+Andijan region,70_plus,Female,basic_secondary,2811,2026
+Andijan region,10_14,Male,primary,163572,2026
+Andijan region,15_24,Male,primary,31062,2026
+Andijan region,25_49,Male,primary,0,2026
+Andijan region,50_54,Male,primary,0,2026
+Andijan region,55_59,Male,primary,0,2026
+Andijan region,60_64,Male,primary,0,2026
+Andijan region,65_69,Male,primary,0,2026
+Andijan region,70_plus,Male,primary,731,2026
+Andijan region,10_14,Female,primary,152859,2026
+Andijan region,15_24,Female,primary,28959,2026
+Andijan region,25_49,Female,primary,2,2026
+Andijan region,50_54,Female,primary,0,2026
+Andijan region,55_59,Female,primary,0,2026
+Andijan region,60_64,Female,primary,0,2026
+Andijan region,65_69,Female,primary,0,2026
+Andijan region,70_plus,Female,primary,1225,2026
+Andijan region,10_14,Male,no_education,50,2026
+Andijan region,15_24,Male,no_education,104,2026
+Andijan region,25_49,Male,no_education,202,2026
+Andijan region,50_54,Male,no_education,30,2026
+Andijan region,55_59,Male,no_education,31,2026
+Andijan region,60_64,Male,no_education,32,2026
+Andijan region,65_69,Male,no_education,22,2026
+Andijan region,70_plus,Male,no_education,19,2026
+Andijan region,10_14,Female,no_education,33,2026
+Andijan region,15_24,Female,no_education,80,2026
+Andijan region,25_49,Female,no_education,133,2026
+Andijan region,50_54,Female,no_education,16,2026
+Andijan region,55_59,Female,no_education,16,2026
+Andijan region,60_64,Female,no_education,9,2026
+Andijan region,65_69,Female,no_education,8,2026
+Andijan region,70_plus,Female,no_education,11,2026
+Bukhara region,10_14,Male,graduate,0,2026
+Bukhara region,15_24,Male,graduate,7,2026
+Bukhara region,25_49,Male,graduate,730,2026
+Bukhara region,50_54,Male,graduate,130,2026
+Bukhara region,55_59,Male,graduate,80,2026
+Bukhara region,60_64,Male,graduate,79,2026
+Bukhara region,65_69,Male,graduate,89,2026
+Bukhara region,70_plus,Male,graduate,99,2026
+Bukhara region,10_14,Female,graduate,0,2026
+Bukhara region,15_24,Female,graduate,8,2026
+Bukhara region,25_49,Female,graduate,757,2026
+Bukhara region,50_54,Female,graduate,110,2026
+Bukhara region,55_59,Female,graduate,75,2026
+Bukhara region,60_64,Female,graduate,46,2026
+Bukhara region,65_69,Female,graduate,48,2026
+Bukhara region,70_plus,Female,graduate,31,2026
+Bukhara region,10_14,Male,bachelors,0,2026
+Bukhara region,15_24,Male,bachelors,13360,2026
+Bukhara region,25_49,Male,bachelors,64676,2026
+Bukhara region,50_54,Male,bachelors,4839,2026
+Bukhara region,55_59,Male,bachelors,4736,2026
+Bukhara region,60_64,Male,bachelors,6306,2026
+Bukhara region,65_69,Male,bachelors,5280,2026
+Bukhara region,70_plus,Male,bachelors,6563,2026
+Bukhara region,10_14,Female,bachelors,0,2026
+Bukhara region,15_24,Female,bachelors,12985,2026
+Bukhara region,25_49,Female,bachelors,47645,2026
+Bukhara region,50_54,Female,bachelors,4331,2026
+Bukhara region,55_59,Female,bachelors,5390,2026
+Bukhara region,60_64,Female,bachelors,4285,2026
+Bukhara region,65_69,Female,bachelors,3468,2026
+Bukhara region,70_plus,Female,bachelors,2858,2026
+Bukhara region,10_14,Male,specialised_secondary_vocational,0,2026
+Bukhara region,15_24,Male,specialised_secondary_vocational,27130,2026
+Bukhara region,25_49,Male,specialised_secondary_vocational,155616,2026
+Bukhara region,50_54,Male,specialised_secondary_vocational,22384,2026
+Bukhara region,55_59,Male,specialised_secondary_vocational,19006,2026
+Bukhara region,60_64,Male,specialised_secondary_vocational,13512,2026
+Bukhara region,65_69,Male,specialised_secondary_vocational,9614,2026
+Bukhara region,70_plus,Male,specialised_secondary_vocational,9758,2026
+Bukhara region,10_14,Female,specialised_secondary_vocational,0,2026
+Bukhara region,15_24,Female,specialised_secondary_vocational,24086,2026
+Bukhara region,25_49,Female,specialised_secondary_vocational,159409,2026
+Bukhara region,50_54,Female,specialised_secondary_vocational,21010,2026
+Bukhara region,55_59,Female,specialised_secondary_vocational,15332,2026
+Bukhara region,60_64,Female,specialised_secondary_vocational,12704,2026
+Bukhara region,65_69,Female,specialised_secondary_vocational,8727,2026
+Bukhara region,70_plus,Female,specialised_secondary_vocational,7595,2026
+Bukhara region,10_14,Male,general_secondary,0,2026
+Bukhara region,15_24,Male,general_secondary,63342,2026
+Bukhara region,25_49,Male,general_secondary,147698,2026
+Bukhara region,50_54,Male,general_secondary,27895,2026
+Bukhara region,55_59,Male,general_secondary,23766,2026
+Bukhara region,60_64,Male,general_secondary,22378,2026
+Bukhara region,65_69,Male,general_secondary,16658,2026
+Bukhara region,70_plus,Male,general_secondary,18622,2026
+Bukhara region,10_14,Female,general_secondary,0,2026
+Bukhara region,15_24,Female,general_secondary,61837,2026
+Bukhara region,25_49,Female,general_secondary,158108,2026
+Bukhara region,50_54,Female,general_secondary,30063,2026
+Bukhara region,55_59,Female,general_secondary,27234,2026
+Bukhara region,60_64,Female,general_secondary,27896,2026
+Bukhara region,65_69,Female,general_secondary,23486,2026
+Bukhara region,70_plus,Female,general_secondary,27418,2026
+Bukhara region,10_14,Male,basic_secondary,0,2026
+Bukhara region,15_24,Male,basic_secondary,35175,2026
+Bukhara region,25_49,Male,basic_secondary,7165,2026
+Bukhara region,50_54,Male,basic_secondary,1606,2026
+Bukhara region,55_59,Male,basic_secondary,1310,2026
+Bukhara region,60_64,Male,basic_secondary,1212,2026
+Bukhara region,65_69,Male,basic_secondary,956,2026
+Bukhara region,70_plus,Male,basic_secondary,706,2026
+Bukhara region,10_14,Female,basic_secondary,0,2026
+Bukhara region,15_24,Female,basic_secondary,33582,2026
+Bukhara region,25_49,Female,basic_secondary,7911,2026
+Bukhara region,50_54,Female,basic_secondary,1672,2026
+Bukhara region,55_59,Female,basic_secondary,1494,2026
+Bukhara region,60_64,Female,basic_secondary,1507,2026
+Bukhara region,65_69,Female,basic_secondary,1217,2026
+Bukhara region,70_plus,Female,basic_secondary,1308,2026
+Bukhara region,10_14,Male,primary,91824,2026
+Bukhara region,15_24,Male,primary,17442,2026
+Bukhara region,25_49,Male,primary,2,2026
+Bukhara region,50_54,Male,primary,0,2026
+Bukhara region,55_59,Male,primary,0,2026
+Bukhara region,60_64,Male,primary,0,2026
+Bukhara region,65_69,Male,primary,0,2026
+Bukhara region,70_plus,Male,primary,360,2026
+Bukhara region,10_14,Female,primary,85348,2026
+Bukhara region,15_24,Female,primary,16211,2026
+Bukhara region,25_49,Female,primary,1,2026
+Bukhara region,50_54,Female,primary,0,2026
+Bukhara region,55_59,Female,primary,0,2026
+Bukhara region,60_64,Female,primary,0,2026
+Bukhara region,65_69,Female,primary,0,2026
+Bukhara region,70_plus,Female,primary,544,2026
+Bukhara region,10_14,Male,no_education,109,2026
+Bukhara region,15_24,Male,no_education,85,2026
+Bukhara region,25_49,Male,no_education,39,2026
+Bukhara region,50_54,Male,no_education,3,2026
+Bukhara region,55_59,Male,no_education,2,2026
+Bukhara region,60_64,Male,no_education,0,2026
+Bukhara region,65_69,Male,no_education,0,2026
+Bukhara region,70_plus,Male,no_education,2,2026
+Bukhara region,10_14,Female,no_education,82,2026
+Bukhara region,15_24,Female,no_education,84,2026
+Bukhara region,25_49,Female,no_education,86,2026
+Bukhara region,50_54,Female,no_education,4,2026
+Bukhara region,55_59,Female,no_education,12,2026
+Bukhara region,60_64,Female,no_education,6,2026
+Bukhara region,65_69,Female,no_education,7,2026
+Bukhara region,70_plus,Female,no_education,0,2026
+Jizzakh region,10_14,Male,graduate,0,2026
+Jizzakh region,15_24,Male,graduate,4,2026
+Jizzakh region,25_49,Male,graduate,333,2026
+Jizzakh region,50_54,Male,graduate,51,2026
+Jizzakh region,55_59,Male,graduate,36,2026
+Jizzakh region,60_64,Male,graduate,42,2026
+Jizzakh region,65_69,Male,graduate,39,2026
+Jizzakh region,70_plus,Male,graduate,42,2026
+Jizzakh region,10_14,Female,graduate,0,2026
+Jizzakh region,15_24,Female,graduate,7,2026
+Jizzakh region,25_49,Female,graduate,309,2026
+Jizzakh region,50_54,Female,graduate,34,2026
+Jizzakh region,55_59,Female,graduate,28,2026
+Jizzakh region,60_64,Female,graduate,11,2026
+Jizzakh region,65_69,Female,graduate,19,2026
+Jizzakh region,70_plus,Female,graduate,17,2026
+Jizzakh region,10_14,Male,bachelors,0,2026
+Jizzakh region,15_24,Male,bachelors,8470,2026
+Jizzakh region,25_49,Male,bachelors,45616,2026
+Jizzakh region,50_54,Male,bachelors,3982,2026
+Jizzakh region,55_59,Male,bachelors,4166,2026
+Jizzakh region,60_64,Male,bachelors,5127,2026
+Jizzakh region,65_69,Male,bachelors,4054,2026
+Jizzakh region,70_plus,Male,bachelors,4360,2026
+Jizzakh region,10_14,Female,bachelors,0,2026
+Jizzakh region,15_24,Female,bachelors,7479,2026
+Jizzakh region,25_49,Female,bachelors,25180,2026
+Jizzakh region,50_54,Female,bachelors,2653,2026
+Jizzakh region,55_59,Female,bachelors,3444,2026
+Jizzakh region,60_64,Female,bachelors,2301,2026
+Jizzakh region,65_69,Female,bachelors,1489,2026
+Jizzakh region,70_plus,Female,bachelors,1077,2026
+Jizzakh region,10_14,Male,specialised_secondary_vocational,0,2026
+Jizzakh region,15_24,Male,specialised_secondary_vocational,24321,2026
+Jizzakh region,25_49,Male,specialised_secondary_vocational,116244,2026
+Jizzakh region,50_54,Male,specialised_secondary_vocational,12453,2026
+Jizzakh region,55_59,Male,specialised_secondary_vocational,10460,2026
+Jizzakh region,60_64,Male,specialised_secondary_vocational,6568,2026
+Jizzakh region,65_69,Male,specialised_secondary_vocational,4463,2026
+Jizzakh region,70_plus,Male,specialised_secondary_vocational,4424,2026
+Jizzakh region,10_14,Female,specialised_secondary_vocational,0,2026
+Jizzakh region,15_24,Female,specialised_secondary_vocational,23317,2026
+Jizzakh region,25_49,Female,specialised_secondary_vocational,120012,2026
+Jizzakh region,50_54,Female,specialised_secondary_vocational,11744,2026
+Jizzakh region,55_59,Female,specialised_secondary_vocational,7840,2026
+Jizzakh region,60_64,Female,specialised_secondary_vocational,5490,2026
+Jizzakh region,65_69,Female,specialised_secondary_vocational,3529,2026
+Jizzakh region,70_plus,Female,specialised_secondary_vocational,2651,2026
+Jizzakh region,10_14,Male,general_secondary,0,2026
+Jizzakh region,15_24,Male,general_secondary,49202,2026
+Jizzakh region,25_49,Male,general_secondary,101609,2026
+Jizzakh region,50_54,Male,general_secondary,16741,2026
+Jizzakh region,55_59,Male,general_secondary,13428,2026
+Jizzakh region,60_64,Male,general_secondary,12510,2026
+Jizzakh region,65_69,Male,general_secondary,9156,2026
+Jizzakh region,70_plus,Male,general_secondary,9100,2026
+Jizzakh region,10_14,Female,general_secondary,0,2026
+Jizzakh region,15_24,Female,general_secondary,46009,2026
+Jizzakh region,25_49,Female,general_secondary,108760,2026
+Jizzakh region,50_54,Female,general_secondary,18016,2026
+Jizzakh region,55_59,Female,general_secondary,16575,2026
+Jizzakh region,60_64,Female,general_secondary,17648,2026
+Jizzakh region,65_69,Female,general_secondary,14514,2026
+Jizzakh region,70_plus,Female,general_secondary,15339,2026
+Jizzakh region,10_14,Male,basic_secondary,0,2026
+Jizzakh region,15_24,Male,basic_secondary,29097,2026
+Jizzakh region,25_49,Male,basic_secondary,5268,2026
+Jizzakh region,50_54,Male,basic_secondary,938,2026
+Jizzakh region,55_59,Male,basic_secondary,731,2026
+Jizzakh region,60_64,Male,basic_secondary,616,2026
+Jizzakh region,65_69,Male,basic_secondary,481,2026
+Jizzakh region,70_plus,Male,basic_secondary,366,2026
+Jizzakh region,10_14,Female,basic_secondary,0,2026
+Jizzakh region,15_24,Female,basic_secondary,27486,2026
+Jizzakh region,25_49,Female,basic_secondary,6036,2026
+Jizzakh region,50_54,Female,basic_secondary,984,2026
+Jizzakh region,55_59,Female,basic_secondary,942,2026
+Jizzakh region,60_64,Female,basic_secondary,898,2026
+Jizzakh region,65_69,Female,basic_secondary,826,2026
+Jizzakh region,70_plus,Female,basic_secondary,879,2026
+Jizzakh region,10_14,Male,primary,71787,2026
+Jizzakh region,15_24,Male,primary,13163,2026
+Jizzakh region,25_49,Male,primary,10,2026
+Jizzakh region,50_54,Male,primary,0,2026
+Jizzakh region,55_59,Male,primary,1,2026
+Jizzakh region,60_64,Male,primary,2,2026
+Jizzakh region,65_69,Male,primary,0,2026
+Jizzakh region,70_plus,Male,primary,159,2026
+Jizzakh region,10_14,Female,primary,66226,2026
+Jizzakh region,15_24,Female,primary,12213,2026
+Jizzakh region,25_49,Female,primary,0,2026
+Jizzakh region,50_54,Female,primary,0,2026
+Jizzakh region,55_59,Female,primary,0,2026
+Jizzakh region,60_64,Female,primary,0,2026
+Jizzakh region,65_69,Female,primary,0,2026
+Jizzakh region,70_plus,Female,primary,309,2026
+Jizzakh region,10_14,Male,no_education,21,2026
+Jizzakh region,15_24,Male,no_education,19,2026
+Jizzakh region,25_49,Male,no_education,15,2026
+Jizzakh region,50_54,Male,no_education,5,2026
+Jizzakh region,55_59,Male,no_education,2,2026
+Jizzakh region,60_64,Male,no_education,3,2026
+Jizzakh region,65_69,Male,no_education,1,2026
+Jizzakh region,70_plus,Male,no_education,3,2026
+Jizzakh region,10_14,Female,no_education,23,2026
+Jizzakh region,15_24,Female,no_education,65,2026
+Jizzakh region,25_49,Female,no_education,230,2026
+Jizzakh region,50_54,Female,no_education,47,2026
+Jizzakh region,55_59,Female,no_education,38,2026
+Jizzakh region,60_64,Female,no_education,31,2026
+Jizzakh region,65_69,Female,no_education,22,2026
+Jizzakh region,70_plus,Female,no_education,21,2026
+Kashkadarya region,10_14,Male,graduate,0,2026
+Kashkadarya region,15_24,Male,graduate,11,2026
+Kashkadarya region,25_49,Male,graduate,733,2026
+Kashkadarya region,50_54,Male,graduate,116,2026
+Kashkadarya region,55_59,Male,graduate,87,2026
+Kashkadarya region,60_64,Male,graduate,85,2026
+Kashkadarya region,65_69,Male,graduate,61,2026
+Kashkadarya region,70_plus,Male,graduate,82,2026
+Kashkadarya region,10_14,Female,graduate,0,2026
+Kashkadarya region,15_24,Female,graduate,16,2026
+Kashkadarya region,25_49,Female,graduate,607,2026
+Kashkadarya region,50_54,Female,graduate,76,2026
+Kashkadarya region,55_59,Female,graduate,62,2026
+Kashkadarya region,60_64,Female,graduate,25,2026
+Kashkadarya region,65_69,Female,graduate,12,2026
+Kashkadarya region,70_plus,Female,graduate,28,2026
+Kashkadarya region,10_14,Male,bachelors,0,2026
+Kashkadarya region,15_24,Male,bachelors,18670,2026
+Kashkadarya region,25_49,Male,bachelors,103557,2026
+Kashkadarya region,50_54,Male,bachelors,8502,2026
+Kashkadarya region,55_59,Male,bachelors,8551,2026
+Kashkadarya region,60_64,Male,bachelors,10039,2026
+Kashkadarya region,65_69,Male,bachelors,8324,2026
+Kashkadarya region,70_plus,Male,bachelors,9803,2026
+Kashkadarya region,10_14,Female,bachelors,0,2026
+Kashkadarya region,15_24,Female,bachelors,12947,2026
+Kashkadarya region,25_49,Female,bachelors,55270,2026
+Kashkadarya region,50_54,Female,bachelors,5576,2026
+Kashkadarya region,55_59,Female,bachelors,7289,2026
+Kashkadarya region,60_64,Female,bachelors,4072,2026
+Kashkadarya region,65_69,Female,bachelors,2821,2026
+Kashkadarya region,70_plus,Female,bachelors,2295,2026
+Kashkadarya region,10_14,Male,specialised_secondary_vocational,0,2026
+Kashkadarya region,15_24,Male,specialised_secondary_vocational,48687,2026
+Kashkadarya region,25_49,Male,specialised_secondary_vocational,254124,2026
+Kashkadarya region,50_54,Male,specialised_secondary_vocational,28745,2026
+Kashkadarya region,55_59,Male,specialised_secondary_vocational,24004,2026
+Kashkadarya region,60_64,Male,specialised_secondary_vocational,15808,2026
+Kashkadarya region,65_69,Male,specialised_secondary_vocational,12118,2026
+Kashkadarya region,70_plus,Male,specialised_secondary_vocational,11294,2026
+Kashkadarya region,10_14,Female,specialised_secondary_vocational,0,2026
+Kashkadarya region,15_24,Female,specialised_secondary_vocational,44638,2026
+Kashkadarya region,25_49,Female,specialised_secondary_vocational,256643,2026
+Kashkadarya region,50_54,Female,specialised_secondary_vocational,26725,2026
+Kashkadarya region,55_59,Female,specialised_secondary_vocational,17342,2026
+Kashkadarya region,60_64,Female,specialised_secondary_vocational,12912,2026
+Kashkadarya region,65_69,Female,specialised_secondary_vocational,8778,2026
+Kashkadarya region,70_plus,Female,specialised_secondary_vocational,6963,2026
+Kashkadarya region,10_14,Male,general_secondary,0,2026
+Kashkadarya region,15_24,Male,general_secondary,120101,2026
+Kashkadarya region,25_49,Male,general_secondary,281873,2026
+Kashkadarya region,50_54,Male,general_secondary,39668,2026
+Kashkadarya region,55_59,Male,general_secondary,33624,2026
+Kashkadarya region,60_64,Male,general_secondary,31534,2026
+Kashkadarya region,65_69,Male,general_secondary,25087,2026
+Kashkadarya region,70_plus,Male,general_secondary,24250,2026
+Kashkadarya region,10_14,Female,general_secondary,0,2026
+Kashkadarya region,15_24,Female,general_secondary,118554,2026
+Kashkadarya region,25_49,Female,general_secondary,300801,2026
+Kashkadarya region,50_54,Female,general_secondary,44470,2026
+Kashkadarya region,55_59,Female,general_secondary,42177,2026
+Kashkadarya region,60_64,Female,general_secondary,43289,2026
+Kashkadarya region,65_69,Female,general_secondary,36197,2026
+Kashkadarya region,70_plus,Female,general_secondary,36453,2026
+Kashkadarya region,10_14,Male,basic_secondary,0,2026
+Kashkadarya region,15_24,Male,basic_secondary,69695,2026
+Kashkadarya region,25_49,Male,basic_secondary,16747,2026
+Kashkadarya region,50_54,Male,basic_secondary,2792,2026
+Kashkadarya region,55_59,Male,basic_secondary,2444,2026
+Kashkadarya region,60_64,Male,basic_secondary,1913,2026
+Kashkadarya region,65_69,Male,basic_secondary,1558,2026
+Kashkadarya region,70_plus,Male,basic_secondary,1078,2026
+Kashkadarya region,10_14,Female,basic_secondary,0,2026
+Kashkadarya region,15_24,Female,basic_secondary,66357,2026
+Kashkadarya region,25_49,Female,basic_secondary,18651,2026
+Kashkadarya region,50_54,Female,basic_secondary,3281,2026
+Kashkadarya region,55_59,Female,basic_secondary,2787,2026
+Kashkadarya region,60_64,Female,basic_secondary,2600,2026
+Kashkadarya region,65_69,Female,basic_secondary,2108,2026
+Kashkadarya region,70_plus,Female,basic_secondary,2017,2026
+Kashkadarya region,10_14,Male,primary,178377,2026
+Kashkadarya region,15_24,Male,primary,33006,2026
+Kashkadarya region,25_49,Male,primary,1,2026
+Kashkadarya region,50_54,Male,primary,0,2026
+Kashkadarya region,55_59,Male,primary,0,2026
+Kashkadarya region,60_64,Male,primary,0,2026
+Kashkadarya region,65_69,Male,primary,0,2026
+Kashkadarya region,70_plus,Male,primary,544,2026
+Kashkadarya region,10_14,Female,primary,165263,2026
+Kashkadarya region,15_24,Female,primary,30618,2026
+Kashkadarya region,25_49,Female,primary,4,2026
+Kashkadarya region,50_54,Female,primary,0,2026
+Kashkadarya region,55_59,Female,primary,0,2026
+Kashkadarya region,60_64,Female,primary,0,2026
+Kashkadarya region,65_69,Female,primary,0,2026
+Kashkadarya region,70_plus,Female,primary,910,2026
+Kashkadarya region,10_14,Male,no_education,43,2026
+Kashkadarya region,15_24,Male,no_education,66,2026
+Kashkadarya region,25_49,Male,no_education,31,2026
+Kashkadarya region,50_54,Male,no_education,9,2026
+Kashkadarya region,55_59,Male,no_education,9,2026
+Kashkadarya region,60_64,Male,no_education,13,2026
+Kashkadarya region,65_69,Male,no_education,23,2026
+Kashkadarya region,70_plus,Male,no_education,41,2026
+Kashkadarya region,10_14,Female,no_education,55,2026
+Kashkadarya region,15_24,Female,no_education,83,2026
+Kashkadarya region,25_49,Female,no_education,209,2026
+Kashkadarya region,50_54,Female,no_education,34,2026
+Kashkadarya region,55_59,Female,no_education,26,2026
+Kashkadarya region,60_64,Female,no_education,27,2026
+Kashkadarya region,65_69,Female,no_education,19,2026
+Kashkadarya region,70_plus,Female,no_education,18,2026
+Navoi region,10_14,Male,graduate,0,2026
+Navoi region,15_24,Male,graduate,8,2026
+Navoi region,25_49,Male,graduate,310,2026
+Navoi region,50_54,Male,graduate,34,2026
+Navoi region,55_59,Male,graduate,39,2026
+Navoi region,60_64,Male,graduate,41,2026
+Navoi region,65_69,Male,graduate,23,2026
+Navoi region,70_plus,Male,graduate,30,2026
+Navoi region,10_14,Female,graduate,0,2026
+Navoi region,15_24,Female,graduate,5,2026
+Navoi region,25_49,Female,graduate,284,2026
+Navoi region,50_54,Female,graduate,44,2026
+Navoi region,55_59,Female,graduate,35,2026
+Navoi region,60_64,Female,graduate,21,2026
+Navoi region,65_69,Female,graduate,13,2026
+Navoi region,70_plus,Female,graduate,6,2026
+Navoi region,10_14,Male,bachelors,0,2026
+Navoi region,15_24,Male,bachelors,6996,2026
+Navoi region,25_49,Male,bachelors,45074,2026
+Navoi region,50_54,Male,bachelors,3153,2026
+Navoi region,55_59,Male,bachelors,3091,2026
+Navoi region,60_64,Male,bachelors,4327,2026
+Navoi region,65_69,Male,bachelors,3694,2026
+Navoi region,70_plus,Male,bachelors,4794,2026
+Navoi region,10_14,Female,bachelors,0,2026
+Navoi region,15_24,Female,bachelors,7189,2026
+Navoi region,25_49,Female,bachelors,35142,2026
+Navoi region,50_54,Female,bachelors,2854,2026
+Navoi region,55_59,Female,bachelors,4350,2026
+Navoi region,60_64,Female,bachelors,2421,2026
+Navoi region,65_69,Female,bachelors,1708,2026
+Navoi region,70_plus,Female,bachelors,1485,2026
+Navoi region,10_14,Male,specialised_secondary_vocational,0,2026
+Navoi region,15_24,Male,specialised_secondary_vocational,17111,2026
+Navoi region,25_49,Male,specialised_secondary_vocational,117048,2026
+Navoi region,50_54,Male,specialised_secondary_vocational,16000,2026
+Navoi region,55_59,Male,specialised_secondary_vocational,13139,2026
+Navoi region,60_64,Male,specialised_secondary_vocational,7852,2026
+Navoi region,65_69,Male,specialised_secondary_vocational,5914,2026
+Navoi region,70_plus,Male,specialised_secondary_vocational,5983,2026
+Navoi region,10_14,Female,specialised_secondary_vocational,0,2026
+Navoi region,15_24,Female,specialised_secondary_vocational,14543,2026
+Navoi region,25_49,Female,specialised_secondary_vocational,114936,2026
+Navoi region,50_54,Female,specialised_secondary_vocational,14765,2026
+Navoi region,55_59,Female,specialised_secondary_vocational,8654,2026
+Navoi region,60_64,Female,specialised_secondary_vocational,6221,2026
+Navoi region,65_69,Female,specialised_secondary_vocational,4150,2026
+Navoi region,70_plus,Female,specialised_secondary_vocational,3530,2026
+Navoi region,10_14,Male,general_secondary,0,2026
+Navoi region,15_24,Male,general_secondary,32202,2026
+Navoi region,25_49,Male,general_secondary,57719,2026
+Navoi region,50_54,Male,general_secondary,11868,2026
+Navoi region,55_59,Male,general_secondary,9827,2026
+Navoi region,60_64,Male,general_secondary,10145,2026
+Navoi region,65_69,Male,general_secondary,8089,2026
+Navoi region,70_plus,Male,general_secondary,9176,2026
+Navoi region,10_14,Female,general_secondary,0,2026
+Navoi region,15_24,Female,general_secondary,31269,2026
+Navoi region,25_49,Female,general_secondary,61633,2026
+Navoi region,50_54,Female,general_secondary,13115,2026
+Navoi region,55_59,Female,general_secondary,12422,2026
+Navoi region,60_64,Female,general_secondary,14904,2026
+Navoi region,65_69,Female,general_secondary,13652,2026
+Navoi region,70_plus,Female,general_secondary,16449,2026
+Navoi region,10_14,Male,basic_secondary,0,2026
+Navoi region,15_24,Male,basic_secondary,19520,2026
+Navoi region,25_49,Male,basic_secondary,2995,2026
+Navoi region,50_54,Male,basic_secondary,778,2026
+Navoi region,55_59,Male,basic_secondary,643,2026
+Navoi region,60_64,Male,basic_secondary,519,2026
+Navoi region,65_69,Male,basic_secondary,428,2026
+Navoi region,70_plus,Male,basic_secondary,359,2026
+Navoi region,10_14,Female,basic_secondary,0,2026
+Navoi region,15_24,Female,basic_secondary,18872,2026
+Navoi region,25_49,Female,basic_secondary,3774,2026
+Navoi region,50_54,Female,basic_secondary,894,2026
+Navoi region,55_59,Female,basic_secondary,812,2026
+Navoi region,60_64,Female,basic_secondary,798,2026
+Navoi region,65_69,Female,basic_secondary,621,2026
+Navoi region,70_plus,Female,basic_secondary,681,2026
+Navoi region,10_14,Male,primary,50625,2026
+Navoi region,15_24,Male,primary,9701,2026
+Navoi region,25_49,Male,primary,33,2026
+Navoi region,50_54,Male,primary,16,2026
+Navoi region,55_59,Male,primary,12,2026
+Navoi region,60_64,Male,primary,9,2026
+Navoi region,65_69,Male,primary,0,2026
+Navoi region,70_plus,Male,primary,158,2026
+Navoi region,10_14,Female,primary,47068,2026
+Navoi region,15_24,Female,primary,9096,2026
+Navoi region,25_49,Female,primary,0,2026
+Navoi region,50_54,Female,primary,2,2026
+Navoi region,55_59,Female,primary,21,2026
+Navoi region,60_64,Female,primary,19,2026
+Navoi region,65_69,Female,primary,27,2026
+Navoi region,70_plus,Female,primary,244,2026
+Navoi region,10_14,Male,no_education,28,2026
+Navoi region,15_24,Male,no_education,74,2026
+Navoi region,25_49,Male,no_education,168,2026
+Navoi region,50_54,Male,no_education,10,2026
+Navoi region,55_59,Male,no_education,11,2026
+Navoi region,60_64,Male,no_education,7,2026
+Navoi region,65_69,Male,no_education,6,2026
+Navoi region,70_plus,Male,no_education,1,2026
+Navoi region,10_14,Female,no_education,7,2026
+Navoi region,15_24,Female,no_education,2,2026
+Navoi region,25_49,Female,no_education,5,2026
+Navoi region,50_54,Female,no_education,0,2026
+Navoi region,55_59,Female,no_education,0,2026
+Navoi region,60_64,Female,no_education,0,2026
+Navoi region,65_69,Female,no_education,0,2026
+Navoi region,70_plus,Female,no_education,0,2026
+Namangan region,10_14,Male,graduate,0,2026
+Namangan region,15_24,Male,graduate,8,2026
+Namangan region,25_49,Male,graduate,748,2026
+Namangan region,50_54,Male,graduate,97,2026
+Namangan region,55_59,Male,graduate,76,2026
+Namangan region,60_64,Male,graduate,72,2026
+Namangan region,65_69,Male,graduate,95,2026
+Namangan region,70_plus,Male,graduate,90,2026
+Namangan region,10_14,Female,graduate,0,2026
+Namangan region,15_24,Female,graduate,7,2026
+Namangan region,25_49,Female,graduate,485,2026
+Namangan region,50_54,Female,graduate,49,2026
+Namangan region,55_59,Female,graduate,36,2026
+Namangan region,60_64,Female,graduate,21,2026
+Namangan region,65_69,Female,graduate,28,2026
+Namangan region,70_plus,Female,graduate,14,2026
+Namangan region,10_14,Male,bachelors,0,2026
+Namangan region,15_24,Male,bachelors,14216,2026
+Namangan region,25_49,Male,bachelors,71426,2026
+Namangan region,50_54,Male,bachelors,5871,2026
+Namangan region,55_59,Male,bachelors,5738,2026
+Namangan region,60_64,Male,bachelors,7221,2026
+Namangan region,65_69,Male,bachelors,6110,2026
+Namangan region,70_plus,Male,bachelors,7529,2026
+Namangan region,10_14,Female,bachelors,0,2026
+Namangan region,15_24,Female,bachelors,11346,2026
+Namangan region,25_49,Female,bachelors,49759,2026
+Namangan region,50_54,Female,bachelors,5743,2026
+Namangan region,55_59,Female,bachelors,6492,2026
+Namangan region,60_64,Female,bachelors,4403,2026
+Namangan region,65_69,Female,bachelors,3143,2026
+Namangan region,70_plus,Female,bachelors,2887,2026
+Namangan region,10_14,Male,specialised_secondary_vocational,0,2026
+Namangan region,15_24,Male,specialised_secondary_vocational,40208,2026
+Namangan region,25_49,Male,specialised_secondary_vocational,237657,2026
+Namangan region,50_54,Male,specialised_secondary_vocational,29659,2026
+Namangan region,55_59,Male,specialised_secondary_vocational,25786,2026
+Namangan region,60_64,Male,specialised_secondary_vocational,17471,2026
+Namangan region,65_69,Male,specialised_secondary_vocational,12640,2026
+Namangan region,70_plus,Male,specialised_secondary_vocational,11012,2026
+Namangan region,10_14,Female,specialised_secondary_vocational,0,2026
+Namangan region,15_24,Female,specialised_secondary_vocational,33200,2026
+Namangan region,25_49,Female,specialised_secondary_vocational,233541,2026
+Namangan region,50_54,Female,specialised_secondary_vocational,27399,2026
+Namangan region,55_59,Female,specialised_secondary_vocational,19619,2026
+Namangan region,60_64,Female,specialised_secondary_vocational,13975,2026
+Namangan region,65_69,Female,specialised_secondary_vocational,9766,2026
+Namangan region,70_plus,Female,specialised_secondary_vocational,7322,2026
+Namangan region,10_14,Male,general_secondary,0,2026
+Namangan region,15_24,Male,general_secondary,94944,2026
+Namangan region,25_49,Male,general_secondary,232864,2026
+Namangan region,50_54,Male,general_secondary,39664,2026
+Namangan region,55_59,Male,general_secondary,33059,2026
+Namangan region,60_64,Male,general_secondary,29693,2026
+Namangan region,65_69,Male,general_secondary,23918,2026
+Namangan region,70_plus,Male,general_secondary,22829,2026
+Namangan region,10_14,Female,general_secondary,0,2026
+Namangan region,15_24,Female,general_secondary,97571,2026
+Namangan region,25_49,Female,general_secondary,249451,2026
+Namangan region,50_54,Female,general_secondary,43339,2026
+Namangan region,55_59,Female,general_secondary,39134,2026
+Namangan region,60_64,Female,general_secondary,38100,2026
+Namangan region,65_69,Female,general_secondary,32560,2026
+Namangan region,70_plus,Female,general_secondary,33659,2026
+Namangan region,10_14,Male,basic_secondary,0,2026
+Namangan region,15_24,Male,basic_secondary,55812,2026
+Namangan region,25_49,Male,basic_secondary,11174,2026
+Namangan region,50_54,Male,basic_secondary,2252,2026
+Namangan region,55_59,Male,basic_secondary,1805,2026
+Namangan region,60_64,Male,basic_secondary,1571,2026
+Namangan region,65_69,Male,basic_secondary,1300,2026
+Namangan region,70_plus,Male,basic_secondary,872,2026
+Namangan region,10_14,Female,basic_secondary,0,2026
+Namangan region,15_24,Female,basic_secondary,52586,2026
+Namangan region,25_49,Female,basic_secondary,12311,2026
+Namangan region,50_54,Female,basic_secondary,2396,2026
+Namangan region,55_59,Female,basic_secondary,2186,2026
+Namangan region,60_64,Female,basic_secondary,1961,2026
+Namangan region,65_69,Female,basic_secondary,1801,2026
+Namangan region,70_plus,Female,basic_secondary,1681,2026
+Namangan region,10_14,Male,primary,145873,2026
+Namangan region,15_24,Male,primary,26173,2026
+Namangan region,25_49,Male,primary,2,2026
+Namangan region,50_54,Male,primary,0,2026
+Namangan region,55_59,Male,primary,0,2026
+Namangan region,60_64,Male,primary,0,2026
+Namangan region,65_69,Male,primary,0,2026
+Namangan region,70_plus,Male,primary,477,2026
+Namangan region,10_14,Female,primary,134049,2026
+Namangan region,15_24,Female,primary,24260,2026
+Namangan region,25_49,Female,primary,0,2026
+Namangan region,50_54,Female,primary,0,2026
+Namangan region,55_59,Female,primary,0,2026
+Namangan region,60_64,Female,primary,0,2026
+Namangan region,65_69,Female,primary,0,2026
+Namangan region,70_plus,Female,primary,633,2026
+Namangan region,10_14,Male,no_education,14,2026
+Namangan region,15_24,Male,no_education,33,2026
+Namangan region,25_49,Male,no_education,184,2026
+Namangan region,50_54,Male,no_education,41,2026
+Namangan region,55_59,Male,no_education,19,2026
+Namangan region,60_64,Male,no_education,19,2026
+Namangan region,65_69,Male,no_education,12,2026
+Namangan region,70_plus,Male,no_education,17,2026
+Namangan region,10_14,Female,no_education,6,2026
+Namangan region,15_24,Female,no_education,9,2026
+Namangan region,25_49,Female,no_education,6,2026
+Namangan region,50_54,Female,no_education,1,2026
+Namangan region,55_59,Female,no_education,0,2026
+Namangan region,60_64,Female,no_education,0,2026
+Namangan region,65_69,Female,no_education,0,2026
+Namangan region,70_plus,Female,no_education,2,2026
+Samarkand region,10_14,Male,graduate,0,2026
+Samarkand region,15_24,Male,graduate,13,2026
+Samarkand region,25_49,Male,graduate,1233,2026
+Samarkand region,50_54,Male,graduate,207,2026
+Samarkand region,55_59,Male,graduate,129,2026
+Samarkand region,60_64,Male,graduate,177,2026
+Samarkand region,65_69,Male,graduate,178,2026
+Samarkand region,70_plus,Male,graduate,297,2026
+Samarkand region,10_14,Female,graduate,0,2026
+Samarkand region,15_24,Female,graduate,10,2026
+Samarkand region,25_49,Female,graduate,940,2026
+Samarkand region,50_54,Female,graduate,117,2026
+Samarkand region,55_59,Female,graduate,72,2026
+Samarkand region,60_64,Female,graduate,66,2026
+Samarkand region,65_69,Female,graduate,57,2026
+Samarkand region,70_plus,Female,graduate,67,2026
+Samarkand region,10_14,Male,bachelors,0,2026
+Samarkand region,15_24,Male,bachelors,21006,2026
+Samarkand region,25_49,Male,bachelors,114316,2026
+Samarkand region,50_54,Male,bachelors,8435,2026
+Samarkand region,55_59,Male,bachelors,8801,2026
+Samarkand region,60_64,Male,bachelors,12905,2026
+Samarkand region,65_69,Male,bachelors,11377,2026
+Samarkand region,70_plus,Male,bachelors,11853,2026
+Samarkand region,10_14,Female,bachelors,0,2026
+Samarkand region,15_24,Female,bachelors,16457,2026
+Samarkand region,25_49,Female,bachelors,67998,2026
+Samarkand region,50_54,Female,bachelors,7130,2026
+Samarkand region,55_59,Female,bachelors,10502,2026
+Samarkand region,60_64,Female,bachelors,7373,2026
+Samarkand region,65_69,Female,bachelors,5899,2026
+Samarkand region,70_plus,Female,bachelors,5170,2026
+Samarkand region,10_14,Male,specialised_secondary_vocational,0,2026
+Samarkand region,15_24,Male,specialised_secondary_vocational,58160,2026
+Samarkand region,25_49,Male,specialised_secondary_vocational,310416,2026
+Samarkand region,50_54,Male,specialised_secondary_vocational,34961,2026
+Samarkand region,55_59,Male,specialised_secondary_vocational,29862,2026
+Samarkand region,60_64,Male,specialised_secondary_vocational,20934,2026
+Samarkand region,65_69,Male,specialised_secondary_vocational,15363,2026
+Samarkand region,70_plus,Male,specialised_secondary_vocational,12912,2026
+Samarkand region,10_14,Female,specialised_secondary_vocational,0,2026
+Samarkand region,15_24,Female,specialised_secondary_vocational,53903,2026
+Samarkand region,25_49,Female,specialised_secondary_vocational,313435,2026
+Samarkand region,50_54,Female,specialised_secondary_vocational,33019,2026
+Samarkand region,55_59,Female,specialised_secondary_vocational,21705,2026
+Samarkand region,60_64,Female,specialised_secondary_vocational,16504,2026
+Samarkand region,65_69,Female,specialised_secondary_vocational,11495,2026
+Samarkand region,70_plus,Female,specialised_secondary_vocational,8732,2026
+Samarkand region,10_14,Male,general_secondary,0,2026
+Samarkand region,15_24,Male,general_secondary,141613,2026
+Samarkand region,25_49,Male,general_secondary,339265,2026
+Samarkand region,50_54,Male,general_secondary,49703,2026
+Samarkand region,55_59,Male,general_secondary,42304,2026
+Samarkand region,60_64,Male,general_secondary,40594,2026
+Samarkand region,65_69,Male,general_secondary,32628,2026
+Samarkand region,70_plus,Male,general_secondary,28654,2026
+Samarkand region,10_14,Female,general_secondary,0,2026
+Samarkand region,15_24,Female,general_secondary,139144,2026
+Samarkand region,25_49,Female,general_secondary,357844,2026
+Samarkand region,50_54,Female,general_secondary,54696,2026
+Samarkand region,55_59,Female,general_secondary,51446,2026
+Samarkand region,60_64,Female,general_secondary,56181,2026
+Samarkand region,65_69,Female,general_secondary,47076,2026
+Samarkand region,70_plus,Female,general_secondary,45881,2026
+Samarkand region,10_14,Male,basic_secondary,0,2026
+Samarkand region,15_24,Male,basic_secondary,84023,2026
+Samarkand region,25_49,Male,basic_secondary,17461,2026
+Samarkand region,50_54,Male,basic_secondary,2781,2026
+Samarkand region,55_59,Male,basic_secondary,2418,2026
+Samarkand region,60_64,Male,basic_secondary,2212,2026
+Samarkand region,65_69,Male,basic_secondary,1746,2026
+Samarkand region,70_plus,Male,basic_secondary,1139,2026
+Samarkand region,10_14,Female,basic_secondary,0,2026
+Samarkand region,15_24,Female,basic_secondary,79556,2026
+Samarkand region,25_49,Female,basic_secondary,18855,2026
+Samarkand region,50_54,Female,basic_secondary,3168,2026
+Samarkand region,55_59,Female,basic_secondary,2904,2026
+Samarkand region,60_64,Female,basic_secondary,2949,2026
+Samarkand region,65_69,Female,basic_secondary,2399,2026
+Samarkand region,70_plus,Female,basic_secondary,2115,2026
+Samarkand region,10_14,Male,primary,211083,2026
+Samarkand region,15_24,Male,primary,39171,2026
+Samarkand region,25_49,Male,primary,82,2026
+Samarkand region,50_54,Male,primary,0,2026
+Samarkand region,55_59,Male,primary,0,2026
+Samarkand region,60_64,Male,primary,0,2026
+Samarkand region,65_69,Male,primary,0,2026
+Samarkand region,70_plus,Male,primary,615,2026
+Samarkand region,10_14,Female,primary,195416,2026
+Samarkand region,15_24,Female,primary,36811,2026
+Samarkand region,25_49,Female,primary,8,2026
+Samarkand region,50_54,Female,primary,39,2026
+Samarkand region,55_59,Female,primary,40,2026
+Samarkand region,60_64,Female,primary,12,2026
+Samarkand region,65_69,Female,primary,0,2026
+Samarkand region,70_plus,Female,primary,949,2026
+Samarkand region,10_14,Male,no_education,0,2026
+Samarkand region,15_24,Male,no_education,38,2026
+Samarkand region,25_49,Male,no_education,148,2026
+Samarkand region,50_54,Male,no_education,27,2026
+Samarkand region,55_59,Male,no_education,13,2026
+Samarkand region,60_64,Male,no_education,12,2026
+Samarkand region,65_69,Male,no_education,8,2026
+Samarkand region,70_plus,Male,no_education,3,2026
+Samarkand region,10_14,Female,no_education,1,2026
+Samarkand region,15_24,Female,no_education,23,2026
+Samarkand region,25_49,Female,no_education,142,2026
+Samarkand region,50_54,Female,no_education,30,2026
+Samarkand region,55_59,Female,no_education,15,2026
+Samarkand region,60_64,Female,no_education,14,2026
+Samarkand region,65_69,Female,no_education,14,2026
+Samarkand region,70_plus,Female,no_education,6,2026
+Surkhandarya region,10_14,Male,graduate,0,2026
+Surkhandarya region,15_24,Male,graduate,5,2026
+Surkhandarya region,25_49,Male,graduate,475,2026
+Surkhandarya region,50_54,Male,graduate,78,2026
+Surkhandarya region,55_59,Male,graduate,51,2026
+Surkhandarya region,60_64,Male,graduate,43,2026
+Surkhandarya region,65_69,Male,graduate,46,2026
+Surkhandarya region,70_plus,Male,graduate,46,2026
+Surkhandarya region,10_14,Female,graduate,0,2026
+Surkhandarya region,15_24,Female,graduate,13,2026
+Surkhandarya region,25_49,Female,graduate,399,2026
+Surkhandarya region,50_54,Female,graduate,66,2026
+Surkhandarya region,55_59,Female,graduate,42,2026
+Surkhandarya region,60_64,Female,graduate,26,2026
+Surkhandarya region,65_69,Female,graduate,11,2026
+Surkhandarya region,70_plus,Female,graduate,17,2026
+Surkhandarya region,10_14,Male,bachelors,0,2026
+Surkhandarya region,15_24,Male,bachelors,14116,2026
+Surkhandarya region,25_49,Male,bachelors,76088,2026
+Surkhandarya region,50_54,Male,bachelors,6307,2026
+Surkhandarya region,55_59,Male,bachelors,6468,2026
+Surkhandarya region,60_64,Male,bachelors,7497,2026
+Surkhandarya region,65_69,Male,bachelors,6368,2026
+Surkhandarya region,70_plus,Male,bachelors,7943,2026
+Surkhandarya region,10_14,Female,bachelors,0,2026
+Surkhandarya region,15_24,Female,bachelors,9534,2026
+Surkhandarya region,25_49,Female,bachelors,39208,2026
+Surkhandarya region,50_54,Female,bachelors,4134,2026
+Surkhandarya region,55_59,Female,bachelors,5570,2026
+Surkhandarya region,60_64,Female,bachelors,2905,2026
+Surkhandarya region,65_69,Female,bachelors,2055,2026
+Surkhandarya region,70_plus,Female,bachelors,1771,2026
+Surkhandarya region,10_14,Male,specialised_secondary_vocational,0,2026
+Surkhandarya region,15_24,Male,specialised_secondary_vocational,37529,2026
+Surkhandarya region,25_49,Male,specialised_secondary_vocational,216154,2026
+Surkhandarya region,50_54,Male,specialised_secondary_vocational,22486,2026
+Surkhandarya region,55_59,Male,specialised_secondary_vocational,19640,2026
+Surkhandarya region,60_64,Male,specialised_secondary_vocational,12127,2026
+Surkhandarya region,65_69,Male,specialised_secondary_vocational,8821,2026
+Surkhandarya region,70_plus,Male,specialised_secondary_vocational,8784,2026
+Surkhandarya region,10_14,Female,specialised_secondary_vocational,0,2026
+Surkhandarya region,15_24,Female,specialised_secondary_vocational,34984,2026
+Surkhandarya region,25_49,Female,specialised_secondary_vocational,217479,2026
+Surkhandarya region,50_54,Female,specialised_secondary_vocational,20921,2026
+Surkhandarya region,55_59,Female,specialised_secondary_vocational,13406,2026
+Surkhandarya region,60_64,Female,specialised_secondary_vocational,9294,2026
+Surkhandarya region,65_69,Female,specialised_secondary_vocational,6014,2026
+Surkhandarya region,70_plus,Female,specialised_secondary_vocational,4582,2026
+Surkhandarya region,10_14,Male,general_secondary,0,2026
+Surkhandarya region,15_24,Male,general_secondary,93764,2026
+Surkhandarya region,25_49,Male,general_secondary,222274,2026
+Surkhandarya region,50_54,Male,general_secondary,32850,2026
+Surkhandarya region,55_59,Male,general_secondary,27351,2026
+Surkhandarya region,60_64,Male,general_secondary,25051,2026
+Surkhandarya region,65_69,Male,general_secondary,19405,2026
+Surkhandarya region,70_plus,Male,general_secondary,19150,2026
+Surkhandarya region,10_14,Female,general_secondary,0,2026
+Surkhandarya region,15_24,Female,general_secondary,93560,2026
+Surkhandarya region,25_49,Female,general_secondary,244035,2026
+Surkhandarya region,50_54,Female,general_secondary,36400,2026
+Surkhandarya region,55_59,Female,general_secondary,33716,2026
+Surkhandarya region,60_64,Female,general_secondary,34059,2026
+Surkhandarya region,65_69,Female,general_secondary,28389,2026
+Surkhandarya region,70_plus,Female,general_secondary,28836,2026
+Surkhandarya region,10_14,Male,basic_secondary,0,2026
+Surkhandarya region,15_24,Male,basic_secondary,54867,2026
+Surkhandarya region,25_49,Male,basic_secondary,11350,2026
+Surkhandarya region,50_54,Male,basic_secondary,2007,2026
+Surkhandarya region,55_59,Male,basic_secondary,1721,2026
+Surkhandarya region,60_64,Male,basic_secondary,1489,2026
+Surkhandarya region,65_69,Male,basic_secondary,1182,2026
+Surkhandarya region,70_plus,Male,basic_secondary,803,2026
+Surkhandarya region,10_14,Female,basic_secondary,0,2026
+Surkhandarya region,15_24,Female,basic_secondary,52368,2026
+Surkhandarya region,25_49,Female,basic_secondary,13064,2026
+Surkhandarya region,50_54,Female,basic_secondary,2272,2026
+Surkhandarya region,55_59,Female,basic_secondary,1980,2026
+Surkhandarya region,60_64,Female,basic_secondary,1913,2026
+Surkhandarya region,65_69,Female,basic_secondary,1670,2026
+Surkhandarya region,70_plus,Female,basic_secondary,1554,2026
+Surkhandarya region,10_14,Male,primary,145186,2026
+Surkhandarya region,15_24,Male,primary,25600,2026
+Surkhandarya region,25_49,Male,primary,8,2026
+Surkhandarya region,50_54,Male,primary,0,2026
+Surkhandarya region,55_59,Male,primary,0,2026
+Surkhandarya region,60_64,Male,primary,0,2026
+Surkhandarya region,65_69,Male,primary,0,2026
+Surkhandarya region,70_plus,Male,primary,416,2026
+Surkhandarya region,10_14,Female,primary,136285,2026
+Surkhandarya region,15_24,Female,primary,24651,2026
+Surkhandarya region,25_49,Female,primary,2,2026
+Surkhandarya region,50_54,Female,primary,0,2026
+Surkhandarya region,55_59,Female,primary,0,2026
+Surkhandarya region,60_64,Female,primary,0,2026
+Surkhandarya region,65_69,Female,primary,0,2026
+Surkhandarya region,70_plus,Female,primary,559,2026
+Surkhandarya region,10_14,Male,no_education,52,2026
+Surkhandarya region,15_24,Male,no_education,112,2026
+Surkhandarya region,25_49,Male,no_education,196,2026
+Surkhandarya region,50_54,Male,no_education,28,2026
+Surkhandarya region,55_59,Male,no_education,23,2026
+Surkhandarya region,60_64,Male,no_education,20,2026
+Surkhandarya region,65_69,Male,no_education,6,2026
+Surkhandarya region,70_plus,Male,no_education,11,2026
+Surkhandarya region,10_14,Female,no_education,38,2026
+Surkhandarya region,15_24,Female,no_education,106,2026
+Surkhandarya region,25_49,Female,no_education,162,2026
+Surkhandarya region,50_54,Female,no_education,23,2026
+Surkhandarya region,55_59,Female,no_education,25,2026
+Surkhandarya region,60_64,Female,no_education,22,2026
+Surkhandarya region,65_69,Female,no_education,5,2026
+Surkhandarya region,70_plus,Female,no_education,10,2026
+Syrdarya region,10_14,Male,graduate,0,2026
+Syrdarya region,15_24,Male,graduate,2,2026
+Syrdarya region,25_49,Male,graduate,171,2026
+Syrdarya region,50_54,Male,graduate,32,2026
+Syrdarya region,55_59,Male,graduate,18,2026
+Syrdarya region,60_64,Male,graduate,22,2026
+Syrdarya region,65_69,Male,graduate,15,2026
+Syrdarya region,70_plus,Male,graduate,22,2026
+Syrdarya region,10_14,Female,graduate,0,2026
+Syrdarya region,15_24,Female,graduate,0,2026
+Syrdarya region,25_49,Female,graduate,164,2026
+Syrdarya region,50_54,Female,graduate,17,2026
+Syrdarya region,55_59,Female,graduate,16,2026
+Syrdarya region,60_64,Female,graduate,13,2026
+Syrdarya region,65_69,Female,graduate,4,2026
+Syrdarya region,70_plus,Female,graduate,1,2026
+Syrdarya region,10_14,Male,bachelors,0,2026
+Syrdarya region,15_24,Male,bachelors,4941,2026
+Syrdarya region,25_49,Male,bachelors,27271,2026
+Syrdarya region,50_54,Male,bachelors,2284,2026
+Syrdarya region,55_59,Male,bachelors,2204,2026
+Syrdarya region,60_64,Male,bachelors,3169,2026
+Syrdarya region,65_69,Male,bachelors,2591,2026
+Syrdarya region,70_plus,Male,bachelors,3488,2026
+Syrdarya region,10_14,Female,bachelors,0,2026
+Syrdarya region,15_24,Female,bachelors,4104,2026
+Syrdarya region,25_49,Female,bachelors,15536,2026
+Syrdarya region,50_54,Female,bachelors,1917,2026
+Syrdarya region,55_59,Female,bachelors,2605,2026
+Syrdarya region,60_64,Female,bachelors,1743,2026
+Syrdarya region,65_69,Female,bachelors,1295,2026
+Syrdarya region,70_plus,Female,bachelors,1223,2026
+Syrdarya region,10_14,Male,specialised_secondary_vocational,0,2026
+Syrdarya region,15_24,Male,specialised_secondary_vocational,15688,2026
+Syrdarya region,25_49,Male,specialised_secondary_vocational,83798,2026
+Syrdarya region,50_54,Male,specialised_secondary_vocational,10167,2026
+Syrdarya region,55_59,Male,specialised_secondary_vocational,8753,2026
+Syrdarya region,60_64,Male,specialised_secondary_vocational,5797,2026
+Syrdarya region,65_69,Male,specialised_secondary_vocational,4112,2026
+Syrdarya region,70_plus,Male,specialised_secondary_vocational,4220,2026
+Syrdarya region,10_14,Female,specialised_secondary_vocational,0,2026
+Syrdarya region,15_24,Female,specialised_secondary_vocational,14765,2026
+Syrdarya region,25_49,Female,specialised_secondary_vocational,88655,2026
+Syrdarya region,50_54,Female,specialised_secondary_vocational,9705,2026
+Syrdarya region,55_59,Female,specialised_secondary_vocational,6754,2026
+Syrdarya region,60_64,Female,specialised_secondary_vocational,5109,2026
+Syrdarya region,65_69,Female,specialised_secondary_vocational,3448,2026
+Syrdarya region,70_plus,Female,specialised_secondary_vocational,2765,2026
+Syrdarya region,10_14,Male,general_secondary,0,2026
+Syrdarya region,15_24,Male,general_secondary,29042,2026
+Syrdarya region,25_49,Male,general_secondary,55832,2026
+Syrdarya region,50_54,Male,general_secondary,9489,2026
+Syrdarya region,55_59,Male,general_secondary,8072,2026
+Syrdarya region,60_64,Male,general_secondary,8014,2026
+Syrdarya region,65_69,Male,general_secondary,6143,2026
+Syrdarya region,70_plus,Male,general_secondary,6269,2026
+Syrdarya region,10_14,Female,general_secondary,0,2026
+Syrdarya region,15_24,Female,general_secondary,28692,2026
+Syrdarya region,25_49,Female,general_secondary,61564,2026
+Syrdarya region,50_54,Female,general_secondary,10706,2026
+Syrdarya region,55_59,Female,general_secondary,10594,2026
+Syrdarya region,60_64,Female,general_secondary,11385,2026
+Syrdarya region,65_69,Female,general_secondary,9579,2026
+Syrdarya region,70_plus,Female,general_secondary,10957,2026
+Syrdarya region,10_14,Male,basic_secondary,0,2026
+Syrdarya region,15_24,Male,basic_secondary,17843,2026
+Syrdarya region,25_49,Male,basic_secondary,3440,2026
+Syrdarya region,50_54,Male,basic_secondary,622,2026
+Syrdarya region,55_59,Male,basic_secondary,524,2026
+Syrdarya region,60_64,Male,basic_secondary,469,2026
+Syrdarya region,65_69,Male,basic_secondary,387,2026
+Syrdarya region,70_plus,Male,basic_secondary,327,2026
+Syrdarya region,10_14,Female,basic_secondary,0,2026
+Syrdarya region,15_24,Female,basic_secondary,16968,2026
+Syrdarya region,25_49,Female,basic_secondary,3935,2026
+Syrdarya region,50_54,Female,basic_secondary,658,2026
+Syrdarya region,55_59,Female,basic_secondary,647,2026
+Syrdarya region,60_64,Female,basic_secondary,690,2026
+Syrdarya region,65_69,Female,basic_secondary,650,2026
+Syrdarya region,70_plus,Female,basic_secondary,722,2026
+Syrdarya region,10_14,Male,primary,41919,2026
+Syrdarya region,15_24,Male,primary,8324,2026
+Syrdarya region,25_49,Male,primary,28,2026
+Syrdarya region,50_54,Male,primary,0,2026
+Syrdarya region,55_59,Male,primary,0,2026
+Syrdarya region,60_64,Male,primary,0,2026
+Syrdarya region,65_69,Male,primary,0,2026
+Syrdarya region,70_plus,Male,primary,76,2026
+Syrdarya region,10_14,Female,primary,39130,2026
+Syrdarya region,15_24,Female,primary,7466,2026
+Syrdarya region,25_49,Female,primary,4,2026
+Syrdarya region,50_54,Female,primary,21,2026
+Syrdarya region,55_59,Female,primary,6,2026
+Syrdarya region,60_64,Female,primary,0,2026
+Syrdarya region,65_69,Female,primary,0,2026
+Syrdarya region,70_plus,Female,primary,188,2026
+Syrdarya region,10_14,Male,no_education,0,2026
+Syrdarya region,15_24,Male,no_education,19,2026
+Syrdarya region,25_49,Male,no_education,10,2026
+Syrdarya region,50_54,Male,no_education,0,2026
+Syrdarya region,55_59,Male,no_education,2,2026
+Syrdarya region,60_64,Male,no_education,1,2026
+Syrdarya region,65_69,Male,no_education,0,2026
+Syrdarya region,70_plus,Male,no_education,0,2026
+Syrdarya region,10_14,Female,no_education,0,2026
+Syrdarya region,15_24,Female,no_education,16,2026
+Syrdarya region,25_49,Female,no_education,156,2026
+Syrdarya region,50_54,Female,no_education,24,2026
+Syrdarya region,55_59,Female,no_education,13,2026
+Syrdarya region,60_64,Female,no_education,19,2026
+Syrdarya region,65_69,Female,no_education,17,2026
+Syrdarya region,70_plus,Female,no_education,9,2026
+Tashkent region,10_14,Male,graduate,0,2026
+Tashkent region,15_24,Male,graduate,5,2026
+Tashkent region,25_49,Male,graduate,1034,2026
+Tashkent region,50_54,Male,graduate,199,2026
+Tashkent region,55_59,Male,graduate,163,2026
+Tashkent region,60_64,Male,graduate,169,2026
+Tashkent region,65_69,Male,graduate,152,2026
+Tashkent region,70_plus,Male,graduate,186,2026
+Tashkent region,10_14,Female,graduate,0,2026
+Tashkent region,15_24,Female,graduate,21,2026
+Tashkent region,25_49,Female,graduate,735,2026
+Tashkent region,50_54,Female,graduate,125,2026
+Tashkent region,55_59,Female,graduate,89,2026
+Tashkent region,60_64,Female,graduate,65,2026
+Tashkent region,65_69,Female,graduate,58,2026
+Tashkent region,70_plus,Female,graduate,62,2026
+Tashkent region,10_14,Male,bachelors,0,2026
+Tashkent region,15_24,Male,bachelors,15418,2026
+Tashkent region,25_49,Male,bachelors,95578,2026
+Tashkent region,50_54,Male,bachelors,7867,2026
+Tashkent region,55_59,Male,bachelors,7604,2026
+Tashkent region,60_64,Male,bachelors,11805,2026
+Tashkent region,65_69,Male,bachelors,10571,2026
+Tashkent region,70_plus,Male,bachelors,15434,2026
+Tashkent region,10_14,Female,bachelors,0,2026
+Tashkent region,15_24,Female,bachelors,14338,2026
+Tashkent region,25_49,Female,bachelors,59666,2026
+Tashkent region,50_54,Female,bachelors,7488,2026
+Tashkent region,55_59,Female,bachelors,12407,2026
+Tashkent region,60_64,Female,bachelors,8356,2026
+Tashkent region,65_69,Female,bachelors,6741,2026
+Tashkent region,70_plus,Female,bachelors,7380,2026
+Tashkent region,10_14,Male,specialised_secondary_vocational,0,2026
+Tashkent region,15_24,Male,specialised_secondary_vocational,71293,2026
+Tashkent region,25_49,Male,specialised_secondary_vocational,374987,2026
+Tashkent region,50_54,Male,specialised_secondary_vocational,46683,2026
+Tashkent region,55_59,Male,specialised_secondary_vocational,39186,2026
+Tashkent region,60_64,Male,specialised_secondary_vocational,25285,2026
+Tashkent region,65_69,Male,specialised_secondary_vocational,18353,2026
+Tashkent region,70_plus,Male,specialised_secondary_vocational,19811,2026
+Tashkent region,10_14,Female,specialised_secondary_vocational,0,2026
+Tashkent region,15_24,Female,specialised_secondary_vocational,68798,2026
+Tashkent region,25_49,Female,specialised_secondary_vocational,391500,2026
+Tashkent region,50_54,Female,specialised_secondary_vocational,46024,2026
+Tashkent region,55_59,Female,specialised_secondary_vocational,29785,2026
+Tashkent region,60_64,Female,specialised_secondary_vocational,22995,2026
+Tashkent region,65_69,Female,specialised_secondary_vocational,16253,2026
+Tashkent region,70_plus,Female,specialised_secondary_vocational,15198,2026
+Tashkent region,10_14,Male,general_secondary,0,2026
+Tashkent region,15_24,Male,general_secondary,106168,2026
+Tashkent region,25_49,Male,general_secondary,185236,2026
+Tashkent region,50_54,Male,general_secondary,33789,2026
+Tashkent region,55_59,Male,general_secondary,30260,2026
+Tashkent region,60_64,Male,general_secondary,31717,2026
+Tashkent region,65_69,Male,general_secondary,24851,2026
+Tashkent region,70_plus,Male,general_secondary,27745,2026
+Tashkent region,10_14,Female,general_secondary,0,2026
+Tashkent region,15_24,Female,general_secondary,97859,2026
+Tashkent region,25_49,Female,general_secondary,190642,2026
+Tashkent region,50_54,Female,general_secondary,36010,2026
+Tashkent region,55_59,Female,general_secondary,37436,2026
+Tashkent region,60_64,Female,general_secondary,44277,2026
+Tashkent region,65_69,Female,general_secondary,40399,2026
+Tashkent region,70_plus,Female,general_secondary,56143,2026
+Tashkent region,10_14,Male,basic_secondary,0,2026
+Tashkent region,15_24,Male,basic_secondary,70498,2026
+Tashkent region,25_49,Male,basic_secondary,8815,2026
+Tashkent region,50_54,Male,basic_secondary,1703,2026
+Tashkent region,55_59,Male,basic_secondary,1503,2026
+Tashkent region,60_64,Male,basic_secondary,1333,2026
+Tashkent region,65_69,Male,basic_secondary,1069,2026
+Tashkent region,70_plus,Male,basic_secondary,1067,2026
+Tashkent region,10_14,Female,basic_secondary,0,2026
+Tashkent region,15_24,Female,basic_secondary,65539,2026
+Tashkent region,25_49,Female,basic_secondary,10060,2026
+Tashkent region,50_54,Female,basic_secondary,1905,2026
+Tashkent region,55_59,Female,basic_secondary,1827,2026
+Tashkent region,60_64,Female,basic_secondary,1845,2026
+Tashkent region,65_69,Female,basic_secondary,1699,2026
+Tashkent region,70_plus,Female,basic_secondary,2442,2026
+Tashkent region,10_14,Male,primary,168741,2026
+Tashkent region,15_24,Male,primary,32999,2026
+Tashkent region,25_49,Male,primary,190,2026
+Tashkent region,50_54,Male,primary,38,2026
+Tashkent region,55_59,Male,primary,0,2026
+Tashkent region,60_64,Male,primary,1,2026
+Tashkent region,65_69,Male,primary,0,2026
+Tashkent region,70_plus,Male,primary,312,2026
+Tashkent region,10_14,Female,primary,156930,2026
+Tashkent region,15_24,Female,primary,30389,2026
+Tashkent region,25_49,Female,primary,15,2026
+Tashkent region,50_54,Female,primary,112,2026
+Tashkent region,55_59,Female,primary,70,2026
+Tashkent region,60_64,Female,primary,28,2026
+Tashkent region,65_69,Female,primary,0,2026
+Tashkent region,70_plus,Female,primary,651,2026
+Tashkent region,10_14,Male,no_education,1,2026
+Tashkent region,15_24,Male,no_education,26,2026
+Tashkent region,25_49,Male,no_education,216,2026
+Tashkent region,50_54,Male,no_education,52,2026
+Tashkent region,55_59,Male,no_education,58,2026
+Tashkent region,60_64,Male,no_education,24,2026
+Tashkent region,65_69,Male,no_education,24,2026
+Tashkent region,70_plus,Male,no_education,20,2026
+Tashkent region,10_14,Female,no_education,1,2026
+Tashkent region,15_24,Female,no_education,7,2026
+Tashkent region,25_49,Female,no_education,24,2026
+Tashkent region,50_54,Female,no_education,5,2026
+Tashkent region,55_59,Female,no_education,4,2026
+Tashkent region,60_64,Female,no_education,3,2026
+Tashkent region,65_69,Female,no_education,3,2026
+Tashkent region,70_plus,Female,no_education,4,2026
+Fergana region,10_14,Male,graduate,0,2026
+Fergana region,15_24,Male,graduate,11,2026
+Fergana region,25_49,Male,graduate,782,2026
+Fergana region,50_54,Male,graduate,110,2026
+Fergana region,55_59,Male,graduate,78,2026
+Fergana region,60_64,Male,graduate,88,2026
+Fergana region,65_69,Male,graduate,87,2026
+Fergana region,70_plus,Male,graduate,137,2026
+Fergana region,10_14,Female,graduate,0,2026
+Fergana region,15_24,Female,graduate,16,2026
+Fergana region,25_49,Female,graduate,727,2026
+Fergana region,50_54,Female,graduate,123,2026
+Fergana region,55_59,Female,graduate,63,2026
+Fergana region,60_64,Female,graduate,39,2026
+Fergana region,65_69,Female,graduate,23,2026
+Fergana region,70_plus,Female,graduate,40,2026
+Fergana region,10_14,Male,bachelors,0,2026
+Fergana region,15_24,Male,bachelors,19793,2026
+Fergana region,25_49,Male,bachelors,95635,2026
+Fergana region,50_54,Male,bachelors,7444,2026
+Fergana region,55_59,Male,bachelors,7568,2026
+Fergana region,60_64,Male,bachelors,10170,2026
+Fergana region,65_69,Male,bachelors,9370,2026
+Fergana region,70_plus,Male,bachelors,12514,2026
+Fergana region,10_14,Female,bachelors,0,2026
+Fergana region,15_24,Female,bachelors,18842,2026
+Fergana region,25_49,Female,bachelors,75616,2026
+Fergana region,50_54,Female,bachelors,8787,2026
+Fergana region,55_59,Female,bachelors,10156,2026
+Fergana region,60_64,Female,bachelors,7060,2026
+Fergana region,65_69,Female,bachelors,5773,2026
+Fergana region,70_plus,Female,bachelors,5691,2026
+Fergana region,10_14,Male,specialised_secondary_vocational,0,2026
+Fergana region,15_24,Male,specialised_secondary_vocational,55036,2026
+Fergana region,25_49,Male,specialised_secondary_vocational,329861,2026
+Fergana region,50_54,Male,specialised_secondary_vocational,40416,2026
+Fergana region,55_59,Male,specialised_secondary_vocational,35765,2026
+Fergana region,60_64,Male,specialised_secondary_vocational,24930,2026
+Fergana region,65_69,Male,specialised_secondary_vocational,18586,2026
+Fergana region,70_plus,Male,specialised_secondary_vocational,17126,2026
+Fergana region,10_14,Female,specialised_secondary_vocational,0,2026
+Fergana region,15_24,Female,specialised_secondary_vocational,50765,2026
+Fergana region,25_49,Female,specialised_secondary_vocational,352573,2026
+Fergana region,50_54,Female,specialised_secondary_vocational,40909,2026
+Fergana region,55_59,Female,specialised_secondary_vocational,28504,2026
+Fergana region,60_64,Female,specialised_secondary_vocational,20918,2026
+Fergana region,65_69,Female,specialised_secondary_vocational,14438,2026
+Fergana region,70_plus,Female,specialised_secondary_vocational,11719,2026
+Fergana region,10_14,Male,general_secondary,0,2026
+Fergana region,15_24,Male,general_secondary,125204,2026
+Fergana region,25_49,Male,general_secondary,309867,2026
+Fergana region,50_54,Male,general_secondary,57263,2026
+Fergana region,55_59,Male,general_secondary,49830,2026
+Fergana region,60_64,Male,general_secondary,45315,2026
+Fergana region,65_69,Male,general_secondary,35642,2026
+Fergana region,70_plus,Male,general_secondary,36538,2026
+Fergana region,10_14,Female,general_secondary,0,2026
+Fergana region,15_24,Female,general_secondary,119311,2026
+Fergana region,25_49,Female,general_secondary,298984,2026
+Fergana region,50_54,Female,general_secondary,58425,2026
+Fergana region,55_59,Female,general_secondary,55146,2026
+Fergana region,60_64,Female,general_secondary,56739,2026
+Fergana region,65_69,Female,general_secondary,49148,2026
+Fergana region,70_plus,Female,general_secondary,53516,2026
+Fergana region,10_14,Male,basic_secondary,0,2026
+Fergana region,15_24,Male,basic_secondary,72049,2026
+Fergana region,25_49,Male,basic_secondary,14649,2026
+Fergana region,50_54,Male,basic_secondary,3068,2026
+Fergana region,55_59,Male,basic_secondary,2626,2026
+Fergana region,60_64,Male,basic_secondary,2319,2026
+Fergana region,65_69,Male,basic_secondary,1882,2026
+Fergana region,70_plus,Male,basic_secondary,1651,2026
+Fergana region,10_14,Female,basic_secondary,0,2026
+Fergana region,15_24,Female,basic_secondary,68810,2026
+Fergana region,25_49,Female,basic_secondary,14435,2026
+Fergana region,50_54,Female,basic_secondary,2908,2026
+Fergana region,55_59,Female,basic_secondary,2816,2026
+Fergana region,60_64,Female,basic_secondary,2765,2026
+Fergana region,65_69,Female,basic_secondary,2493,2026
+Fergana region,70_plus,Female,basic_secondary,3045,2026
+Fergana region,10_14,Male,primary,185948,2026
+Fergana region,15_24,Male,primary,35951,2026
+Fergana region,25_49,Male,primary,2,2026
+Fergana region,50_54,Male,primary,0,2026
+Fergana region,55_59,Male,primary,0,2026
+Fergana region,60_64,Male,primary,1,2026
+Fergana region,65_69,Male,primary,0,2026
+Fergana region,70_plus,Male,primary,725,2026
+Fergana region,10_14,Female,primary,174316,2026
+Fergana region,15_24,Female,primary,33717,2026
+Fergana region,25_49,Female,primary,1,2026
+Fergana region,50_54,Female,primary,0,2026
+Fergana region,55_59,Female,primary,0,2026
+Fergana region,60_64,Female,primary,0,2026
+Fergana region,65_69,Female,primary,16,2026
+Fergana region,70_plus,Female,primary,1037,2026
+Fergana region,10_14,Male,no_education,34,2026
+Fergana region,15_24,Male,no_education,97,2026
+Fergana region,25_49,Male,no_education,196,2026
+Fergana region,50_54,Male,no_education,38,2026
+Fergana region,55_59,Male,no_education,47,2026
+Fergana region,60_64,Male,no_education,32,2026
+Fergana region,65_69,Male,no_education,23,2026
+Fergana region,70_plus,Male,no_education,10,2026
+Fergana region,10_14,Female,no_education,26,2026
+Fergana region,15_24,Female,no_education,55,2026
+Fergana region,25_49,Female,no_education,195,2026
+Fergana region,50_54,Female,no_education,26,2026
+Fergana region,55_59,Female,no_education,34,2026
+Fergana region,60_64,Female,no_education,31,2026
+Fergana region,65_69,Female,no_education,17,2026
+Fergana region,70_plus,Female,no_education,22,2026
+Khorezm region,10_14,Male,graduate,0,2026
+Khorezm region,15_24,Male,graduate,3,2026
+Khorezm region,25_49,Male,graduate,463,2026
+Khorezm region,50_54,Male,graduate,95,2026
+Khorezm region,55_59,Male,graduate,62,2026
+Khorezm region,60_64,Male,graduate,42,2026
+Khorezm region,65_69,Male,graduate,44,2026
+Khorezm region,70_plus,Male,graduate,58,2026
+Khorezm region,10_14,Female,graduate,0,2026
+Khorezm region,15_24,Female,graduate,4,2026
+Khorezm region,25_49,Female,graduate,478,2026
+Khorezm region,50_54,Female,graduate,65,2026
+Khorezm region,55_59,Female,graduate,36,2026
+Khorezm region,60_64,Female,graduate,32,2026
+Khorezm region,65_69,Female,graduate,13,2026
+Khorezm region,70_plus,Female,graduate,14,2026
+Khorezm region,10_14,Male,bachelors,0,2026
+Khorezm region,15_24,Male,bachelors,11101,2026
+Khorezm region,25_49,Male,bachelors,51666,2026
+Khorezm region,50_54,Male,bachelors,4742,2026
+Khorezm region,55_59,Male,bachelors,4732,2026
+Khorezm region,60_64,Male,bachelors,6064,2026
+Khorezm region,65_69,Male,bachelors,4973,2026
+Khorezm region,70_plus,Male,bachelors,6655,2026
+Khorezm region,10_14,Female,bachelors,0,2026
+Khorezm region,15_24,Female,bachelors,10919,2026
+Khorezm region,25_49,Female,bachelors,42392,2026
+Khorezm region,50_54,Female,bachelors,5081,2026
+Khorezm region,55_59,Female,bachelors,6202,2026
+Khorezm region,60_64,Female,bachelors,3979,2026
+Khorezm region,65_69,Female,bachelors,2857,2026
+Khorezm region,70_plus,Female,bachelors,2601,2026
+Khorezm region,10_14,Male,specialised_secondary_vocational,0,2026
+Khorezm region,15_24,Male,specialised_secondary_vocational,26843,2026
+Khorezm region,25_49,Male,specialised_secondary_vocational,169649,2026
+Khorezm region,50_54,Male,specialised_secondary_vocational,21564,2026
+Khorezm region,55_59,Male,specialised_secondary_vocational,17533,2026
+Khorezm region,60_64,Male,specialised_secondary_vocational,10917,2026
+Khorezm region,65_69,Male,specialised_secondary_vocational,7639,2026
+Khorezm region,70_plus,Male,specialised_secondary_vocational,7509,2026
+Khorezm region,10_14,Female,specialised_secondary_vocational,0,2026
+Khorezm region,15_24,Female,specialised_secondary_vocational,23369,2026
+Khorezm region,25_49,Female,specialised_secondary_vocational,172358,2026
+Khorezm region,50_54,Female,specialised_secondary_vocational,20995,2026
+Khorezm region,55_59,Female,specialised_secondary_vocational,14035,2026
+Khorezm region,60_64,Female,specialised_secondary_vocational,9551,2026
+Khorezm region,65_69,Female,specialised_secondary_vocational,6286,2026
+Khorezm region,70_plus,Female,specialised_secondary_vocational,5135,2026
+Khorezm region,10_14,Male,general_secondary,0,2026
+Khorezm region,15_24,Male,general_secondary,70692,2026
+Khorezm region,25_49,Male,general_secondary,166436,2026
+Khorezm region,50_54,Male,general_secondary,29352,2026
+Khorezm region,55_59,Male,general_secondary,21369,2026
+Khorezm region,60_64,Male,general_secondary,20133,2026
+Khorezm region,65_69,Male,general_secondary,15744,2026
+Khorezm region,70_plus,Male,general_secondary,15832,2026
+Khorezm region,10_14,Female,general_secondary,0,2026
+Khorezm region,15_24,Female,general_secondary,70613,2026
+Khorezm region,25_49,Female,general_secondary,171195,2026
+Khorezm region,50_54,Female,general_secondary,30330,2026
+Khorezm region,55_59,Female,general_secondary,24937,2026
+Khorezm region,60_64,Female,general_secondary,26741,2026
+Khorezm region,65_69,Female,general_secondary,22415,2026
+Khorezm region,70_plus,Female,general_secondary,25078,2026
+Khorezm region,10_14,Male,basic_secondary,0,2026
+Khorezm region,15_24,Male,basic_secondary,39249,2026
+Khorezm region,25_49,Male,basic_secondary,6105,2026
+Khorezm region,50_54,Male,basic_secondary,1172,2026
+Khorezm region,55_59,Male,basic_secondary,836,2026
+Khorezm region,60_64,Male,basic_secondary,789,2026
+Khorezm region,65_69,Male,basic_secondary,638,2026
+Khorezm region,70_plus,Male,basic_secondary,540,2026
+Khorezm region,10_14,Female,basic_secondary,0,2026
+Khorezm region,15_24,Female,basic_secondary,37218,2026
+Khorezm region,25_49,Female,basic_secondary,6230,2026
+Khorezm region,50_54,Female,basic_secondary,1162,2026
+Khorezm region,55_59,Female,basic_secondary,984,2026
+Khorezm region,60_64,Female,basic_secondary,975,2026
+Khorezm region,65_69,Female,basic_secondary,829,2026
+Khorezm region,70_plus,Female,basic_secondary,1056,2026
+Khorezm region,10_14,Male,primary,96162,2026
+Khorezm region,15_24,Male,primary,18055,2026
+Khorezm region,25_49,Male,primary,0,2026
+Khorezm region,50_54,Male,primary,0,2026
+Khorezm region,55_59,Male,primary,0,2026
+Khorezm region,60_64,Male,primary,0,2026
+Khorezm region,65_69,Male,primary,0,2026
+Khorezm region,70_plus,Male,primary,218,2026
+Khorezm region,10_14,Female,primary,90273,2026
+Khorezm region,15_24,Female,primary,17157,2026
+Khorezm region,25_49,Female,primary,0,2026
+Khorezm region,50_54,Female,primary,0,2026
+Khorezm region,55_59,Female,primary,0,2026
+Khorezm region,60_64,Female,primary,0,2026
+Khorezm region,65_69,Female,primary,0,2026
+Khorezm region,70_plus,Female,primary,360,2026
+Khorezm region,10_14,Male,no_education,0,2026
+Khorezm region,15_24,Male,no_education,59,2026
+Khorezm region,25_49,Male,no_education,162,2026
+Khorezm region,50_54,Male,no_education,18,2026
+Khorezm region,55_59,Male,no_education,17,2026
+Khorezm region,60_64,Male,no_education,9,2026
+Khorezm region,65_69,Male,no_education,10,2026
+Khorezm region,70_plus,Male,no_education,5,2026
+Khorezm region,10_14,Female,no_education,0,2026
+Khorezm region,15_24,Female,no_education,0,2026
+Khorezm region,25_49,Female,no_education,0,2026
+Khorezm region,50_54,Female,no_education,0,2026
+Khorezm region,55_59,Female,no_education,0,2026
+Khorezm region,60_64,Female,no_education,0,2026
+Khorezm region,65_69,Female,no_education,0,2026
+Khorezm region,70_plus,Female,no_education,3,2026
+Tashkent city,10_14,Male,graduate,0,2026
+Tashkent city,15_24,Male,graduate,11,2026
+Tashkent city,25_49,Male,graduate,5062,2026
+Tashkent city,50_54,Male,graduate,1038,2026
+Tashkent city,55_59,Male,graduate,816,2026
+Tashkent city,60_64,Male,graduate,930,2026
+Tashkent city,65_69,Male,graduate,871,2026
+Tashkent city,70_plus,Male,graduate,1490,2026
+Tashkent city,10_14,Female,graduate,0,2026
+Tashkent city,15_24,Female,graduate,6,2026
+Tashkent city,25_49,Female,graduate,3715,2026
+Tashkent city,50_54,Female,graduate,1006,2026
+Tashkent city,55_59,Female,graduate,771,2026
+Tashkent city,60_64,Female,graduate,616,2026
+Tashkent city,65_69,Female,graduate,520,2026
+Tashkent city,70_plus,Female,graduate,862,2026
+Tashkent city,10_14,Male,bachelors,0,2026
+Tashkent city,15_24,Male,bachelors,24795,2026
+Tashkent city,25_49,Male,bachelors,200647,2026
+Tashkent city,50_54,Male,bachelors,17898,2026
+Tashkent city,55_59,Male,bachelors,15013,2026
+Tashkent city,60_64,Male,bachelors,19082,2026
+Tashkent city,65_69,Male,bachelors,16129,2026
+Tashkent city,70_plus,Male,bachelors,27024,2026
+Tashkent city,10_14,Female,bachelors,0,2026
+Tashkent city,15_24,Female,bachelors,26024,2026
+Tashkent city,25_49,Female,bachelors,158652,2026
+Tashkent city,50_54,Female,bachelors,17899,2026
+Tashkent city,55_59,Female,bachelors,22452,2026
+Tashkent city,60_64,Female,bachelors,17185,2026
+Tashkent city,65_69,Female,bachelors,14439,2026
+Tashkent city,70_plus,Female,bachelors,21205,2026
+Tashkent city,10_14,Male,specialised_secondary_vocational,0,2026
+Tashkent city,15_24,Male,specialised_secondary_vocational,41272,2026
+Tashkent city,25_49,Male,specialised_secondary_vocational,301792,2026
+Tashkent city,50_54,Male,specialised_secondary_vocational,46602,2026
+Tashkent city,55_59,Male,specialised_secondary_vocational,37963,2026
+Tashkent city,60_64,Male,specialised_secondary_vocational,21923,2026
+Tashkent city,65_69,Male,specialised_secondary_vocational,18092,2026
+Tashkent city,70_plus,Male,specialised_secondary_vocational,28153,2026
+Tashkent city,10_14,Female,specialised_secondary_vocational,0,2026
+Tashkent city,15_24,Female,specialised_secondary_vocational,33191,2026
+Tashkent city,25_49,Female,specialised_secondary_vocational,318923,2026
+Tashkent city,50_54,Female,specialised_secondary_vocational,49336,2026
+Tashkent city,55_59,Female,specialised_secondary_vocational,29190,2026
+Tashkent city,60_64,Female,specialised_secondary_vocational,23418,2026
+Tashkent city,65_69,Female,specialised_secondary_vocational,19895,2026
+Tashkent city,70_plus,Female,specialised_secondary_vocational,29377,2026
+Tashkent city,10_14,Male,general_secondary,0,2026
+Tashkent city,15_24,Male,general_secondary,111524,2026
+Tashkent city,25_49,Male,general_secondary,100990,2026
+Tashkent city,50_54,Male,general_secondary,17858,2026
+Tashkent city,55_59,Male,general_secondary,15325,2026
+Tashkent city,60_64,Male,general_secondary,18898,2026
+Tashkent city,65_69,Male,general_secondary,16098,2026
+Tashkent city,70_plus,Male,general_secondary,26697,2026
+Tashkent city,10_14,Female,general_secondary,0,2026
+Tashkent city,15_24,Female,general_secondary,104964,2026
+Tashkent city,25_49,Female,general_secondary,108311,2026
+Tashkent city,50_54,Female,general_secondary,20311,2026
+Tashkent city,55_59,Female,general_secondary,23063,2026
+Tashkent city,60_64,Female,general_secondary,31390,2026
+Tashkent city,65_69,Female,general_secondary,30568,2026
+Tashkent city,70_plus,Female,general_secondary,56310,2026
+Tashkent city,10_14,Male,basic_secondary,0,2026
+Tashkent city,15_24,Male,basic_secondary,48593,2026
+Tashkent city,25_49,Male,basic_secondary,9447,2026
+Tashkent city,50_54,Male,basic_secondary,1971,2026
+Tashkent city,55_59,Male,basic_secondary,1709,2026
+Tashkent city,60_64,Male,basic_secondary,1351,2026
+Tashkent city,65_69,Male,basic_secondary,1124,2026
+Tashkent city,70_plus,Male,basic_secondary,936,2026
+Tashkent city,10_14,Female,basic_secondary,0,2026
+Tashkent city,15_24,Female,basic_secondary,44811,2026
+Tashkent city,25_49,Female,basic_secondary,10163,2026
+Tashkent city,50_54,Female,basic_secondary,2140,2026
+Tashkent city,55_59,Female,basic_secondary,1800,2026
+Tashkent city,60_64,Female,basic_secondary,1700,2026
+Tashkent city,65_69,Female,basic_secondary,1695,2026
+Tashkent city,70_plus,Female,basic_secondary,2173,2026
+Tashkent city,10_14,Male,primary,113535,2026
+Tashkent city,15_24,Male,primary,21907,2026
+Tashkent city,25_49,Male,primary,172,2026
+Tashkent city,50_54,Male,primary,71,2026
+Tashkent city,55_59,Male,primary,36,2026
+Tashkent city,60_64,Male,primary,2,2026
+Tashkent city,65_69,Male,primary,0,2026
+Tashkent city,70_plus,Male,primary,615,2026
+Tashkent city,10_14,Female,primary,103781,2026
+Tashkent city,15_24,Female,primary,20130,2026
+Tashkent city,25_49,Female,primary,23,2026
+Tashkent city,50_54,Female,primary,33,2026
+Tashkent city,55_59,Female,primary,111,2026
+Tashkent city,60_64,Female,primary,81,2026
+Tashkent city,65_69,Female,primary,108,2026
+Tashkent city,70_plus,Female,primary,1392,2026
+Tashkent city,10_14,Male,no_education,115,2026
+Tashkent city,15_24,Male,no_education,358,2026
+Tashkent city,25_49,Male,no_education,300,2026
+Tashkent city,50_54,Male,no_education,48,2026
+Tashkent city,55_59,Male,no_education,60,2026
+Tashkent city,60_64,Male,no_education,40,2026
+Tashkent city,65_69,Male,no_education,28,2026
+Tashkent city,70_plus,Male,no_education,21,2026
+Tashkent city,10_14,Female,no_education,73,2026
+Tashkent city,15_24,Female,no_education,149,2026
+Tashkent city,25_49,Female,no_education,23,2026
+Tashkent city,50_54,Female,no_education,1,2026
+Tashkent city,55_59,Female,no_education,0,2026
+Tashkent city,60_64,Female,no_education,1,2026
+Tashkent city,65_69,Female,no_education,0,2026
+Tashkent city,70_plus,Female,no_education,0,2026
