@@ -54,7 +54,7 @@ ignore = [
 known-first-party = ["pgms", "data_designer_plugins"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "."]
+pythonpath = ["src", ".", "examples"]
 addopts = "--import-mode=importlib"
 
 [tool.setuptools.packages.find]
