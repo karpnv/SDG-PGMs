@@ -149,8 +149,10 @@ def municipal_units(rs, regions):
                 reg_urban.setdefault(cur, (m, f))
             elif unit["urban_m"] is None:
                 unit["urban_m"], unit["urban_f"] = m, f
-        if unit is not None and unit["town"] is None and (t := TOWN.search(name)):
-            unit["town"] = t.group(1)
+        # The town sits in one " - " part; searching the whole row caught "Брянск - городское население".
+        town = next((m for part in reversed(name.split(" - ")) if (m := TOWN.search(part))), None)
+        if unit is not None and unit["town"] is None and town:
+            unit["town"] = town.group(1)
     rows = []
     for r in regions:
         tot, m, f = reg_tot[r]
@@ -265,8 +267,9 @@ def geography(data, src):
     u["state"] = u.region.map(lambda r: keys[r][1])
     u["zipcode"] = u.regkey + u.groupby("regkey").cumcount().map("{:04d}".format)
     u["category"] = ((u.urban_m + u.urban_f) / u.total >= 0.5).map({True: "urban", False: "rural"})
-    short = u.name.str.replace(r"(муниципальный район|муниципальный округ|городской округ|город|г\.)", "", regex=True)
-    short = short.str.replace(r"[\"«»]", "", regex=True).str.strip()
+    # Whole words only, any case: a bare "город" also cut "Белгород" to "Бел".
+    short = u.name.str.replace(r"(?i)(?<!\w)(муниципальный район|муниципальный округ|городской округ|город|г\.)(?!\w)", "", regex=True)
+    short = short.str.replace(r"[\"«»]", "", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     u["county"] = short.map(translit)
     u["city"] = u.town.map(lambda t: translit(t) if isinstance(t, str) else None).fillna(u.county)
     return u, regions
