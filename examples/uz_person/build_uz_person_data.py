@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from constraints import AGE_EDUCATION_KEY, EDUCATION_MIN_AGES, MIN_AGE, age_education_mask, validate_samples
 from person_tables import (DEGREE_LEVELS, SEXES, cat, check_schema, field_shares, labour_pool,
                            read_tar, spread_ages, translit, write_tar)
 
@@ -33,7 +34,6 @@ GROUP_SPAN = {"0_2": (0, 2), "3_5": (3, 5), "6_7": (6, 7), "8_15": (8, 15), "16_
               "18_19": (18, 19), "20_24": (20, 24), "25_29": (25, 29), "30_34": (30, 34),
               "35_39": (35, 39), "40_49": (40, 49), "50_59": (50, 59), "60_64": (60, 64), "65_plus": (65, 100)}
 
-MIN_AGE = 18
 ADULT_GROUPS = [g for g in GROUPS if GROUP_SPAN[g][0] >= MIN_AGE]
 
 # --- Census 2026 press release (stat.uz, 13 Nov 2026), national figures, thousands or % ----------
@@ -44,20 +44,22 @@ MARITAL_BY_SEX = {"Male": {"never_married": 3263.5, "married": 9781.6 + 152.0, "
 # census table 3.8 age bands -> education age groups of this builder
 EDU_BAND = {"15_24": "15_24", "25_49": "25_49", "50_54": "50_59", "55_59": "50_59", "60_64": "60_64",
             "65_69": "65_plus", "70_plus": "65_plus"}
-EDU_LEVELS = ["no_education", "primary", "basic_secondary", "general_secondary",
-              "specialised_secondary_vocational", "bachelors", "graduate"]
+EDU_LEVELS = list(EDUCATION_MIN_AGES)
 EDU_AGG = {"no_education": "X", "primary": "BAS", "basic_secondary": "BAS", "general_secondary": "INT",
            "specialised_secondary_vocational": "INT", "bachelors": "ADV", "graduate": "ADV"}
 
 AGE_GROUP_MAP = {  # age_group -> (marital, education, bachelors, occupation)
     **{g: ("under_16", "under_8", "all", g) for g in ["0_2", "3_5", "6_7"]},
     "8_15": ("under_16", "8_15", "all", "8_15"),
-    "16_17": ("15_19", "15_24", "all", "16_17"), "18_19": ("15_19", "15_24", "all", "18_19"),
-    "20_24": ("20_24", "15_24", "all", "20_24"), "25_29": ("25_29", "25_49", "all", "25_29"),
+    "16_17": ("15_19", "15_24", "all", "16_17"), "18_19": ("15_19", "18_19", "all", "18_19"),
+    "20_21": ("20_24", "20_21", "all", "20_24"), "22_24": ("20_24", "22_24", "all", "20_24"),
+    "25_29": ("25_29", "25_49", "all", "25_29"),
     "30_34": ("30_34", "25_49", "all", "30_34"), "35_39": ("35_39", "25_49", "all", "35_39"),
     "40_49": ("40_49", "25_49", "all", "40_49"), "50_59": ("50_59", "50_59", "all", "50_59"),
     "60_64": ("60_69", "60_64", "all", "60_64"), "65_plus": ("65_plus", "65_plus", "all", "65_plus"),
 }
+YOUNG_EDUCATION_GROUPS = {"18_19": MIN_AGE, "20_21": EDUCATION_MIN_AGES["bachelors"],
+                          "22_24": EDUCATION_MIN_AGES["graduate"]}
 MARITAL = ["never_married", "married", "widowed", "divorced"]
 MARITAL_BANDS = ["15_19", "20_24", "25_29", "30_34", "35_39", "40_49", "50_59", "60_69", "70_plus"]
 # ILO 5-year bands per age group (empty = children, not employed) and ILO broad band for the education effect
@@ -117,6 +119,25 @@ def by_group(age_sex, key_of_group):
     return df.groupby(["zipcode", "sex", "key"], observed=True)["count"].sum().reset_index()
 
 
+def split_age_group_20_24(age_sex, age_dist):
+    """Split district totals using the national single-year weights by sex."""
+    split_age = EDUCATION_MIN_AGES["graduate"]
+    singles = age_dist.loc[age_dist.age_group == "20_24"].copy()
+    singles["age_group"] = np.where(singles.age < split_age, "20_21", "22_24")
+    weights = singles.groupby(["sex", "age_group"])["count"].sum().unstack()
+    younger_share = weights["20_21"] / weights.sum(axis=1)
+
+    original = age_sex.loc[age_sex.age_group == "20_24"]
+    younger = (original["count"] * original.sex.map(younger_share)).round().astype("int64")
+    grouped = pd.concat([
+        age_sex.loc[age_sex.age_group != "20_24"],
+        original.assign(age_group="20_21", count=younger),
+        original.assign(age_group="22_24", count=original["count"] - younger),
+    ], ignore_index=True)
+    singles = pd.concat([age_dist.loc[age_dist.age_group != "20_24"], singles], ignore_index=True)
+    return grouped, singles
+
+
 def census_pop(src, bands):
     """National census population by sex for '65_69'-style band names built from 5-year rows."""
     c = src["census_age"]
@@ -171,12 +192,13 @@ def education_table(src, age_sex, geo):
     pop = by_group(age_sex, {g: v[1] for g, v in AGE_GROUP_MAP.items()})
     rows = []
     for _, r in pop.iterrows():
-        if r.key == "under_8":
-            p7 = dict.fromkeys(EDU_LEVELS, 0.0) | {"no_education": 1.0}
-        elif r.key == "8_15":
-            p7 = dict.fromkeys(EDU_LEVELS, 0.0) | {"primary": 1.0}
-        else:
-            p7 = {lv: share.get((reg[r.zipcode], r.sex, r.key, lv), 0.0) for lv in EDU_LEVELS}
+        minimum_age = YOUNG_EDUCATION_GROUPS.get(r.key)
+        band = "15_24" if minimum_age is not None else r.key
+        p7 = {lv: share.get((reg[r.zipcode], r.sex, band, lv), 0.0) for lv in EDU_LEVELS}
+        if minimum_age is not None:
+            p7 = {lv: p if minimum_age >= EDUCATION_MIN_AGES[lv] else 0.0 for lv, p in p7.items()}
+            total = sum(p7.values())
+            p7 = {lv: p / total for lv, p in p7.items()}
         rows += [{"zipcode": r.zipcode, "sex": r.sex, "age_group_education": r.key, "education_level": lv,
                   "count": int(round(r["count"] * p7[lv]))} for lv in EDU_LEVELS]
     return pd.DataFrame(rows)
@@ -329,6 +351,7 @@ def build(data):
     src = load(data)
     geo, regions = geography(src)
     age_sex, age_dist = age_tables(src, geo)
+    age_sex, age_dist = split_age_group_20_24(age_sex, age_dist)
     total = age_sex.groupby("zipcode")["count"].sum().reset_index()
     total["zipcode_category"] = total.zipcode.map(
         geo.set_index("code").name.str.lower().str.endswith("city").map({True: "city", False: "district"}))
@@ -337,7 +360,8 @@ def build(data):
     occ, det = occupation_tables(src)
     occ = occ[occ.age_group_occupation.isin(ADULT_GROUPS)].copy()
     last, first, middle = name_tables(data, backgrounds)
-    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in ADULT_GROUPS],
+    age_groups = set(age_dist.age_group)
+    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in age_groups],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
     return {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
@@ -355,6 +379,7 @@ def build(data):
         "race_ethnicity_dist": cat(race_eth, ["zip_prefix4", "ethnicity", "race_broad"]),
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
+        AGE_EDUCATION_KEY: age_education_mask(range(max(100, age_dist.age.max()) + 1)),
     }
 
 
@@ -370,6 +395,12 @@ def check(out):
     r = t["race_dist"]
     uzb = r[r.race_group == "Uzbeks"]["count"].sum() / r["count"].sum()
     assert (t["age_dist"].age >= MIN_AGE).all(), "underage people in age_dist"
+    group_ages = t["age_dist"].groupby("age_group", observed=True)["age"].min().reset_index()
+    education_ages = group_ages.merge(t["age_group_map"], on="age_group").groupby(
+        "age_group_education", observed=True
+    )["age"].min()
+    supported = e.loc[e["count"] > 0, ["age_group_education", "education_level"]].drop_duplicates()
+    validate_samples(supported.assign(age=supported.age_group_education.map(education_ages)), t[AGE_EDUCATION_KEY])
     assert pop == t["total_dist"]["count"].sum(), "population totals differ"
     assert 24e6 < pop < 27e6 and 0.10 < hi < 0.14 and 0.62 < married < 0.78 and 0.88 < uzb < 0.91, (pop, hi, married, uzb)
     print(f"check ok: {len(t)} tables, {n} districts, pop {pop:,}, higher-ed (18+) {hi:.1%}, married (18+) {married:.1%}, "

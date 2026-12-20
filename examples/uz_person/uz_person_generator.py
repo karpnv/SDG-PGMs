@@ -19,6 +19,7 @@ from .person_generator_base import CountryPersonGenerator
 from pgms.generators.base.pgm_generator import Edge
 from pgms.generators.base.utils import tensor_normalize
 
+from . import constraints
 from .data import UZPersonData
 
 from us_person import age_utils
@@ -50,6 +51,7 @@ PERSON_DATA_TARFILE_PATHS = {
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
     "age_group_map": "age_group_map.parquet",
+    constraints.AGE_EDUCATION_KEY: "age_education_constraints.parquet",
 }
 
 class UZPersonGenerator(CountryPersonGenerator):
@@ -175,10 +177,21 @@ class UZPersonGenerator(CountryPersonGenerator):
 
     def get_mappings(self, data: UZPersonData) -> dict[str, pd.DataFrame]:
         """Load deterministic mappings for use in postprocessing."""
+        age_education = data.age_education_constraints
+        if age_education is None:
+            maximum_age = max(100, int(pd.to_numeric(data.age_dist["age"]).max()))
+            age_education = constraints.age_education_mask(
+                range(maximum_age + 1), self.variables["education_level"]
+            )
         return {
             "geography_zip": data.geography_dist[["zipcode", "administrative_area", "state"]],
             "age_group": data.age_group_map,
+            constraints.AGE_EDUCATION_KEY: age_education,
         }
+
+    def validate_samples(self, samples: pd.DataFrame) -> None:
+        """Check the hard age and education rules without modifying samples."""
+        constraints.validate_samples(samples, self.mappings[constraints.AGE_EDUCATION_KEY])
 
     def get_cpds(self, data: UZPersonData) -> list[dict[str, TabularCPD]]:
         """Create CPDs based on count tables or defaults."""
@@ -214,10 +227,13 @@ class UZPersonGenerator(CountryPersonGenerator):
         )
 
         # Calculate age probabilities
+        # Constrained archives encode eligibility bands as structural zeros.
+        age_education_pseudocount = 0 if data.age_education_constraints is not None else 1e-10
         age_cpd = self.fill_na_and_gen_cpd(
             data.age_dist,
             "age",
             ["age_group", "sex"],
+            pseudocount=age_education_pseudocount,
         )
 
         # Calculate marital status probabilities
@@ -229,7 +245,8 @@ class UZPersonGenerator(CountryPersonGenerator):
         # Calculate education level probabilities
         education_evidence = ["zipcode", "age_group_education", "sex"]
         education_cpd = self.fill_na_and_gen_cpd(
-            data.education_dist, "education_level", education_evidence
+            data.education_dist, "education_level", education_evidence,
+            pseudocount=age_education_pseudocount,
         )
 
         # Calculate bachelors probabilities

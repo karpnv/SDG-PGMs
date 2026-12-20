@@ -27,6 +27,7 @@ MEMBERS = {
     "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
     "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
     "age_group_map": "age_group_map.parquet",
+    "age_education_constraints": "age_education_constraints.parquet",
 }
 CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
                ["a", "b", "v", "g", "d", "e", "yo", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
@@ -122,6 +123,8 @@ def read_tar(path, members=None):
 
         tables = {}
         for key, member in members.items():
+            if key == "age_education_constraints" and member not in tar.getnames():
+                continue
             if key == "geography_dist" and member not in tar.getnames():
                 # Legacy city duplicated county. Keep county's value and the
                 # region, without inventing a city or changing territory names.

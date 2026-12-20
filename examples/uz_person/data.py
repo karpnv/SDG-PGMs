@@ -28,6 +28,7 @@ class UZPersonData(BaseModel, TarFileMixin):
     last_name_dist: pd.DataFrame
     first_name_dist: pd.DataFrame
     middle_name_dist: pd.DataFrame
+    age_education_constraints: pd.DataFrame | None = None
 
     @classmethod
     def from_tarfile(cls, data_file, tarfile_subpaths):
