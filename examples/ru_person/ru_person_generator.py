@@ -13,6 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import IO
 
+import numpy as np
 import pandas as pd
 from pgmpy import config
 from pgmpy.factors.discrete import TabularCPD
@@ -22,9 +23,11 @@ from pgms.generators.base.utils import tensor_normalize
 
 from . import constraints
 from .data import RUPersonData
+from .occupation_balance import balance_occupations
 from us_person import age_utils
 
 from .person_generator_base import CountryPersonGenerator
+from .person_tables import read_tar
 
 # Set up logging
 logging.basicConfig()
@@ -37,24 +40,6 @@ DEFAULT_PERSON_DATA_FILENAME = "person_data.tar"
 DEFAULT_PERSON_DATA_PRIMARY_PATH = str(
     Path(__file__).parent / "data" / DEFAULT_PERSON_DATA_FILENAME
 )
-
-PERSON_DATA_TARFILE_PATHS = {
-    "total_dist": "population_by_zipcode.parquet",
-    "age_dist": "age_by_age_group_sex.parquet",
-    "age_sex_dist": "age_group_sex_by_zipcode.parquet",
-    "city_state_dist": "city_state_by_zipcode.parquet",
-    "county_dist": "county_by_zipcode.parquet",
-    "marital_dist": "marital_status_by_age_sex_zipcode.parquet",
-    "education_dist": "education_by_age_sex_zipcode.parquet",
-    "bachelors_dist": "bachelors_field_by_age_sex_zipcode.parquet",
-    "occupation_dist": "occupation_by_education_age.parquet",
-    "detailed_occupation_dist": "detailed_occupation_by_occupation_sex.parquet",
-    "race_dist": "race_group_by_zip_prefix_race_broad.parquet",
-    "last_name_dist": "last_name_by_ethnic_background.parquet",
-    "first_name_dist": "first_name_by_ethnic_background_sex.parquet",
-    "middle_name_dist": "middle_name_by_ethnic_background_sex.parquet",
-    "age_group_map": "age_group_map.parquet",
-}
 
 class RUPersonGenerator(CountryPersonGenerator):
     COUNTRY = "Russia"
@@ -137,7 +122,7 @@ class RUPersonGenerator(CountryPersonGenerator):
     ) -> RUPersonData:
         """Load count tables from a tarfile containing parquet pandas dataframes."""
         if data is None:
-            data = RUPersonData.from_tarfile(data_path, PERSON_DATA_TARFILE_PATHS)
+            data = RUPersonData(**read_tar(data_path))
         # Existing archives contain a constant US-schema column, not source data.
         data.race_dist = data.race_dist.drop(columns=["race_broad"], errors="ignore")
         # Parquet can't handle columns as categoricals; needs to be done on load.
@@ -170,7 +155,10 @@ class RUPersonGenerator(CountryPersonGenerator):
             [
                 Edge(start="age_group_occupation", end="occupation"),
                 Edge(start="education_level_bachelors", end="occupation"),
+                Edge(start="sex", end="occupation"),
                 Edge(start="occupation", end="detailed_occupation"),
+                Edge(start="education_level_bachelors", end="detailed_occupation"),
+                Edge(start="age_group_occupation", end="detailed_occupation"),
                 Edge(start="sex", end="detailed_occupation"),
                 Edge(start="race_group", end="last_name"),
                 Edge(start="race_group", end="first_name"),
@@ -192,6 +180,10 @@ class RUPersonGenerator(CountryPersonGenerator):
                 "age_dist", "education_dist", "detailed_occupation_dist", "bachelors_dist",
             )
         })
+        for key in masks:
+            archived = getattr(data, key)
+            if archived is not None:
+                masks[key] = archived
         return {
             **masks,
             "city_state_zip": data.city_state_dist[["zipcode", "city", "state"]],
@@ -200,15 +192,89 @@ class RUPersonGenerator(CountryPersonGenerator):
         }
 
     def validate_samples(self, samples: pd.DataFrame) -> None:
-        """Check hard masks without modifying samples or occupation marginals.
-
-        Masks are exposed separately while calibrated occupation distributions
-        are being prepared. Sampling is not silently filtered or reweighted.
-        """
+        """Check both hard masks without modifying samples."""
         constraints.validate_samples(
             samples,
             self.mappings[constraints.AGE_EDUCATION_KEY],
             self.mappings[constraints.OCCUPATION_EDUCATION_KEY],
+        )
+
+    def _occupation_profile_mass(self, age_group_map, zipcode, sex, age_group, education, bachelors):
+        """Marginalize the upstream CPDs over zipcode and source age group."""
+        age_map = age_group_map.set_index("age_group").loc[self.variables["age_group"]]
+        education_age = [self.variables["age_group_education"].index(age)
+                         for age in age_map.age_group_education]
+        bachelors_age = [self.variables["age_group_bachelors"].index(age)
+                         for age in age_map.age_group_bachelors]
+        zip_sex_age = np.einsum("z,sz,azs->zsa", zipcode.values.cpu().numpy(),
+                               sex.values.cpu().numpy(), age_group.values.cpu().numpy(), dtype=np.float64)
+        education_probs = education.values.cpu().numpy()[:, :, education_age, :]
+        field_probs = bachelors.values.cpu().numpy()[:, :, :, bachelors_age]
+        education_mass = np.einsum("zsa,ezas->eas", zip_sex_age, education_probs)
+        degree_mass = np.einsum("zsa,ezas,fzsa->efas", zip_sex_age, education_probs, field_probs)
+
+        profiles = self.variables["education_level_bachelors"]
+        mass = np.zeros((len(profiles), len(self.variables["age_group_occupation"]), len(self.variables["sex"])))
+        for age_index, age in enumerate(age_map.age_group_occupation):
+            target_age = self.variables["age_group_occupation"].index(age)
+            for profile_index, profile in enumerate(profiles):
+                level, _, field = profile.partition("-")
+                e = self.variables["education_level"].index(level)
+                if field:
+                    f = self.variables["bachelors_field"].index(field)
+                    mass[profile_index, target_age] += degree_mass[e, f, age_index]
+                else:
+                    mass[profile_index, target_age] += education_mass[e, age_index]
+        return mass
+
+    def _balanced_occupation_cpds(self, major_cpd, detailed_cpd, profile_mass):
+        profile_vars = ["education_level_bachelors", "age_group_occupation", "sex"]
+        profiles, ages, _ = (self.variables[key] for key in profile_vars)
+        jobs = self.variables["detailed_occupation"]
+        inactive = jobs.index("not_in_workforce")
+        mask = self.mappings[constraints.OCCUPATION_EDUCATION_KEY]
+        allowed = mask.pivot(index=["education_level", "bachelors_field"],
+                             columns="occupation", values="allowed")
+        profile_keys = [
+            (level, field if sep else "no_degree")
+            for level, sep, field in (profile.partition("-") for profile in profiles)
+        ]
+        allowed = allowed.reindex(index=profile_keys, columns=jobs, fill_value=False).fillna(False)
+        major = major_cpd.values.cpu().numpy().astype(np.float64)
+        detailed = detailed_cpd.values.cpu().numpy().astype(np.float64)
+        # Keep the original joint probabilities as preferences during balancing.
+        joint = np.einsum("mea,dms->easmd", major, detailed)
+        if "85_plus" in ages:
+            older = ages.index("85_plus")
+            joint[:, older] = 0
+            major_inactive = self.variables["occupation"].index("not_in_workforce")
+            joint[:, older, :, major_inactive, inactive] = 1
+
+        original = joint.sum(axis=-2)
+        probabilities = balance_occupations(original, profile_mass, allowed.to_numpy(dtype=bool))
+        # Recover the original split across major groups for each detailed job.
+        split = np.divide(joint, original[..., None, :], out=np.zeros_like(joint),
+                          where=original[..., None, :] > 0)
+        joint = split * probabilities[..., None, :]
+        major = joint.sum(axis=-1)
+        detailed = np.divide(joint, major[..., None], out=np.zeros_like(joint),
+                             where=major[..., None] > 0)
+        # A caller may fix a major group with zero conditional probability.
+        detailed[..., inactive] += major == 0
+
+        def cpd(variable, parents, values):
+            return TabularCPD(
+                variable=variable,
+                variable_card=len(self.variables[variable]),
+                values=values.reshape(len(self.variables[variable]), -1),
+                evidence=parents,
+                evidence_card=[len(self.variables[parent]) for parent in parents],
+                state_names={key: self.variables[key] for key in [variable, *parents]},
+            )
+
+        return (
+            cpd("occupation", profile_vars, np.moveaxis(major, -1, 0)),
+            cpd("detailed_occupation", [*profile_vars, "occupation"], np.moveaxis(detailed, -1, 0)),
         )
 
     def get_cpds(self, data: RUPersonData) -> list[dict[str, TabularCPD]]:
@@ -288,6 +354,13 @@ class RUPersonGenerator(CountryPersonGenerator):
             "detailed_occupation",
             detailed_occupation_evidence,
             pseudocount=0,
+        )
+
+        profile_mass = self._occupation_profile_mass(
+            data.age_group_map, zipcode_cpd, sex_cpd, age_group_cpd, education_cpd, bachelors_cpd,
+        )
+        occupation_cpd, detailed_occupation_cpd = self._balanced_occupation_cpds(
+            occupation_cpd, detailed_occupation_cpd, profile_mass,
         )
 
         # Nationality by region, directly from the Rosstat count table.
@@ -415,6 +488,7 @@ class RUPersonGenerator(CountryPersonGenerator):
             "not_in_workforce"
         )
 
+        constraints.validate_occupation(samples, self.mappings[constraints.OCCUPATION_EDUCATION_KEY])
         return samples
 
     def append_city_state_country(self, samples: pd.DataFrame) -> pd.DataFrame:

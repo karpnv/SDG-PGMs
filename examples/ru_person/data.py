@@ -27,3 +27,5 @@ class RUPersonData(BaseModel, TarFileMixin):
     last_name_dist: pd.DataFrame
     first_name_dist: pd.DataFrame
     middle_name_dist: pd.DataFrame
+    occupation_education_constraints: pd.DataFrame | None = None
+    age_education_constraints: pd.DataFrame | None = None

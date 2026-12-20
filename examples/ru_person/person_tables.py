@@ -1,9 +1,11 @@
 """Shared helpers for building us_person-format count tables (Uzbekistan, Russia)."""
 import io
 import tarfile
+from os import PathLike
 
 import numpy as np
 import pandas as pd
+from smart_open import open as open_data
 
 if __package__:
     from . import constraints
@@ -113,8 +115,9 @@ def write_tar(tables, out):
             tar.addfile(info, buf)
 
 
-def read_tar(path):
-    with tarfile.open(path) as tar:
+def read_tar(source):
+    stream = open_data(source, "rb") if isinstance(source, (str, PathLike)) else source
+    with stream, tarfile.open(fileobj=stream) as tar:
         names = set(tar.getnames())
         optional = {constraints.AGE_EDUCATION_KEY, constraints.OCCUPATION_EDUCATION_KEY}
         tables = {

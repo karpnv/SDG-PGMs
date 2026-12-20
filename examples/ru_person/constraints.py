@@ -27,9 +27,8 @@ ALL_EDUCATION = frozenset(EDUCATION_LEVELS)
 class OccupationRule:
     """Explicit synthetic-model requirements for an aggregate occupation.
 
-    A required field must actually be recorded. Vocational no_degree is not
-    evidence of a matching field, even when the vocational level is permitted.
-    None means this rule requires a level but does not restrict the field.
+    An optional field requirement applies to higher education only.
+    For other levels, eligibility depends on the permitted education levels.
     """
     levels: frozenset[str]
     fields: frozenset[str] | None = None
@@ -37,11 +36,8 @@ class OccupationRule:
     def rejection(self, level: str, field: str) -> str:
         if level not in self.levels:
             return "occupation.education_level"
-        if self.fields is not None:
-            if level not in HIGHER_EDUCATION:
-                return "occupation.education_profile_unknown"
-            if field not in self.fields:
-                return "occupation.education_field"
+        if level in HIGHER_EDUCATION and self.fields is not None and field not in self.fields:
+            return "occupation.education_field"
         return ""
 
 
@@ -69,7 +65,7 @@ OCCUPATION_RULES = {
     "Business and administration professionals": OccupationRule(HIGHER_EDUCATION, BUSINESS),
     "Information and communications technology professionals": OccupationRule(HIGHER_EDUCATION, ICT),
     "Legal, social and cultural professionals": OccupationRule(HIGHER_EDUCATION, LEGAL_SOCIAL_CULTURAL),
-    # Associate professionals: a vocational level still needs a known profile.
+    # Associate professionals can qualify through vocational education.
     "Science and engineering associate professionals": OccupationRule(VOCATIONAL_OR_HIGHER, SCIENCE_ENGINEERING),
     "Health associate professionals": OccupationRule(VOCATIONAL_OR_HIGHER, HEALTH),
     "Business and administration associate professionals": OccupationRule(VOCATIONAL_OR_HIGHER, BUSINESS),
@@ -85,19 +81,20 @@ OCCUPATION_RULES = {
     "Sales workers": OccupationRule(SECONDARY_OR_HIGHER),
     "Personal care workers": OccupationRule(SECONDARY_OR_HIGHER),
     "Protective services workers": OccupationRule(SECONDARY_OR_HIGHER),
-    # Skilled agriculture and trades require professional preparation.
+    # Skilled agriculture admits vocational or higher education.
     "Market-oriented skilled agricultural workers": OccupationRule(VOCATIONAL_OR_HIGHER, AGRICULTURE),
     "Market-oriented skilled forestry, fishery and hunting workers": OccupationRule(VOCATIONAL_OR_HIGHER, AGRICULTURE),
     "Subsistence farmers, fishers, hunters and gatherers": OccupationRule(ALL_EDUCATION),
-    "Building and related trades workers, excluding electricians": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING),
-    "Metal, machinery and related trades workers": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING),
-    "Handicraft and printing workers": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING | {"arts_humanities"}),
-    "Electrical and electronic trades workers": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING | {"ict"}),
+    # Trades and stationary plant operations also admit general secondary education.
+    "Building and related trades workers, excluding electricians": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING),
+    "Metal, machinery and related trades workers": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING),
+    "Handicraft and printing workers": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING | {"arts_humanities"}),
+    "Electrical and electronic trades workers": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING | {"ict"}),
     "Food processing, wood working, garment and other craft and related trades workers": OccupationRule(
-        VOCATIONAL_OR_HIGHER, ENGINEERING | {"agriculture_forestry_veterinary", "arts_humanities", "services"},
+        SECONDARY_OR_HIGHER, ENGINEERING | {"agriculture_forestry_veterinary", "arts_humanities", "services"},
     ),
-    "Stationary plant and machine operators": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING),
-    "Assemblers": OccupationRule(VOCATIONAL_OR_HIGHER, ENGINEERING),
+    "Stationary plant and machine operators": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING),
+    "Assemblers": OccupationRule(SECONDARY_OR_HIGHER, ENGINEERING),
     # Driving licences are not recorded; this only checks general education.
     "Drivers and mobile plant operators": OccupationRule(SECONDARY_OR_HIGHER),
     # Explicitly no formal-education requirement for elementary occupations.
@@ -138,7 +135,7 @@ def occupation_education_mask(
     """Pair occupations with education profiles, including the field of study.
 
     Non-higher levels have an unknown field, represented by no_degree in the
-    existing schema. They cannot satisfy a rule requiring a known profile.
+    existing schema. Field requirements only apply to higher education.
     """
     fields = sorted(set(fields) - {"no_degree"})
     education_levels = sorted(set(education_levels))
@@ -171,18 +168,24 @@ def constraint_tables(tables: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFr
     }
 
 
+def _validate_mask(samples: pd.DataFrame, mask: pd.DataFrame, keys: list[str]) -> None:
+    checked = samples[keys].merge(mask, on=keys, how="left", validate="m:1")
+    invalid = checked.allowed.isna() | checked.allowed.eq(False)
+    if invalid.any():
+        failures = checked.loc[invalid, keys + ["rule_id"]].head(5).fillna("unknown_combination")
+        raise ValueError(f"Hard constraints violated ({' x '.join(keys)}): {failures.to_dict('records')}")
+
+
+def validate_occupation(samples: pd.DataFrame, mask: pd.DataFrame) -> None:
+    """Reject forbidden or unlisted occupation profiles."""
+    _validate_mask(samples, mask, ["occupation", "education_level", "bachelors_field"])
+
+
 def validate_samples(
     samples: pd.DataFrame,
     age_education: pd.DataFrame,
     occupation_education: pd.DataFrame,
 ) -> None:
     """Reject forbidden or unlisted combinations; never modify a sample."""
-    for mask, keys in [
-        (age_education, ["age", "education_level"]),
-        (occupation_education, ["occupation", "education_level", "bachelors_field"]),
-    ]:
-        checked = samples[keys].merge(mask, on=keys, how="left", validate="m:1")
-        invalid = checked.allowed.isna() | checked.allowed.eq(False)
-        if invalid.any():
-            failures = checked.loc[invalid, keys + ["rule_id"]].head(5).fillna("unknown_combination")
-            raise ValueError(f"Hard constraints violated ({' x '.join(keys)}): {failures.to_dict('records')}")
+    _validate_mask(samples, age_education, ["age", "education_level"])
+    validate_occupation(samples, occupation_education)
