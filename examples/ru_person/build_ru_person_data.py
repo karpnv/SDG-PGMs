@@ -1,4 +1,4 @@
-"""Build Russia count tables in the us_person (SDG-PGMs) schema.
+"""Build Russia count tables for people aged 18+ in the us_person (SDG-PGMs) schema.
 
 Usage (from the project folder, after scraper/open_sources.py, scraper/ilostat_scraper.py and with the
 Rosstat VPN-2020 xlsx files in data/raw/ru/rosstat/):
@@ -9,14 +9,14 @@ Russian meaning of the US-named fields and where each comes from:
                         districts/okrugs) with population by sex, VPN-2020 Tom 1 table 5; regions whose units do not
                         add up stay one unit. zip_prefix4 -> "RU" + OKATO region (85 census regions)
     age x sex        -> Tom 2 table 2: 5-year groups x sex by region, urban and rural, mixed by each unit's urban
-                        share; single years from Tom 2 table 1 (national)
+                        share; single years from Tom 2 table 1 (national); retain only 18+, scaling the
+                        15_19 group by the national share of 18-19-year-olds for each sex
     education        -> Tom 3 table 1: level x age x sex by region (people who stated a level)
     marital          -> Tom 5 table 9: status x age x sex per region (largest nationalities, used as shares)
     employment, occupation -> ILOSTAT LFS 2025: ISCO major group by education, ISCO 2-digit by sex
     bachelors_field  -> UNESCO UIS tertiary graduates by field (2019)
     race_group       -> nationality by region, Tom 5 table 1 (top 25 + Other; people who stated one)
     names            -> datacoon/russiannames (BSD-3) counts; ethnic tags pick Turkic/Arabic/Armenian/... pools
-    street / unit    -> SYNTHETIC: common Russian street names, invented weights
 """
 import re
 import sys
@@ -24,10 +24,16 @@ from pathlib import Path
 
 import pandas as pd
 
-from person_tables import (DEGREE_LEVELS, SEXES, address_tables, cat, check_schema, field_shares, ilo_index,
-                           labour_pool, read_tar, translit, write_tar, zipf)
+if __package__:
+    from . import constraints
+else:
+    import constraints
+
+from person_tables import (DEGREE_LEVELS, SEXES, cat, check_schema, field_shares, ilo_index,
+                           labour_pool, read_tar, translit, write_tar)
 
 GROUPS = [f"{lo}_{lo + 4}" for lo in range(0, 85, 5)] + ["85_plus"]  # Tom 2 table 2 age groups
+MIN_AGE = constraints.MIN_AGE
 OLD = ["65_69", "70_74", "75_79", "80_84", "85_plus"]
 TEN = {"15_19": "15_24", "20_24": "15_24", "25_29": "25_34", "30_34": "25_34", "35_39": "35_44", "40_44": "35_44",
        "45_49": "45_54", "50_54": "45_54", "55_59": "55_64", "60_64": "55_64"}
@@ -53,14 +59,12 @@ NAME_TAGS = {**{g: {"tur"} for g in TURKIC}, **{g: {"arab"} for g in MUSLIM_CAUC
              "Armenians": {"arm"}, "Georgians": {"geor"}, "Germans": {"germ"}, "Jews": {"jew"}}
 TAGGED_WEIGHT = 0.7  # synthetic assumption: share of names from the group's own tradition
 
-# SYNTHETIC addresses: most common Russian street names, Zipf weights; flats mostly in urban units
-STREETS = ["ulitsa Lenina", "Tsentralnaya ulitsa", "Molodezhnaya ulitsa", "Shkolnaya ulitsa", "Lesnaya ulitsa",
-           "Sadovaya ulitsa", "Sovetskaya ulitsa", "Novaya ulitsa", "Naberezhnaya ulitsa", "Zarechnaya ulitsa",
-           "ulitsa Mira", "Polevaya ulitsa", "Lugovaya ulitsa", "Oktyabrskaya ulitsa", "Komsomolskaya ulitsa",
-           "ulitsa Gagarina", "Pervomayskaya ulitsa", "ulitsa Pobedy", "Pochtovaya ulitsa", "Rabochaya ulitsa"]
-FLATS = [f"kv. {n}" for n in range(1, 151)]
-ADDRESSES = {"urban": (zipf(STREETS), {"": 0.2} | {f: 0.8 / len(FLATS) for f in FLATS}),
-             "rural": (zipf(STREETS), {"": 0.8} | {f: 0.2 / len(FLATS) for f in FLATS})}
+# Editorial corrections from report.md, keyed by the transliterated spelling.
+# Genadiy / Genadevich / Genadevna are deliberately retained as source variants.
+FIRST_NAME_FIXES = {"Aleksanr": "Aleksandr", "Aleksand": "Aleksandr"}
+FIRST_NAME_GENDER_FIXES = {"Anush": "f", "Ninel": "f"}
+MIDDLE_NAME_FIXES = {"Vladimrovna": "Vladimirovna", "Nikitovich": "Nikitich", "Nikitovna": "Nikitichna"}
+EXCLUDED_MIDDLE_NAMES = {"Anushovna"}
 
 UNIT = re.compile(r"городской округ|муниципальный район|муниципальный округ", re.I)
 WITHOUT_AO = re.compile(r"^(.*?)\s*без автономн", re.I)
@@ -145,8 +149,10 @@ def municipal_units(rs, regions):
                 reg_urban.setdefault(cur, (m, f))
             elif unit["urban_m"] is None:
                 unit["urban_m"], unit["urban_f"] = m, f
-        if unit is not None and unit["town"] is None and (t := TOWN.search(name)):
-            unit["town"] = t.group(1)
+        # The town sits in one " - " part; searching the whole row caught "Брянск - городское население".
+        town = next((m for part in reversed(name.split(" - ")) if (m := TOWN.search(part))), None)
+        if unit is not None and unit["town"] is None and town:
+            unit["town"] = town.group(1)
     rows = []
     for r in regions:
         tot, m, f = reg_tot[r]
@@ -261,8 +267,9 @@ def geography(data, src):
     u["state"] = u.region.map(lambda r: keys[r][1])
     u["zipcode"] = u.regkey + u.groupby("regkey").cumcount().map("{:04d}".format)
     u["category"] = ((u.urban_m + u.urban_f) / u.total >= 0.5).map({True: "urban", False: "rural"})
-    short = u.name.str.replace(r"(муниципальный район|муниципальный округ|городской округ|город|г\.)", "", regex=True)
-    short = short.str.replace(r"[\"«»]", "", regex=True).str.strip()
+    # Whole words only, any case: a bare "город" also cut "Белгород" to "Бел".
+    short = u.name.str.replace(r"(?i)(?<!\w)(муниципальный район|муниципальный округ|городской округ|город|г\.)(?!\w)", "", regex=True)
+    short = short.str.replace(r"[\"«»]", "", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     u["county"] = short.map(translit)
     u["city"] = u.town.map(lambda t: translit(t) if isinstance(t, str) else None).fillna(u.county)
     return u, regions
@@ -271,14 +278,23 @@ def geography(data, src):
 def age_tables(data, u, regions):
     rs = data / "raw/ru/rosstat"
     probs = age_probs(rs, regions)
+    ages = single_ages(rs)
+    adult_ages = ages[ages.age >= MIN_AGE].copy()
+    keys = ["age_group", "sex"]
+    # Use the same national within-band age distribution as the generator.
+    # Do not renormalize: the municipal population must shrink to its 18+ share.
+    adult_share = (adult_ages.groupby(keys)["count"].sum()
+                   / ages.groupby(keys)["count"].sum()).fillna(0)
     rows = []
     for v in u.itertuples():
         for s, total, urban in [("Male", v.male, v.urban_m), ("Female", v.female, v.urban_f)]:
             first = lambda *bs: next(probs[(v.region, b, s)] for b in bs if probs[(v.region, b, s)] is not None)  # noqa: E731
             pu, pr = first("urban", "total", "rural"), first("rural", "total", "urban")  # federal cities: urban only
             counts = pu * urban + pr * (total - urban)
-            rows += [{"zipcode": v.zipcode, "age_group": g, "sex": s, "count": int(round(c))} for g, c in counts.items()]
-    return pd.DataFrame(rows), single_ages(rs)
+            rows += [{"zipcode": v.zipcode, "age_group": g, "sex": s,
+                      "count": int(round(c * adult_share[(g, s)]))}
+                     for g, c in counts.items() if adult_share[(g, s)] > 0]
+    return pd.DataFrame(rows), adult_ages
 
 
 def by_key(age_sex, col):
@@ -373,31 +389,41 @@ def ethnicity_tables(src, u):
     n = n.assign(group=n.nationality.where(n.nationality.isin(top), "Other"))
     key = u.drop_duplicates("region").set_index("region").regkey
     race = (n.assign(zip_prefix4=n.region.map(key)).groupby(["zip_prefix4", "group"]).total.sum().reset_index()
-            .rename(columns={"group": "race_group", "total": "count"}).assign(race_broad="all"))
+            .rename(columns={"group": "race_group", "total": "count"}))
     assert race.zip_prefix4.notna().all() and race.zip_prefix4.nunique() == len(key), "nationality regions not matched"
-    race = race[["zip_prefix4", "race_broad", "race_group", "count"]]
-    reg = u.groupby("regkey").total.sum()
-    shares = race.groupby("race_group")["count"].sum()
-    eth_total = pd.DataFrame({"zip_prefix4": reg.index, "ethnicity": "n/a", "count": reg.values.round().astype(int)})
-    race_eth = eth_total.assign(race_broad="all")[["zip_prefix4", "ethnicity", "race_broad", "count"]]
-    eth_origin = eth_total.assign(origin="not_applicable")[["zip_prefix4", "ethnicity", "origin", "count"]]
-    return race, eth_total, race_eth, eth_origin, sorted(shares.index)
+    race = race[["zip_prefix4", "race_group", "count"]]
+    return race, sorted(race.race_group.unique())
 
 
 def name_tables(data, backgrounds):
     rn = data / "raw/ru/russiannames"
-    first, mid, sur = (pd.read_parquet(rn / f"{f}.parquet") for f in ["names", "midnames", "surnames"])
+    first, mid, sur = (pd.read_parquet(rn / f"{f}.parquet").copy() for f in ["names", "midnames", "surnames"])
+    # Correct source records before selecting the largest pools or matching ethnic
+    # name tags. Normalize linked first names too, so surnames/patronymics keep
+    # their association with a corrected first name.
+    for table in (first, mid, sur):
+        table["text"] = table.text.map(translit)
+    first["text"] = first.text.replace(FIRST_NAME_FIXES)
+    for name, gender in FIRST_NAME_GENDER_FIXES.items():
+        first.loc[first.text == name, "gender"] = gender
+    for table in (mid, sur):
+        table["fname"] = table.fname.map(lambda v: translit(v) if isinstance(v, str) else v).replace(FIRST_NAME_FIXES)
+    mid["text"] = mid.text.replace(MIDDLE_NAME_FIXES)
+    mid = mid[~mid.text.isin(EXCLUDED_MIDDLE_NAMES)].copy()
     tags = lambda col: col.map(lambda v: set(v) if v is not None else set())  # noqa: E731
     first["tags"], sur["tags"] = tags(first.ethnic), tags(sur.ethnic)
 
     def series(df, n):
-        d = df.nlargest(n, "count")
-        s = pd.Series(d["count"].values, index=[translit(t) for t in d.text]).groupby(level=0).sum()
+        # Merge corrected spellings before the cutoff to preserve their combined
+        # weight and let the next valid name fill a vacated place in the pool.
+        s = df.groupby("text")["count"].sum().nlargest(n)
+        s.index.name = None
         return s / s.sum()
 
     def pools(tagset):
         out = {}
         own_names = set(first[first.tags.map(lambda t: bool(t & tagset))].text) if tagset else set()
+        # Store only masculine surnames; RUPersonGenerator inflects female samples.
         sr = sur[sur.gender == "m"]
         own_sur = sr[sr.fname.isin(own_names) | sr.tags.map(lambda t: bool(t & tagset))] if tagset else sr.iloc[:0]
         for sex, gd in [("Female", "f"), ("Male", "m")]:
@@ -429,15 +455,18 @@ def build(data):
     u, regions = geography(data, src)
     age_sex, age_dist = age_tables(data, u, regions)
     total = age_sex.groupby("zipcode")["count"].sum().reset_index()
+    u = u.copy()
+    u["total"] = u.zipcode.map(total.set_index("zipcode")["count"])
     total["zipcode_category"] = total.zipcode.map(u.set_index("zipcode").category)
     total["zip_prefix4"] = total.zipcode.str[:4]
-    race, eth_total, race_eth, eth_origin, backgrounds = ethnicity_tables(src, u)
+    race, backgrounds = ethnicity_tables(src, u)
     occ, det = occupation_tables(src)
+    adult_groups = set(age_dist.age_group)
+    occ = occ[occ.age_group_occupation.isin(adult_groups)].copy()
     last, first, middle = name_tables(data, backgrounds)
-    streets, units = address_tables(ADDRESSES)
-    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items()],
+    agm = pd.DataFrame([(g, *v) for g, v in AGE_GROUP_MAP.items() if g in adult_groups],
                        columns=["age_group", "age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"])
-    return {
+    tables = {
         "total_dist": cat(total[["zipcode", "zipcode_category", "zip_prefix4", "count"]], ["zipcode", "zipcode_category", "zip_prefix4"]),
         "age_dist": cat(age_dist, ["age_group", "sex"]),
         "age_sex_dist": cat(age_sex, ["zipcode", "age_group", "sex"]),
@@ -448,14 +477,12 @@ def build(data):
         "bachelors_dist": cat(bachelors_table(src, age_sex), ["zipcode", "sex", "age_group_bachelors", "bachelors_field"]),
         "occupation_dist": cat(occ, ["education_level_bachelors", "age_group_occupation", "occupation"]),
         "detailed_occupation_dist": cat(det, ["occupation", "sex", "detailed_occupation"]),
-        "race_dist": cat(race, ["zip_prefix4", "race_broad", "race_group"]),
-        "ethnicity_dist": cat(eth_origin, ["zip_prefix4", "ethnicity", "origin"]),
-        "ethnicity_total_dist": cat(eth_total, ["zip_prefix4", "ethnicity"]),
-        "race_ethnicity_dist": cat(race_eth, ["zip_prefix4", "ethnicity", "race_broad"]),
+        "race_dist": cat(race, ["zip_prefix4", "race_group"]),
         "last_name_dist": last, "first_name_dist": first, "middle_name_dist": middle,
-        "street_name_dist": streets, "unit_dist": units,
         "age_group_map": cat(agm, ["age_group_marital", "age_group_education", "age_group_bachelors", "age_group_occupation"]),
     }
+    tables.update(constraints.constraint_tables(tables))
+    return tables
 
 
 def check(out):
@@ -463,16 +490,16 @@ def check(out):
     n = check_schema(t)
     pop = t["age_sex_dist"]["count"].sum()
     e = t["education_dist"]
-    adult = e[~e.age_group_education.isin(["0_4", "5_9", "10_14"])]
-    hi = adult[adult.education_level.isin(DEGREE_LEVELS)]["count"].sum() / adult["count"].sum()
+    hi = e[e.education_level.isin(DEGREE_LEVELS)]["count"].sum() / e["count"].sum()
     m = t["marital_dist"]
-    m15 = m[m.age_group_marital != "under_15"]
-    married = m15[m15.marital_status == "married"]["count"].sum() / m15["count"].sum()
+    married = m[m.marital_status == "married"]["count"].sum() / m["count"].sum()
     r = t["race_dist"]
     rus = r[r.race_group == "Russians"]["count"].sum() / r["count"].sum()
-    assert 146e6 < pop < 148e6 and 0.2 < hi < 0.4 and 0.45 < married < 0.7 and 0.78 < rus < 0.85, (pop, hi, married, rus)
+    assert (t["age_dist"].age >= MIN_AGE).all(), "underage people in age_dist"
+    assert pop == t["total_dist"]["count"].sum(), "population totals differ"
+    assert 100e6 < pop < 130e6 and 0.2 < hi < 0.4 and 0.45 < married < 0.7 and 0.78 < rus < 0.85, (pop, hi, married, rus)
     print(f"check ok: {len(t)} tables, {n} municipal units, {t['race_dist'].zip_prefix4.nunique()} regions, pop {pop:,}, "
-          f"higher-ed (15+) {hi:.1%}, married (15+) {married:.1%}, Russians {rus:.1%}, "
+          f"higher-ed (18+) {hi:.1%}, married (18+) {married:.1%}, Russians {rus:.1%}, "
           f"{t['occupation_dist'].occupation.nunique() - 1} ISCO groups, {t['detailed_occupation_dist'].detailed_occupation.nunique() - 1} sub-groups, "
           f"names: {len(t['first_name_dist'])} first, {len(t['last_name_dist'])} last, {len(t['middle_name_dist'])} patronymic")
 
