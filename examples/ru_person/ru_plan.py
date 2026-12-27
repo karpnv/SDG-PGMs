@@ -573,14 +573,14 @@ def build_pipeline(samples, model_name: str, prompt_ru: bool):
     if USE_CUSTOM_PROVIDER:
         MODEL_PROVIDER = "my-gateway"
 
-        if not os.getenv("_1M_TOKENS_API_KEY"):
-            raise RuntimeError("Не задана переменная окружения _1M_TOKENS_API_KEY")
+        if not os.getenv("API_KEY"):
+            raise RuntimeError("Не задана переменная окружения API_KEY")
 
         custom_provider = dd.ModelProvider(
             name=MODEL_PROVIDER,
             endpoint="https://api.aikeysforyou.com/v1",
             provider_type="openai",
-            api_key="_1M_TOKENS_API_KEY",
+            api_key="API_KEY",
         )
 
         data_designer = DataDesigner(model_providers=[custom_provider])
@@ -648,8 +648,8 @@ def as_string_list(value):
 
 
 def show_balance():
-    api_key = os.getenv("_1M_TOKENS_API_KEY") or getpass(
-        "Введите ключ _1M_TOKENS_API_KEY: "
+    api_key = os.getenv("API_KEY") or getpass(
+        "Введите ключ API_KEY: "
     )
 
     response = requests.get(
